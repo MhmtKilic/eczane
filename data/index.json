@@ -1,0 +1,18 @@
+{
+  "updated": "2026-11-29T23:34:02.409238+00:00",
+  "date": "2026-11-30",
+  "districts": {
+    "Süleymanpaşa": "suleymanpasa",
+    "Çerkezköy": "cerkezkoy",
+    "Çorlu": "corlu",
+    "Hayrabolu": "hayrabolu",
+    "Malkara": "malkara",
+    "Muratlı": "muratli",
+    "Marmara Ereğlisi": "marmara-ereglisi",
+    "Saray": "saray",
+    "Şarköy": "sarkoy",
+    "Yeniçiftlik": "yeniciftlik",
+    "Kapaklı": "kapakli",
+    "Ergene": "ergene"
+  }
+}
