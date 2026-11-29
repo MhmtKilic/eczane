@@ -12,38 +12,43 @@ TR = str.maketrans("ığüşöçİĞÜŞÖÇ", "igusocigusoc")
 def slug(name):
     return name.translate(TR).lower().replace(" ", "-")
 
-today = datetime.now(TZ).date().isoformat()
+now_tr = datetime.now(TZ)
+today = now_tr.date()
+yesterday = today - timedelta(days=1)
+dates = [yesterday.isoformat(), today.isoformat()]
 now = datetime.now(timezone.utc).isoformat()
 data_dir = os.path.join(BASE, "data")
-folder = os.path.join(data_dir, today)
-os.makedirs(folder, exist_ok=True)
+os.makedirs(data_dir, exist_ok=True)
 
-ok = 0
-for name in DISTRICTS:
-    try:
-        items = fetch(today, name)
-    except Exception as e:
-        print("Hata:", name, e)
-        time.sleep(2)
-        continue
-    if items:
-        ok += 1
-        with open(os.path.join(folder, slug(name) + ".json"), "w", encoding="utf-8") as f:
-            json.dump({"updated": now, "date": today, "district": name, "items": items},
-                      f, ensure_ascii=False, indent=2)
-    print(f"{today} {name}: {len(items)} eczane")
-    time.sleep(1)
+total = 0
+for date in dates:
+    folder = os.path.join(data_dir, date)
+    os.makedirs(folder, exist_ok=True)
+    for name in DISTRICTS:
+        try:
+            items = fetch(date, name)
+        except Exception as e:
+            print("Hata:", date, name, e)
+            time.sleep(2)
+            continue
+        if items:
+            total += 1
+            with open(os.path.join(folder, slug(name) + ".json"), "w", encoding="utf-8") as f:
+                json.dump({"updated": now, "date": date, "district": name, "items": items},
+                          f, ensure_ascii=False, indent=2)
+        print(f"{date} {name}: {len(items)} eczane")
+        time.sleep(1)
 
-if ok == 0:
+if total == 0:
     raise SystemExit("Hiç liste alınamadı, eski veri korundu.")
 
 for d in os.listdir(data_dir):
     p = os.path.join(data_dir, d)
-    if os.path.isdir(p) and len(d) == 10 and d != today:
+    if os.path.isdir(p) and len(d) == 10 and d not in dates:
         shutil.rmtree(p)
 
 with open(os.path.join(data_dir, "index.json"), "w", encoding="utf-8") as f:
-    json.dump({"updated": now, "date": today,
+    json.dump({"updated": now, "dates": dates,
                "districts": {n: slug(n) for n in DISTRICTS}},
               f, ensure_ascii=False, indent=2)
-print("Bitti:", today)
+print("Bitti:", dates)

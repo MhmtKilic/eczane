@@ -21,7 +21,7 @@
 <main>
   <div class="form"><select id="ilce"></select></div>
   <div id="list"><div class="status">Yükleniyor…</div></div>
-  <p class="notice">Çalışma saatleri değişebilir. Gitmeden önce arayarak teyit edin.</p>
+  <p class="notice">Nöbet sabah 08:00'de değişir. Çalışma saatleri değişebilir, gitmeden önce arayarak teyit edin.</p>
 </main>
 <script>
 const listEl = document.getElementById("list");
@@ -32,6 +32,14 @@ let idx = null;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+
+// Türkiye saatine göre aktif nöbet günü: 08:00'den önceyse dünkü nöbet geçerli
+function activeDate() {
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+  if (now.getHours() < 8) now.setDate(now.getDate() - 1);
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
 
 function render(items) {
   listEl.innerHTML = items.map(e => {
@@ -51,17 +59,19 @@ function render(items) {
 
 async function show() {
   const name = ilceEl.value;
-  infoEl.textContent = `Bugün · ${idx.date} · ${name}`;
+  const date = activeDate();
+  const next = new Date(date); next.setDate(next.getDate() + 1);
+  infoEl.textContent = `${name} · ${date} 08:00 – ${next.toISOString().slice(0, 10)} 08:00`;
   listEl.innerHTML = '<div class="status">Yükleniyor…</div>';
   try {
-    const r = await fetch(`data/${idx.date}/${idx.districts[name]}.json?t=${Date.now()}`, { cache: "no-store" });
+    const r = await fetch(`data/${date}/${idx.districts[name]}.json?t=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) throw new Error("yok");
     const d = await r.json();
     updEl.textContent = "Son güncelleme: " + new Date(d.updated).toLocaleString("tr-TR");
     render(d.items);
   } catch (e) {
     updEl.textContent = "";
-    listEl.innerHTML = '<div class="status">Bu ilçe için bugün liste bulunamadı.</div>';
+    listEl.innerHTML = '<div class="status">Bu ilçe için liste bulunamadı.</div>';
   }
 }
 
