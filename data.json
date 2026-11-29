@@ -1,0 +1,30 @@
+{
+  "updated": "2026-11-29T14:19:57.339Z",
+  "items": [
+    {
+      "name": "Veliköy Eczanesi",
+      "address": "Veliköy Mahallesi, Vatan Caddesi No:29/B Çerkezköy / Tekirdağ",
+      "phone": "0 (282) 502-08-09"
+    },
+    {
+      "name": "Akdeniz Eczanesi",
+      "address": "Fatih Mahallesi, Üzümlü Sokak, No:4/A Çerkezköy / Tekirdağ",
+      "phone": "0(282)725-34-19"
+    },
+    {
+      "name": "Gözde Eczanesi",
+      "address": "Cumhuriyet Mahallesi, Çağlayan Sokak No:12/E Çerkezköy / Tekirdağ",
+      "phone": "0 (542) 726-29-05"
+    },
+    {
+      "name": "Kızılpınar Eczanesi",
+      "address": "Kızılpınar Gültepe Mahallesi, Birdal Sokak, No:13/A Çerkezköy / Tekirdağ",
+      "phone": "0(282)727-37-20"
+    },
+    {
+      "name": "Esra Eczanesi",
+      "address": "Gaziosmanpaşa Mahallesi, Atatürk Caddesi, Inan Apt No:69 Çerkezköy / Tekirdağ",
+      "phone": "0(282)726-26-29"
+    }
+  ]
+}
