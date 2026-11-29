@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-29T14:40:55.761Z",
-  "source": "gazetevatan",
+  "updated": "2026-11-29T16:15:33.190Z",
+  "source": "haberturk.com",
   "items": [
     {
       "name": "Haseki Eczanesi",
@@ -13,14 +13,14 @@
       "phone": "0(282)725-44-34"
     },
     {
-      "name": "Gültekin Eczanesi",
-      "address": "Fatih Mahallesi, Varan Sokak No:9/B Çerkezköy / Tekirdağ",
-      "phone": "0(551)678-28-93"
-    },
-    {
       "name": "Erdem Eczanesi",
       "address": "Yıldırım Beyazıt Mahallesi, Tarım Sokak, No:11-13/a Çerkezköy / Tekirdağ",
       "phone": "0(282)725-30-52"
+    },
+    {
+      "name": "Gültekin Eczanesi",
+      "address": "Fatih Mahallesi, Varan Sokak No:9/B Çerkezköy / Tekirdağ",
+      "phone": "0(551)678-28-93"
     }
   ]
 }
