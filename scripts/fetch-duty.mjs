@@ -1,61 +1,63 @@
 import { writeFileSync } from "node:fs";
 
-const SOURCE = "https://www.eczaneler.gen.tr/nobetci-tekirdag-cerkezkoy";
-const PHONE = /0\s*\(?\s*\d{3}\s*\)?[\s-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}/;
-const UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36";
+const SOURCE = "https://www.haberturk.com/nobetci-eczaneler/tekirdag";
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
 function clean(s) {
   return s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 }
 
-function parse(html) {
-  const lines = html
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<[^>]+>/g, "\n")
-    .split("\n").map(clean).filter(Boolean);
-
-  const items = [];
-  let cur = null;
-  for (const raw of lines) {
-    const l = raw.replace(/yol tarifi$/i, "").trim();
-    if (/Eczanesi$/i.test(l) && l.length < 60 && !/Adres|Telefon/i.test(l)) {
-      cur = { name: l, address: "", phone: "" };
-      items.push(cur);
-      continue;
-    }
-    if (!cur) continue;
-    if (!cur.address && /Mah|Cad|Sok|Bulvar|No:/i.test(l) && !PHONE.test(l)) {
-      cur.address = l.replace(/^Adres:\s*/i, "");
-    } else if (!cur.phone && PHONE.test(l)) {
-      cur.phone = l.match(PHONE)[0];
-    }
-  }
-  return items.filter(e => e.name && e.phone);
-}
-
 const res = await fetch(SOURCE, {
-  headers: {
-    "User-Agent": UA,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
-    "Referer": "https://www.google.com/",
-  },
+  headers: { "User-Agent": UA, "Accept": "text/html", "Accept-Language": "tr-TR,tr;q=0.9" },
 });
-
 if (!res.ok) {
-  console.error(`eczaneler.gen.tr: HTTP ${res.status}. data.json değiştirilmedi.`);
+  console.error(`Habertürk: HTTP ${res.status}. data.json değiştirilmedi.`);
   process.exit(1);
 }
+const html = await res.text();
 
-const items = parse(await res.text());
-if (items.length === 0) {
-  console.error("eczaneler.gen.tr: liste boş. data.json değiştirilmedi.");
+const lines = html
+  .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
+  .replace(/<[^>]+>/g, "\n")
+  .split("\n").map(l => clean(l).replace(/^•\s*/, "")).filter(Boolean);
+
+const OTHER = /^(Çorlu|Çerkezköy|Kapaklı|Şarköy|Süleymanpaşa|Hayrabolu|Muratlı|Saray|Malkara|Ergene|Marmaraereğlisi|Tekirdağ Merkez)$/;
+
+const items = [];
+const seenPhones = new Set();
+let inCerkezkoy = false;
+let cur = null;
+
+for (const l of lines) {
+  if (l === "Çerkezköy") { inCerkezkoy = true; cur = null; continue; }
+  if (OTHER.test(l)) { inCerkezkoy = false; cur = null; continue; }
+  if (!inCerkezkoy) continue;
+
+  if (/^Adres:/i.test(l)) {
+    if (cur && !cur.address) cur.address = l.replace(/^Adres:\s*/i, "");
+    continue;
+  }
+  if (/^Telefon:/i.test(l)) {
+    if (cur && !cur.phone) cur.phone = l.replace(/^Telefon:\s*/i, "").trim();
+    continue;
+  }
+  if (/Eczanesi$/i.test(l) && l.length < 60 && !/Tekirdağ/.test(l)) {
+    cur = { name: l, address: "", phone: "" };
+    items.push(cur);
+  }
+}
+
+const result = items.filter(e => e.name && e.phone && !seenPhones.has(e.phone) && seenPhones.add(e.phone));
+
+if (result.length === 0) {
+  console.error("Habertürk: Çerkezköy listesi bulunamadı. data.json değiştirilmedi.");
+  lines.filter(l => /Çerkezköy|Eczanesi|Telefon/i.test(l)).slice(0, 30).forEach(l => console.error(l));
   process.exit(1);
 }
 
 writeFileSync("data.json", JSON.stringify({
   updated: new Date().toISOString(),
-  source: "eczaneler.gen.tr",
-  items,
+  source: "haberturk.com",
+  items: result,
 }, null, 2));
-console.log(`${items.length} eczane yazıldı (kaynak: eczaneler.gen.tr).`);
+console.log(`${result.length} eczane yazıldı (kaynak: haberturk.com).`);
