@@ -1,0 +1,27 @@
+{
+  "updated": "2026-11-29T23:40:27.913037+00:00",
+  "date": "2026-11-29",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Gültekin Eczanesi",
+      "address": "FATİH MAH. VARAN SOK.NO:9/B ÇERKEZKÖY DEVLET HASTANESİ ACİLİ ÇAPRAZI-AĞIZ VE DİŞ HASTANESİ SOKAĞININ BAŞI Çerkezköy / Tekirdağ",
+      "phone": "0551 678 28 93"
+    },
+    {
+      "name": "Kardelen Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH.NAMIK KEMAL BULVARI NO:15/B ÖZEL İRMET HASTANESİ YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 44 34"
+    },
+    {
+      "name": "Haseki Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK.NO:4/A KAPALI PAZARTESİ PAZARI ÜST SOKAĞI - YENİ SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0549 870 39 49"
+    },
+    {
+      "name": "Erdem Eczanesi",
+      "address": "YILDIRIM BEYAZIT MAH.TARIM SOK.NO:11-13/A YILDIRIM BEYAZIT ASM YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 30 52"
+    }
+  ]
+}

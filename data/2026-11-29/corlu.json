@@ -1,0 +1,27 @@
+{
+  "updated": "2026-11-29T23:40:27.913037+00:00",
+  "date": "2026-11-29",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Bal Arısı Eczanesi",
+      "address": "REŞADİYE MAH. ŞİNASİ KURŞUN CAD. 52-B Santralden havuzlara (cumhuriyet parkına)inerken 100m aşağıda konak kafe karşı çaprazında Çorlu / Tekirdağ",
+      "phone": "0282 651 50 38"
+    },
+    {
+      "name": "Öznur Eczanesi",
+      "address": "NUSRATİYE MAH.ALİPAŞA CAD. NO:19/4 ESKİ VEREM SAVAŞ DİSPANSERİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 651 43 32"
+    },
+    {
+      "name": "Tuna Eczanesi",
+      "address": "HÜRRİYET MAH. ÇAMLIBEL CAD. DREAM CİTY SİTESİ NO:7 EMLAK KONUTLARI DADAŞLAR HİZASI PENGUEN KİTABEVİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 673 37 51"
+    },
+    {
+      "name": "Sinem Eczanesi",
+      "address": "ŞEYHSİNAN MAH.ŞEHİT İRFAN ATASAYAR SOK.NO:24/A KUMYOL ASM YANI Çorlu / Tekirdağ",
+      "phone": "0282 653 31 14"
+    }
+  ]
+}
