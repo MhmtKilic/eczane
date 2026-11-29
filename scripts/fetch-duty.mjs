@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 
 const SOURCE = "https://www.haberturk.com/nobetci-eczaneler/tekirdag";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+const PHONE = /0\s*\(?\d{3}\)?\s*\d{3}[\s-]?\d{2}[\s-]?\d{2}/;
 
 function clean(s) {
   return s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
@@ -21,10 +22,9 @@ const lines = html
   .replace(/<[^>]+>/g, "\n")
   .split("\n").map(l => clean(l).replace(/^•\s*/, "")).filter(Boolean);
 
-const OTHER = /^(Çorlu|Çerkezköy|Kapaklı|Şarköy|Süleymanpaşa|Hayrabolu|Muratlı|Saray|Malkara|Ergene|Marmaraereğlisi|Tekirdağ Merkez)$/;
+const OTHER = /^(Çorlu|Kapaklı|Şarköy|Süleymanpaşa|Hayrabolu|Muratlı|Saray|Malkara|Ergene|Marmaraereğlisi|Tekirdağ Merkez|Tekirdağ)$/;
 
 const items = [];
-const seenPhones = new Set();
 let inCerkezkoy = false;
 let cur = null;
 
@@ -33,25 +33,29 @@ for (const l of lines) {
   if (OTHER.test(l)) { inCerkezkoy = false; cur = null; continue; }
   if (!inCerkezkoy) continue;
 
-  if (/^Adres:/i.test(l)) {
-    if (cur && !cur.address) cur.address = l.replace(/^Adres:\s*/i, "");
-    continue;
-  }
-  if (/^Telefon:/i.test(l)) {
-    if (cur && !cur.phone) cur.phone = l.replace(/^Telefon:\s*/i, "").trim();
-    continue;
-  }
-  if (/Eczanesi$/i.test(l) && l.length < 60 && !/Tekirdağ/.test(l)) {
+  if (/Eczanesi$/i.test(l) && l.length < 60 && !/Tekirdağ/.test(l) && !/^(Adres|Telefon)/i.test(l)) {
     cur = { name: l, address: "", phone: "" };
     items.push(cur);
+    continue;
+  }
+  if (!cur) continue;
+
+  if (PHONE.test(l) && !cur.phone) {
+    cur.phone = l.match(PHONE)[0];
+  } else if (!cur.address && /Mah|Cad|Sok|Bulvar|Çerkezköy \/ Tekirdağ/i.test(l) && !PHONE.test(l)) {
+    cur.address = l.replace(/^Adres:\s*/i, "");
   }
 }
 
-const result = items.filter(e => e.name && e.phone && !seenPhones.has(e.phone) && seenPhones.add(e.phone));
+const seen = new Set();
+const result = items.filter(e => {
+  if (!e.name || !e.phone || seen.has(e.phone)) return false;
+  seen.add(e.phone);
+  return true;
+});
 
 if (result.length === 0) {
   console.error("Habertürk: Çerkezköy listesi bulunamadı. data.json değiştirilmedi.");
-  lines.filter(l => /Çerkezköy|Eczanesi|Telefon/i.test(l)).slice(0, 30).forEach(l => console.error(l));
   process.exit(1);
 }
 
