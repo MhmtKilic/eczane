@@ -4,88 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a7d5c">
-<title>Nöbetçi Eczaneler</title>
+<title>Panel</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  .form { display:flex; gap:8px; margin-bottom:12px; }
-  .form select { flex:1; padding:10px; border-radius:10px; font-size:15px;
-    border:1px solid rgba(127,127,127,.3); background:var(--card); color:var(--text); }
+  .grid { display:grid; grid-template-columns:1fr; gap:12px; max-width:900px; margin:0 auto; }
+  @media (min-width:700px) { .grid { grid-template-columns:1fr 1fr; } }
+  .panel { background:var(--card); border-radius:14px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .panel h2 { margin:0 0 10px; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .panel .meta { color:var(--muted); font-size:12px; font-weight:400; }
+  select { width:100%; padding:9px; border-radius:10px; font-size:14px; margin-bottom:10px;
+    border:1px solid rgba(127,127,127,.3); background:var(--bg); color:var(--text); }
+  .item { padding:10px 0; border-top:1px solid rgba(127,127,127,.15); }
+  .item:first-of-type { border-top:none; }
+  .item b { display:block; font-size:14px; }
+  .item p { margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.4; }
+  .btns a { display:inline-block; margin:8px 6px 0 0; padding:8px 12px; border-radius:8px;
+    color:#fff; text-decoration:none; font-size:13px; font-weight:600; }
+  .btns .call { background:var(--accent); }
+  .btns .map { background:#2f5fd0; }
+  .kv { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid rgba(127,127,127,.15); font-size:14px; }
+  .kv:first-of-type { border-top:none; }
+  .kv span:last-child { font-weight:600; text-align:right; }
+  .empty { color:var(--muted); font-size:14px; padding:8px 0; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Nöbetçi Eczaneler</h1>
-  <p id="info"></p>
-  <p id="updated" style="font-size:12px;opacity:.85"></p>
+  <h1>Panel</h1>
+  <p id="clock" style="font-size:13px;opacity:.9"></p>
 </header>
-<main>
-  <div class="form"><select id="ilce"></select></div>
-  <div id="list"><div class="status">Yükleniyor…</div></div>
-  <p class="notice">Nöbet sabah 08:00'de değişir. Çalışma saatleri değişebilir, gitmeden önce arayarak teyit edin.</p>
-</main>
-<script>
-const listEl = document.getElementById("list");
-const ilceEl = document.getElementById("ilce");
-const infoEl = document.getElementById("info");
-const updEl = document.getElementById("updated");
-let idx = null;
 
+<main>
+  <div class="grid">
+
+    <section class="panel" id="card-eczane">
+      <h2>Nöbetçi Eczaneler <span class="meta" id="ph-meta"></span></h2>
+      <select id="ilce"></select>
+      <div id="ph-list"><div class="empty">Yükleniyor…</div></div>
+    </section>
+
+    <div id="extra"></div>
+
+  </div>
+  <p class="notice" style="text-align:center;font-size:12px;color:var(--muted);margin:14px 0">
+    Çalışma saatleri değişebilir. Gitmeden önce arayarak teyit edin.
+  </p>
+</main>
+
+<script>
+// Yeni kart eklemek için buraya ekleyin. Veri: data/cards/<id>.json
+const EXTRA_CARDS = [
+  // { id: "hava", title: "Hava Durumu" },
+  // { id: "doviz", title: "Döviz" },
+];
+
+const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = n => String(n).padStart(2, "0");
+const get = async u => {
+  const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+
+let idx = null;
 
 // Türkiye saatine göre aktif nöbet günü: 08:00'den önceyse dünkü nöbet geçerli
 function activeDate() {
-  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
-  if (now.getHours() < 8) now.setDate(now.getDate() - 1);
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+  if (d.getHours() < 8) d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-function render(items) {
-  listEl.innerHTML = items.map(e => {
-    const tel = e.phone.replace(/[^\d+]/g, "");
-    const q = encodeURIComponent(`${e.name} ${e.address}`);
-    return `
-      <div class="card">
-        <h2>${esc(e.name)}</h2>
-        <p class="addr">${esc(e.address)}</p>
-        <div class="actions">
-          <a class="call" href="tel:${tel}">Ara</a>
-          <a class="map" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Yol tarifi</a>
-        </div>
-      </div>`;
-  }).join("");
+function tick() {
+  $("clock").textContent = new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
 }
 
-async function show() {
-  const name = ilceEl.value;
+// ---- Nöbetçi eczane kartı ----
+async function showPharmacy() {
+  const name = $("ilce").value;
   const date = activeDate();
-  const next = new Date(date); next.setDate(next.getDate() + 1);
-  infoEl.textContent = `${name} · ${date} 08:00 – ${next.toISOString().slice(0, 10)} 08:00`;
-  listEl.innerHTML = '<div class="status">Yükleniyor…</div>';
+  $("ph-meta").textContent = `${date} · 08:00'de değişir`;
+  $("ph-list").innerHTML = '<div class="empty">Yükleniyor…</div>';
   try {
-    const r = await fetch(`data/${date}/${idx.districts[name]}.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!r.ok) throw new Error("yok");
-    const d = await r.json();
-    updEl.textContent = "Son güncelleme: " + new Date(d.updated).toLocaleString("tr-TR");
-    render(d.items);
+    const d = await get(`data/${date}/${idx.districts[name]}.json`);
+    $("ph-list").innerHTML = d.items.map(e => {
+      const tel = e.phone.replace(/[^\d+]/g, "");
+      const q = encodeURIComponent(`${e.name} ${e.address}`);
+      return `
+        <div class="item">
+          <b>${esc(e.name)}</b>
+          <p>${esc(e.address)}</p>
+          <div class="btns">
+            <a class="call" href="tel:${tel}">Ara · ${esc(e.phone)}</a>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Yol tarifi</a>
+          </div>
+        </div>`;
+    }).join("");
   } catch (e) {
-    updEl.textContent = "";
-    listEl.innerHTML = '<div class="status">Bu ilçe için liste bulunamadı.</div>';
+    $("ph-list").innerHTML = '<div class="empty">Bu ilçe için liste bulunamadı.</div>';
   }
 }
 
-async function init() {
-  idx = await (await fetch("data/index.json?t=" + Date.now(), { cache: "no-store" })).json();
-  ilceEl.innerHTML = Object.keys(idx.districts).map(n => `<option>${esc(n)}</option>`).join("");
-  ilceEl.value = "Çerkezköy";
-  ilceEl.addEventListener("change", show);
-  show();
+async function loadPharmacy() {
+  idx = await get("data/index.json");
+  $("ilce").innerHTML = Object.keys(idx.districts).map(n => `<option>${esc(n)}</option>`).join("");
+  $("ilce").value = "Çerkezköy";
+  $("ilce").addEventListener("change", showPharmacy);
+  showPharmacy();
 }
 
-init().catch(() => {
-  listEl.innerHTML = '<div class="status">Veri alınamadı.</div>';
-});
+// ---- Ek kartlar: data/cards/<id>.json ----
+// Beklenen format:
+// { "updated": "...", "items": [ { "label": "...", "value": "...", "note": "isteğe bağlı" } ] }
+async function loadExtra(card) {
+  const box = document.createElement("section");
+  box.className = "panel";
+  box.innerHTML = `<h2>${esc(card.title)} <span class="meta" data-meta></span></h2><div data-body><div class="empty">Veri bekleniyor…</div></div>`;
+  $("extra").appendChild(box);
+  try {
+    const d = await get(`data/cards/${card.id}.json`);
+    box.querySelector("[data-meta]").textContent = d.updated ? new Date(d.updated).toLocaleString("tr-TR") : "";
+    box.querySelector("[data-body]").innerHTML = (d.items || []).map(i => `
+      <div class="kv"><span>${esc(i.label)}</span><span>${esc(i.value)}</span></div>
+      ${i.note ? `<p class="empty" style="padding:0 0 6px">${esc(i.note)}</p>` : ""}`).join("")
+      || '<div class="empty">Kayıt yok.</div>';
+  } catch (e) {
+    /* dosya henüz yok: "Veri bekleniyor" kalır */
+  }
+}
+
+tick();
+setInterval(tick, 30000);
+loadPharmacy().catch(() => { $("ph-list").innerHTML = '<div class="empty">Veri alınamadı.</div>'; });
+EXTRA_CARDS.forEach(loadExtra);
 </script>
 </body>
 </html>
