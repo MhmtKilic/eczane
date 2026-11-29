@@ -1,0 +1,17 @@
+{
+  "updated": "2026-11-29T23:23:45.267025+00:00",
+  "date": "2026-12-01",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Karagöz Eczanesi",
+      "address": "YUNUS EMRE MAH. ERDİNÇ SOK. NO:4-6C KAPAKLI YUNUS EMRE A.S.M KARŞISI Kapaklı / Tekirdağ",
+      "phone": "0282 502 38 94"
+    },
+    {
+      "name": "Halk Eczanesi",
+      "address": "CUMHURİYET MAH.MİTHATPAŞA CAD.NO:31/47 POLİS KARAKOLUNUN KARŞISINDA Kapaklı / Tekirdağ",
+      "phone": "0282 717 85 29"
+    }
+  ]
+}

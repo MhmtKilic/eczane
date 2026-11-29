@@ -1,0 +1,27 @@
+{
+  "updated": "2026-11-29T23:23:45.267025+00:00",
+  "date": "2026-12-03",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Eşkinat Eczanesi",
+      "address": "GÜNDOĞDU MAH. KAZIM KARABEKİR CAD. NO:59-61A ÇİFTLİKÖNÜ A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 47 15"
+    },
+    {
+      "name": "Göksel Eczanesi",
+      "address": "100.YIL MAH.BURHAN FELEK SOK.NO:39/B CUMHURİYET ASM YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 59 76"
+    },
+    {
+      "name": "Eda Eczanesi",
+      "address": "ORTACAMİ MAH.HÜKÜMET CAD.NO:22/E BELEDİYE İŞ MERKEZİ ÖN GİRİŞİ-MERKEZ POSTANE YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 54 37"
+    },
+    {
+      "name": "Cenk Eczanesi",
+      "address": "HÜRRİYET MAH.ŞEHİT ŞABAN ÖZTÜRK SOK.ARİFAĞA KONAKLARI A BLOK NO:10 HÜRRİYET A.S.M. YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 260 09 90"
+    }
+  ]
+}
