@@ -1,10 +1,6 @@
 import { writeFileSync } from "node:fs";
 
-const SOURCES = [
-  { name: "eczaneler.gen.tr", url: "https://www.eczaneler.gen.tr/nobetci-tekirdag-cerkezkoy" },
-  { name: "gazetevatan", url: "https://www.gazetevatan.com/nobetci-eczaneler/tekirdag/cerkezkoy/" },
-];
-
+const SOURCE = "https://www.eczaneler.gen.tr/nobetci-tekirdag-cerkezkoy";
 const PHONE = /0\s*\(?\s*\d{3}\s*\)?[\s-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}/;
 const UA = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36";
 
@@ -37,38 +33,29 @@ function parse(html) {
   return items.filter(e => e.name && e.phone);
 }
 
-let result = null;
-let usedSource = null;
+const res = await fetch(SOURCE, {
+  headers: {
+    "User-Agent": UA,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+    "Referer": "https://www.google.com/",
+  },
+});
 
-for (const src of SOURCES) {
-  try {
-    const res = await fetch(src.url, {
-      headers: {
-        "User-Agent": UA,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
-        "Referer": "https://www.google.com/",
-      },
-    });
-    if (!res.ok) { console.error(`${src.name}: HTTP ${res.status}`); continue; }
-    const items = parse(await res.text());
-    if (items.length === 0) { console.error(`${src.name}: liste boş`); continue; }
-    result = items;
-    usedSource = src.name;
-    break;
-  } catch (e) {
-    console.error(`${src.name}: ${e.message}`);
-  }
+if (!res.ok) {
+  console.error(`eczaneler.gen.tr: HTTP ${res.status}. data.json değiştirilmedi.`);
+  process.exit(1);
 }
 
-if (!result) {
-  console.error("Hiçbir kaynaktan liste alınamadı. data.json değiştirilmedi.");
+const items = parse(await res.text());
+if (items.length === 0) {
+  console.error("eczaneler.gen.tr: liste boş. data.json değiştirilmedi.");
   process.exit(1);
 }
 
 writeFileSync("data.json", JSON.stringify({
   updated: new Date().toISOString(),
-  source: usedSource,
-  items: result,
+  source: "eczaneler.gen.tr",
+  items,
 }, null, 2));
-console.log(`${result.length} eczane yazıldı (kaynak: ${usedSource}).`);
+console.log(`${items.length} eczane yazıldı (kaynak: eczaneler.gen.tr).`);
