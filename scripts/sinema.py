@@ -34,14 +34,6 @@ GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|
 def download_poster(sess, remote_url):
     if not remote_url:
         return ""
-    if remote_url.startswith("data/cards/posters/"):
-        fname = os.path.basename(remote_url)
-        m = re.match(r"(\d+)-", fname)
-        if not m:
-            return remote_url
-        mid = m.group(1)
-        remote_url = f"https://boxofficeturkiye.com{mid[-2:]}/{fname}"
-
     os.makedirs(POSTER_DIR, exist_ok=True)
     fname = os.path.basename(urlparse(remote_url).path)
     if not fname:
@@ -63,7 +55,6 @@ def download_poster(sess, remote_url):
             if r.status_code == 200 and len(r.content) > 500:
                 with open(local_path, "wb") as f:
                     f.write(r.content)
-                print(f"  Afiş indirildi ({len(r.content)//1024} KB): {fname}")
                 return rel_path
         except Exception:
             continue
@@ -163,15 +154,6 @@ def parse_district(raw_html, sess):
     return by_cinema
 
 
-def fetch_html(sess, url):
-    # Önce parametresiz ilçe sayfasını çağırıp çerez oturt, sonra hedef URL'ye git
-    sess.get(DISTRICT_URL, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.comseanslar"}, timeout=20)
-    r = sess.get(url, impersonate="chrome", headers={"Referer": DISTRICT_URL}, timeout=20)
-    r.raise_for_status()
-    r.encoding = "utf-8"
-    return r.text
-
-
 def main():
     today = datetime.now(TZ).date()
     dates = target_dates(today)
@@ -181,38 +163,32 @@ def main():
     all_sessions = {c["name"]: [] for c in CINEMAS}
 
     for day in dates:
-        url = DISTRICT_URL if day == today else f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
+        url = f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
         try:
-            raw = fetch_html(sess, url)
-            parsed = parse_district(raw, sess)
+            r = sess.get(url, impersonate="chrome", timeout=20)
+            r.raise_for_status()
+            r.encoding = "utf-8"
+            parsed = parse_district(r.text, sess)
             for cname in all_sessions:
                 films = parsed.get(cname, [])
                 print(f"  {cname} {day.isoformat()}: {len(films)} film")
                 all_sessions[cname] += [{**f, "date": day.isoformat()} for f in films]
         except Exception as e:
             print(f"  Hata ({day}): {e}")
-        time.sleep(2)
+        time.sleep(3)
 
-    if any(all_sessions.values()):
-        cinemas_out = [
-            {
-                "name": c["name"],
-                "address": c["address"],
-                "source": "boxofficeturkiye.com",
-                "sessions": all_sessions[c["name"]],
-            }
-            for c in CINEMAS
-        ]
-    elif os.path.exists(OUT):
-        print("Canlı sayfa yönlendirdi, mevcut sinema.json içindeki afişler 300x429'a yükseltiliyor...")
-        old = json.load(open(OUT, encoding="utf-8"))
-        cinemas_out = old.get("cinemas", [])
-        for c in cinemas_out:
-            for s in c.get("sessions", []):
-                if s.get("poster"):
-                    s["poster"] = download_poster(sess, s["poster"])
-    else:
-        raise SystemExit("Seans alınamadı.")
+    cinemas_out = [
+        {
+            "name": c["name"],
+            "address": c["address"],
+            "source": "boxofficeturkiye.com",
+            "sessions": all_sessions[c["name"]],
+        }
+        for c in CINEMAS
+    ]
+
+    if not any(c["sessions"] for c in cinemas_out):
+        raise SystemExit("Seans alınamadı, eski veri korundu.")
 
     cleanup_posters(cinemas_out)
 
