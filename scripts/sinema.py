@@ -109,7 +109,7 @@ def fetch_film_details(sess, film_url, title):
         for i, l in enumerate(lines):
             if l == title and i + 1 < len(lines):
                 nxt = lines[i + 1]
-                if not YEAR_RE.match(nxt) and not DUR_RE.match(nxt) and nxt != "genel bakış":
+                if not YEAR_RE.match(nxt) and not DUR_RE.match(nxt) and nxt not in ("genel bakış", "filmin vizyon güncellemeleri", "fragmanlar", "afişler") and len(nxt) < 70:
                     info["original_title"] = nxt
             elif YEAR_RE.match(l) and not info["year"] and i > 20:
                 info["year"] = l

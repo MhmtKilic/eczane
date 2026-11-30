@@ -267,7 +267,7 @@ async function loadSinema() {
     const today = todayIso();
     const seen = new Map();
 
-    (d.cinemas || []).forEach(c => {
+    (d.cinemas || []).filter(c => c.name.includes("Center")).forEach(c => {
       (c.sessions || []).filter(s => s.date === today).forEach(s => {
         if (!seen.has(s.film)) seen.set(s.film, s.poster || "");
       });
