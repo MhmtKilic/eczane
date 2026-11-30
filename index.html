@@ -27,6 +27,17 @@
     <div class="names" id="ph-names"></div>
   </a>
 
+    <a class="card" id="card-hava" href="hava.html">
+    <div class="card-h">
+      <div class="ico" style="background:#f59f00">🌤</div>
+      <b>Hava Durumu</b>
+      <span class="go">›</span>
+    </div>
+    <div class="big" id="hv-temp">—</div>
+    <div class="sub" id="hv-sub">Çerkezköy</div>
+    <div class="names" id="hv-range"></div>
+  </a>
+
   <div id="extra"></div>
 
   <p class="note">Çalışma saatleri değişebilir. Gitmeden önce arayarak teyit edin.</p>
@@ -121,5 +132,6 @@ setInterval(tick, 30000);
 loadEczane().catch(() => {});
 EXTRA.forEach(loadExtra);
 </script>
+<script src="weather-card.js"></script>
 </body>
 </html>

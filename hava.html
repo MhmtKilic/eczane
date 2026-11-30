@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f9">
+<title>Hava Durumu</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <a class="back" href="index.html">‹</a>
+    <div style="flex:1">
+      <small id="info"></small>
+      <h1>Hava Durumu</h1>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="big" id="now">—</div>
+    <div class="sub" id="nowText"></div>
+    <div id="kv" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><b>7 günlük en yüksek sıcaklık</b></div>
+    <div id="chart"></div>
+  </section>
+
+  <div id="days"></div>
+  <p class="note">Veriler saatlik güncellenir. Kaynak: Open-Meteo.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PALETTE = ["#f59f00", "#4dabf7", "#51cf66", "#845ef7", "#20c997", "#ffa94d", "#fa5252"];
+
+function lineSvg(series, color) {
+  const W = 320, H = 120, P = 10;
+  const min = Math.min(...series), max = Math.max(...series), span = max - min || 1;
+  const pts = series.map((v, i) => [
+    P + (i * (W - 2 * P)) / Math.max(series.length - 1, 1),
+    H - P - ((v - min) / span) * (H - 2 * P),
+  ]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const last = pts[pts.length - 1];
+  const labels = pts.map((p, i) => `<text x="${p[0].toFixed(1)}" y="${(p[1] - 8).toFixed(1)}" text-anchor="middle">${series[i]}°</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" style="overflow:visible">
+    <path d="${d} L${last[0]} ${H} L${P} ${H} Z" fill="${color}" opacity=".12"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${labels}</svg>`;
+}
+
+(async function () {
+  try {
+    const d = await (await fetch("data/cards/hava.json?t=" + Date.now(), { cache: "no-store" })).json();
+    $("info").textContent = `${d.location || ""} · ${new Date(d.updated).toLocaleString("tr-TR")}`;
+    $("now").textContent = d.items[0].value;
+    $("nowText").textContent = d.items[1].value;
+    $("kv").innerHTML = d.items.slice(2).map(x =>
+      `<div class="kv"><span>${esc(x.label)}</span><b>${esc(x.value)}</b></div>`).join("");
+    if (d.series && d.series.length > 1) $("chart").innerHTML = lineSvg(d.series, PALETTE[0]);
+    $("days").innerHTML = (d.daily || []).map((x, i) => {
+      const label = new Date(x.date + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "short" });
+      return `
+        <div class="row-item">
+          <div class="sq" style="background:${PALETTE[i % PALETTE.length]}">${x.max}°</div>
+          <div class="ri"><b>${esc(label)}</b><p>${esc(x.text)}</p></div>
+          <div class="side">
+            <span style="font-weight:700">${x.max}° / ${x.min}°</span>
+            <span class="sub">Yağış %${x.pop ?? 0}</span>
+          </div>
+        </div>`;
+    }).join("");
+  } catch (e) {
+    $("now").textContent = "Veri yok";
+  }
+})();
+</script>
+</body>
+</html>
