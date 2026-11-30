@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f9">
+<title>Sinema</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:10px; }
+  .day { flex:0 0 auto; padding:8px 12px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); color:var(--text); font-size:13px; text-align:center; cursor:pointer; }
+  .day small { display:block; color:var(--muted); font-size:11px; }
+  .day.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .day.on small { color:#dfe6ff; }
+  .times { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .times span { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:4px 9px; font-size:13px; font-weight:700; }
+  .film-meta { color:var(--muted); font-size:12px; margin-top:2px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <a class="back" href="index.html">‹</a>
+    <div style="flex:1">
+      <small id="info"></small>
+      <h1>Sinema Seansları</h1>
+    </div>
+  </div>
+
+  <select class="sel" id="salon"></select>
+  <div class="days" id="days"></div>
+  <div id="list"><div class="empty">Yükleniyor…</div></div>
+
+  <p class="note">Seans saatleri değişebilir. Biletinizi almadan önce sinemadan teyit edin.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
+const pad = n => String(n).padStart(2, "0");
+const get = async u => {
+  const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+const todayStr = () => {
+  const d = istNow();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+const dayLabel = (iso, today) => {
+  if (iso === today) return "Bugün";
+  const dow = new Date(iso + "T12:00:00").getDay();
+  return dow === 6 ? "Cumartesi" : dow === 0 ? "Pazar" : new Date(iso + "T12:00:00")
+    .toLocaleDateString("tr-TR", { weekday: "long" });
+};
+
+let data = null;
+let curDate = null;
+
+function allDates(cinema) {
+  const set = new Set(data.dates || []);
+  (cinema.sessions || []).forEach(s => set.add(s.date));
+  return [...set].sort();
+}
+
+function renderDays(cinema) {
+  const today = todayStr();
+  const dates = allDates(cinema);
+  if (!dates.includes(today)) dates.unshift(today);
+  if (!curDate || !dates.includes(curDate)) curDate = today;
+  $("days").innerHTML = dates.map(d => {
+    const dt = new Date(d + "T12:00:00");
+    const short = dt.toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+    return `<div class="day ${d === curDate ? "on" : ""}" data-d="${d}">
+      ${esc(short)}<small>${esc(dayLabel(d, today))}</small></div>`;
+  }).join("");
+  document.querySelectorAll(".day").forEach(el =>
+    el.addEventListener("click", () => { curDate = el.dataset.d; render(); }));
+}
+
+function render() {
+  const idx = +$("salon").value;
+  const cinema = data.cinemas[idx];
+  renderDays(cinema);
+  const sessions = (cinema.sessions || []).filter(s => s.date === curDate);
+  const updated = data.updated ? new Date(data.updated).toLocaleString("tr-TR") : "";
+  $("info").textContent = `${cinema.name} · ${curDate}${updated ? " · güncelleme " + updated : ""}`;
+
+  if (!sessions.length) {
+    $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>';
+    return;
+  }
+  $("list").innerHTML = sessions.map((s, i) => `
+    <div class="row-item" style="align-items:flex-start">
+      <div class="sq" style="background:${PALETTE[i % PALETTE.length]}">🎬</div>
+      <div class="ri">
+        <b>${esc(s.film)}</b>
+        ${s.version ? `<p class="film-meta">${esc(s.version)}</p>` : ""}
+        <div class="times">${(s.times || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      </div>
+    </div>`).join("");
+}
+
+async function init() {
+  data = await get("data/cards/sinema.json");
+  if (!data.cinemas || !data.cinemas.length) throw new Error("boş");
+  $("salon").innerHTML = data.cinemas.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+  $("salon").addEventListener("change", () => { curDate = null; render(); });
+  curDate = todayStr();
+  render();
+}
+
+init().catch(() => {
+  $("info").textContent = "";
+  $("list").innerHTML = '<div class="empty">Seans verisi henüz yok.</div>';
+});
+</script>
+</body>
+</html>
