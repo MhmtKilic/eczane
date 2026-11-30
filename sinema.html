@@ -72,12 +72,7 @@ const nowHHMM = () => { const d = istNow(); return `${pad(d.getHours())}:${pad(d
 const dayLabel = (iso, today) => iso === today ? "Bugün" : new Date(iso+"T12:00:00").getDay() === 6 ? "Cumartesi" : new Date(iso+"T12:00:00").getDay() === 0 ? "Pazar" : new Date(iso+"T12:00:00").toLocaleDateString("tr-TR",{weekday:"long"});
 let data = null, curDate = null, curSessions = [], savedY = 0;
 
-const posterUrl = p => {
-  if (!p) return "";
-  if (p.startsWith("http")) return p.replace("/110x157/", "/300x429/");
-  const m = p.match(/(\d+)-[^/]+$/);
-  return m ? `https://boxofficeturkiye.com{m[1].slice(-2)}/${m[0]}` : p;
-};
+const posterUrl = p => p || "";
 
 function closeModal() {
   $("modal").classList.remove("open");
