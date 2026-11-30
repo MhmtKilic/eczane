@@ -3,19 +3,21 @@ import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "data", "cards", "sinema.json")
+POSTER_DIR = os.path.join(BASE, "data", "cards", "posters")
 TZ = timezone(timedelta(hours=3))
 
 CINEMAS = [
     {
         "name": "Çerkezköy Center Sinema",
         "address": "Gazi Mustafa Kemal Paşa Cad. Kadife Sk. Çerkezköy Center AVM No:1/47 Çerkezköy",
-        "url": "https://boxofficeturkiye.com/sinema/cerkezkoy-center-sinema--349",
+        "url": "https://boxofficeturkiye.com",
     },
     {
         "name": "Çerkezköy Lemar",
@@ -24,7 +26,7 @@ CINEMAS = [
     },
 ]
 
-DISTRICT_URL = "https://boxofficeturkiye.com/seanslar/sehir/tekirdag/cerkezkoy"
+DISTRICT_URL = "https://boxofficeturkiye.com"
 TIME_RE = re.compile(r"\b\d{2}:\d{2}\b")
 FORMAT_RE = re.compile(r"Dijital|IMAX|3D|Dublaj|Altyaz|Türkçe|Orijinal", re.I)
 GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|Fantastik|Gerilim|Komedi|Korku|Macera|Müzikal|Romantik|Suç|Tarih|Aile|Savaş)(,|$)")
@@ -39,9 +41,52 @@ def make_session():
             "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8",
         }
     )
-    s.get("https://boxofficeturkiye.com/", timeout=15)
-    s.headers.update({"Referer": "https://boxofficeturkiye.com/"})
+    s.get("https://boxofficeturkiye.com", timeout=15)
+    s.headers.update({"Referer": "https://boxofficeturkiye.com"})
     return s
+
+
+def download_poster(sess, remote_url):
+    if not remote_url:
+        return ""
+    os.makedirs(POSTER_DIR, exist_ok=True)
+    fname = os.path.basename(urlparse(remote_url).path)
+    if not fname:
+        return ""
+    local_path = os.path.join(POSTER_DIR, fname)
+    rel_path = f"data/cards/posters/{fname}"
+    if os.path.exists(local_path) and os.path.getsize(local_path) > 500:
+        return rel_path
+    try:
+        r = sess.get(remote_url, timeout=15)
+        if r.status_code == 200 and len(r.content) > 500:
+            with open(local_path, "wb") as f:
+                f.write(r.content)
+            return rel_path
+    except Exception as e:
+        print(f"  Afiş indirilemedi ({fname}): {e}")
+    return ""
+
+
+def cleanup_posters(cinemas_out):
+    if not os.path.isdir(POSTER_DIR):
+        return
+    active_files = set()
+    for c in cinemas_out:
+        for s in c.get("sessions", []):
+            p = s.get("poster", "")
+            if p:
+                active_files.add(os.path.basename(p))
+    removed = 0
+    for fname in os.listdir(POSTER_DIR):
+        if fname not in active_files:
+            try:
+                os.remove(os.path.join(POSTER_DIR, fname))
+                removed += 1
+            except OSError as e:
+                print(f"  Eski afiş silinemedi ({fname}): {e}")
+    if removed:
+        print(f"Temizlenen eski afiş sayısı: {removed}")
 
 
 def target_dates(today):
@@ -54,23 +99,24 @@ def target_dates(today):
     return dates
 
 
-def parse_district(html):
+def parse_district(html, sess):
     soup = BeautifulSoup(html, "html.parser")
     by_cinema = {"Çerkezköy Center Sinema": [], "Çerkezköy Lemar": []}
     cur_cinema = None
     cur_film = None
 
-    for el in soup.find_all(["h3", "h5", "p", "div", "span", "a", "img"]):
+    for el in soup.find_all(["h3", "p", "div", "span"]):
         if el.name == "h3":
             txt = el.get_text(" ", strip=True)
             if not txt:
                 continue
             if txt in by_cinema:
+                if cur_cinema and cur_film and cur_film["times"]:
+                    by_cinema[cur_cinema].append(cur_film)
                 cur_cinema = txt
                 cur_film = None
                 continue
             if cur_cinema:
-                # Önceki filmi kaydet
                 if cur_film and cur_film["times"]:
                     by_cinema[cur_cinema].append(cur_film)
                 poster = ""
@@ -78,7 +124,7 @@ def parse_district(html):
                 if img:
                     src = img.get("data-src") or img.get("src") or ""
                     if "poster" in src:
-                        poster = src.replace("/110x157/", "/220x314/")
+                        poster = download_poster(sess, src)
                 cur_film = {
                     "film": txt,
                     "poster": poster,
@@ -87,7 +133,6 @@ def parse_district(html):
                     "times": [],
                 }
         elif cur_cinema and cur_film and el.name in ("p", "div", "span"):
-            # Sadece yaprak (doğrudan metin içeren) düğümleri oku
             if el.find(["div", "p", "h3"]):
                 continue
             txt = el.get_text(" ", strip=True)
@@ -128,7 +173,7 @@ def main():
             r = sess.get(url, timeout=20)
             r.raise_for_status()
             r.encoding = "utf-8"
-            parsed = parse_district(r.text)
+            parsed = parse_district(r.text, sess)
             for cname, films in parsed.items():
                 print(f"  {cname} {day.isoformat()}: {len(films)} film")
                 all_sessions[cname] += [{**f, "date": day.isoformat()} for f in films]
@@ -149,6 +194,8 @@ def main():
 
     if not any(c["sessions"] for c in cinemas_out):
         raise SystemExit("Seans alınamadı, eski veri korundu.")
+
+    cleanup_posters(cinemas_out)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
