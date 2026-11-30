@@ -14,77 +14,83 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; kisisel-panel/1.0; seans listesi, gunde bir kez)",
     "Accept-Language": "tr-TR,tr;q=0.9",
 }
-SALONS = [
-    {"name": "Çerkezköy Lemar", "address": "İstasyon Mah. H.Uğraş Cad. No:6 Çerkezköy",
-     "url": "https://www.beyazperde.com/sinemalar/sinema-T0350/"},
-    {"name": "Cerkezkoy Center Sinema", "address": "Cerkezkoy Center AVM No:1/47 Çerkezköy",
-     "url": "https://www.beyazperde.com/sinemalar/sinema-G05JX/"},
-    {"name": "Çorlu Trend Arena Cinemarine", "address": "Çorlu",
-     "url": "https://www.beyazperde.com/sinemalar/sinema-T0597/"},
+CINEMAS = [
+    {"name": "Çerkezköy Center Sinema",
+     "address": "Gazi Mustafa Kemal Paşa Cad. Kadife Sk. Çerkezköy Center AVM No:1/47 Çerkezköy",
+     "url": "https://boxofficeturkiye.com/sinema/cerkezkoy-center-sinema--349"},
 ]
-VERSION = re.compile(r"^Türkçe( Dublajlı| Altyazılı)?$|^Orijinal( Dil)?( Altyazılı)?$", re.I)
-TIME = re.compile(r"^\d{2}:\d{2}$")
+TIMES = re.compile(r"^\d{2}:\d{2}( \d{2}:\d{2})*$")
+FORMAT = re.compile(r"Dijital|IMAX|3D|Dublaj|Altyaz|Türkçe|Orijinal", re.I)
+
+def target_dates(today):
+    dates = [today]
+    if today.weekday() < 5:
+        sat = today + timedelta(days=5 - today.weekday())
+        dates += [sat, sat + timedelta(days=1)]
+    elif today.weekday() == 5:
+        dates.append(today + timedelta(days=1))
+    return dates
 
 def parse(html):
     soup = BeautifulSoup(html, "html.parser")
+    titles = []
+    for h in soup.select("h3"):
+        a = h.find("a", href=re.compile(r"/film/"))
+        if a:
+            t = a.get_text(" ", strip=True)
+            if t and t not in titles:
+                titles.append(t)
+    lines = [l.strip() for l in soup.get_text("\n", strip=True).split("\n") if l.strip()]
     sessions = {}
-    cur_film, cur_ver, last_anchor = None, "", None
-    for node in soup.find_all(string=True):
-        t = node.strip()
-        if not t:
+    cur = None
+    for l in lines:
+        if l in titles:
+            cur = l
+            sessions.setdefault(cur, {"version": "", "times": set()})
             continue
-        a = node.find_parent("a", href=re.compile(r"^/filmler/"))
-        if a is not None:
-            if a is last_anchor:
-                continue
-            last_anchor = a
-            title = a.get_text(" ", strip=True)
-            if title and title != cur_film:
-                cur_film, cur_ver = title, ""
+        if cur is None:
             continue
-        if VERSION.match(t):
-            cur_ver = t
-        elif TIME.match(t) and cur_film:
-            key = (cur_film, cur_ver or "Türkçe")
-            sessions.setdefault(key, set()).add(t)
+        if TIMES.match(l):
+            sessions[cur]["times"].update(l.split())
+        elif FORMAT.search(l) and not sessions[cur]["version"]:
+            sessions[cur]["version"] = l
     return [
-        {"film": film, "version": ver, "times": sorted(times)}
-        for (film, ver), times in sorted(sessions.items())
+        {"film": f, "version": v["version"], "times": sorted(v["times"])}
+        for f, v in sessions.items() if v["times"]
     ]
 
 def main():
-    today = datetime.now(TZ).date().isoformat()
+    today = datetime.now(TZ).date()
+    dates = target_dates(today)
+    print("Çekilecek günler:", [d.isoformat() for d in dates])
     cinemas = []
-    for s in SALONS:
-        try:
-            r = requests.get(s["url"], headers=HEADERS, timeout=20)
-            r.raise_for_status()
-            r.encoding = "utf-8"
-            films = parse(r.text)
-        except Exception as e:
-            print(f"Hata ({s['name']}): {e}")
-            films = []
-        print(f"{s['name']}: {len(films)} film")
-        for f in films:
-            print(f"  - {f['film']} [{f['version']}] {', '.join(f['times'])}")
-        cinemas.append({
-            "name": s["name"],
-            "address": s["address"],
-            "source": "beyazperde.com",
-            "sessions": [{**f, "date": today} for f in films],
-        })
-        time.sleep(3)
+    for c in CINEMAS:
+        sessions = []
+        for day in dates:
+            url = f"{c['url']}?d={day.strftime('%Y%m%d')}"
+            try:
+                r = requests.get(url, headers=HEADERS, timeout=20)
+                r.raise_for_status()
+                r.encoding = "utf-8"
+                films = parse(r.text)
+            except Exception as e:
+                print(f"  Hata ({day}): {e}")
+                films = []
+            print(f"  {c['name']} {day.isoformat()}: {len(films)} film")
+            for f in films:
+                print(f"    - {f['film']} [{f['version']}] {', '.join(f['times'])}")
+            sessions += [{**f, "date": day.isoformat()} for f in films]
+            time.sleep(3)
+        cinemas.append({"name": c["name"], "address": c["address"],
+                        "source": "boxofficeturkiye.com", "sessions": sessions})
 
     if not any(c["sessions"] for c in cinemas):
-        raise SystemExit("Hiç seans alınamadı, eski veri korundu.")
-
+        raise SystemExit("Seans alınamadı, eski veri korundu.")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({
-            "updated": datetime.now(timezone.utc).isoformat(),
-            "date": today,
-            "cinemas": cinemas,
-        }, f, ensure_ascii=False, indent=2)
+        json.dump({"updated": datetime.now(timezone.utc).isoformat(),
+                   "dates": [d.isoformat() for d in dates], "cinemas": cinemas},
+                  f, ensure_ascii=False, indent=2)
     print("Yazıldı:", OUT)
 
 if __name__ == "__main__":
