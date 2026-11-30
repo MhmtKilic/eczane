@@ -36,7 +36,6 @@ def download_poster(sess, remote_url):
         return ""
     if remote_url.startswith("data/cards/posters/"):
         fname = os.path.basename(remote_url)
-        # Uzak URL'yi yeniden kur (klasör 2 haneli film ID sonu)
         m = re.match(r"(\d+)-", fname)
         if not m:
             return remote_url
@@ -164,22 +163,28 @@ def parse_district(raw_html, sess):
     return by_cinema
 
 
+def fetch_html(sess, url):
+    # Önce parametresiz ilçe sayfasını çağırıp çerez oturt, sonra hedef URL'ye git
+    sess.get(DISTRICT_URL, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.comseanslar"}, timeout=20)
+    r = sess.get(url, impersonate="chrome", headers={"Referer": DISTRICT_URL}, timeout=20)
+    r.raise_for_status()
+    r.encoding = "utf-8"
+    return r.text
+
+
 def main():
     today = datetime.now(TZ).date()
     dates = target_dates(today)
     print("Çekilecek günler:", [d.isoformat() for d in dates])
     sess = requests.Session()
-    sess.get("https://boxofficeturkiye.com", impersonate="chrome", timeout=15)
 
     all_sessions = {c["name"]: [] for c in CINEMAS}
 
     for day in dates:
-        url = f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
+        url = DISTRICT_URL if day == today else f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
         try:
-            r = sess.get(url, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.comseanslar/sehir/tekirdag"}, timeout=20)
-            r.raise_for_status()
-            r.encoding = "utf-8"
-            parsed = parse_district(r.text, sess)
+            raw = fetch_html(sess, url)
+            parsed = parse_district(raw, sess)
             for cname in all_sessions:
                 films = parsed.get(cname, [])
                 print(f"  {cname} {day.isoformat()}: {len(films)} film")
