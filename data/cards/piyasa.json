@@ -1,0 +1,78 @@
+{
+  "updated": "2026-11-30T08:30:12.898372+00:00",
+  "source_date": "30.11.2026 11:30",
+  "items": [
+    {
+      "code": "GRA",
+      "name": "Gram Altın",
+      "group": "altin",
+      "buy": 6014.44,
+      "sell": 0.09,
+      "change": 0.09
+    },
+    {
+      "code": "CEYREKALTIN",
+      "name": "Çeyrek Altın",
+      "group": "altin",
+      "buy": 10235.0,
+      "sell": 1.04,
+      "change": 1.04
+    },
+    {
+      "code": "YARIMALTIN",
+      "name": "Yarım Altın",
+      "group": "altin",
+      "buy": 20465.0,
+      "sell": 1.01,
+      "change": 1.01
+    },
+    {
+      "code": "TAMALTIN",
+      "name": "Tam Altın",
+      "group": "altin",
+      "buy": 40925.0,
+      "sell": 1.0,
+      "change": 1.0
+    },
+    {
+      "code": "ATAALTIN",
+      "name": "Ata Altın",
+      "group": "altin",
+      "buy": 43055.0,
+      "sell": 1.01,
+      "change": 1.01
+    },
+    {
+      "code": "ONS",
+      "name": "Ons Altın ($)",
+      "group": "altin",
+      "buy": 3652.83,
+      "sell": -0.04,
+      "change": -0.04
+    },
+    {
+      "code": "USD",
+      "name": "ABD Doları",
+      "group": "doviz",
+      "buy": 51.4105,
+      "sell": 0.09,
+      "change": 0.09
+    },
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "group": "doviz",
+      "buy": 56.0947,
+      "sell": -0.07,
+      "change": -0.07
+    },
+    {
+      "code": "CHF",
+      "name": "İsviçre Frangı",
+      "group": "doviz",
+      "buy": 60.6353,
+      "sell": -0.4,
+      "change": -0.4
+    }
+  ]
+}

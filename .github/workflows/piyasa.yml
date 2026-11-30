@@ -1,0 +1,22 @@
+name: Döviz ve Altın (saatlik)
+on:
+  schedule:
+    - cron: "15 6-16 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  piyasa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/piyasa.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/cards/piyasa.json
+          git diff --cached --quiet || (git commit -m "döviz ve altın güncellendi" && git push)

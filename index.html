@@ -118,6 +118,19 @@
       </div>
       <div class="poster-strip" id="sn-posters"></div>
     </a>
+
+    <a class="card" id="card-piyasa" data-key="piyasa" href="piyasa.html">
+      <div>
+        <div class="card-h">
+          <div class="ico" style="background:#12b886">💰</div>
+          <b>Altın &amp; Döviz</b>
+          <span class="go">›</span>
+        </div>
+        <div class="big" id="py-gram">—</div>
+        <div class="sub" id="py-sub">Gram Altın</div>
+      </div>
+      <div class="names" id="py-ceyrek">Çeyrek: —</div>
+    </a>
   </div>
 
   <div id="extra"></div>
@@ -277,12 +290,33 @@ async function loadSinema() {
   }
 }
 
+
+async function loadPiyasa() {
+  try {
+    const d = await get("data/cards/piyasa.json");
+    const map = Object.fromEntries((d.items || []).map(x => [x.code, x]));
+    const f = n => n == null ? "—" : "₺" + Number(n).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const g = map.GRA, c = map.CEYREKALTIN;
+    if (g) {
+      $("py-gram").textContent = f(g.sell);
+      const chg = g.change || 0;
+      $("py-sub").textContent = `Gram Altın ${chg > 0 ? "▲" : chg < 0 ? "▼" : "•"} %${Math.abs(chg).toFixed(2)}`;
+    }
+    if (c) {
+      $("py-ceyrek").innerHTML = `Çeyrek: <b>${esc(f(c.sell))}</b>`;
+    }
+  } catch (e) {
+    $("py-gram").textContent = "Veri yok";
+  }
+}
+
 restoreOrder();
 initDragSort();
 tick();
 setInterval(tick, 30000);
 loadEczane().catch(() => {});
 loadSinema().catch(() => {});
+loadPiyasa().catch(() => {});
 </script>
 <script src="weather-card.js"></script>
 </body>

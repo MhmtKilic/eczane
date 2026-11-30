@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f9">
+<title>Döviz &amp; Altın</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tab { flex:1; padding:9px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:13px; font-weight:700; text-align:center; cursor:pointer; }
+  .tab.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .calc { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:12px; display:flex; gap:8px; align-items:center; }
+  .calc input, .calc select { border:1px solid var(--line); background:var(--bg); border-radius:10px; padding:8px 10px; font-size:14px; font-weight:700; color:var(--text); }
+  .calc input { width:92px; }
+  .calc select { flex:1; min-width:0; }
+  .calc-res { font-size:14px; font-weight:800; color:var(--blue); white-space:nowrap; }
+  .p-card { display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:15px; padding:12px 14px; margin-bottom:8px; }
+  .p-name { font-size:14px; font-weight:700; color:var(--text); }
+  .p-sub { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .p-right { text-align:right; }
+  .p-sell { font-size:15px; font-weight:800; color:var(--text); }
+  .chg { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:6px; margin-top:2px; }
+  .chg.up { background:#ebfbee; color:#2b8a3e; }
+  .chg.dn { background:#fff5f5; color:#c92a2a; }
+  .chg.fl { background:var(--bg); color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <a class="back" href="index.html">‹</a>
+    <div style="flex:1"><small id="info"></small><h1>Döviz &amp; Altın</h1></div>
+  </div>
+  <div class="calc">
+    <input type="number" id="amt" value="1" min="0" step="any">
+    <select id="unit"></select>
+    <div class="calc-res" id="res">—</div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" data-g="all">Tümü</div>
+    <div class="tab" data-g="altin">Altın &amp; Gümüş</div>
+    <div class="tab" data-g="doviz">Döviz</div>
+  </div>
+  <div id="list"><div class="empty">Yükleniyor…</div></div>
+  <p class="note">Serbest piyasa gösterge kurlarıdır. Kuyumcu ve banka makasları farklılık gösterebilir.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'" }[c]));
+const fmt = (n, code) => n == null ? "—" : (code === "ONS" ? "$" : "₺") + Number(n).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let items = [], curGroup = "all";
+
+function calc() {
+  const it = items[+$("unit").value];
+  const v = parseFloat($("amt").value) || 0;
+  if (!it) return;
+  $("res").textContent = fmt(v * it.sell, it.code);
+}
+
+function render() {
+  const list = curGroup === "all" ? items : items.filter(x => x.group === curGroup);
+  $("list").innerHTML = list.map(x => {
+    const c = x.change || 0;
+    const cls = c > 0 ? "up" : c < 0 ? "dn" : "fl";
+    const sign = c > 0 ? "▲ %" : c < 0 ? "▼ %" : "%";
+    return `<div class="p-card">
+      <div>
+        <div class="p-name">${esc(x.name)}</div>
+        <div class="p-sub">Alış: ${esc(fmt(x.buy, x.code))}</div>
+      </div>
+      <div class="p-right">
+        <div class="p-sell">${esc(fmt(x.sell, x.code))}</div>
+        <span class="chg ${cls}">${sign}${Math.abs(c).toFixed(2)}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function init() {
+  const r = await fetch("data/cards/piyasa.json?t=" + Date.now(), { cache: "no-store" });
+  const d = await r.json();
+  items = d.items || [];
+  const upd = d.source_date || (d.updated ? new Date(d.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "");
+  $("info").textContent = upd ? `Güncelleme: ${upd}` : "Serbest Piyasa";
+  $("unit").innerHTML = items.map((x, i) => `<option value="${i}">${esc(x.name)}</option>`).join("");
+  $("amt").oninput = calc;
+  $("unit").onchange = calc;
+  document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+    t.classList.add("on");
+    curGroup = t.dataset.g;
+    render();
+  });
+  calc();
+  render();
+}
+init().catch(() => { $("list").innerHTML = '<div class="empty">Piyasa verisi henüz yok.</div>'; });
+</script>
+</body>
+</html>
