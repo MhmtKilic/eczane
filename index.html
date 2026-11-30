@@ -68,6 +68,34 @@ body {
   margin-top: 7px;
 }
 
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: var(--panel-shadow);
+  transition: transform .18s ease, background .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:active {
+  transform: scale(.91);
+}
+
 .drag-hint {
   font-size: 10px;
   color: var(--muted);
@@ -276,10 +304,15 @@ body {
   .hero h1 {
     font-size:25px;
   }
+
+  .drag-hint {
+    padding:8px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .card {
+  .card,
+  .theme-toggle {
     transition:none;
   }
 }
@@ -304,9 +337,22 @@ body {
       </div>
     </div>
 
-    <div class="drag-hint">
-      <div>✥</div>
-      Kartları<br>sıralayabilirsin
+    <div class="hero-actions">
+
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Temayı değiştir"
+        title="Temayı değiştir">
+        🌙
+      </button>
+
+      <div class="drag-hint">
+        <div>✥</div>
+        Kartları<br>sıralayabilirsin
+      </div>
+
     </div>
   </header>
 
@@ -402,6 +448,73 @@ body {
 "use strict";
 
 const $ = id => document.getElementById(id);
+
+/* TEMA YÖNETİMİ */
+
+const THEME_KEY = "panel_theme_v1";
+
+function getSystemTheme() {
+  return window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+}
+
+function applyTheme(theme) {
+  const selected = theme === "dark" ? "dark" : "light";
+
+  document.documentElement.dataset.theme = selected;
+
+  const button = $("theme-toggle");
+
+  if (button) {
+    button.textContent = selected === "dark" ? "☀️" : "🌙";
+
+    button.setAttribute(
+      "aria-label",
+      selected === "dark"
+        ? "Açık temaya geç"
+        : "Koyu temaya geç"
+    );
+
+    button.title = selected === "dark"
+      ? "Açık temaya geç"
+      : "Koyu temaya geç";
+  }
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  if (meta) {
+    meta.content = selected === "dark"
+      ? "#0f1320"
+      : "#f3f5f9";
+  }
+}
+
+function initTheme() {
+  let savedTheme = null;
+
+  try {
+    savedTheme = localStorage.getItem(THEME_KEY);
+  } catch {}
+
+  applyTheme(
+    savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : getSystemTheme()
+  );
+
+  $("theme-toggle").addEventListener("click",() => {
+    const current = document.documentElement.dataset.theme;
+    const next = current === "dark" ? "light" : "dark";
+
+    applyTheme(next);
+
+    try {
+      localStorage.setItem(THEME_KEY,next);
+    } catch {}
+  });
+}
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({
@@ -830,6 +943,8 @@ async function loadPiyasa() {
   }
 }
 
+initTheme();
+
 restoreOrder();
 initDragSort();
 
@@ -846,4 +961,5 @@ loadPiyasa();
 <script src="weather-card.js"></script>
 
 </body>
-</html>
+  </html>
+  
