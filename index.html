@@ -1,300 +1,436 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f5f9">
-<title>Panel · Çerkezköy</title>
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="Çerkezköy günlük şehir paneli">
+<title>Günlük Panel · Çerkezköy</title>
 <link rel="stylesheet" href="app.css">
+
 <style>
-  :root {
-    --panel-radius: 20px;
-    --panel-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    --panel-shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.08);
-  }
+:root {
+  --panel-radius: 22px;
+  --panel-shadow: 0 5px 22px rgba(25,35,55,.045);
+  --panel-shadow-hover: 0 10px 28px rgba(25,35,55,.09);
+  --panel-gap: 13px;
+}
 
-  .hero {
-    padding: 8px 2px 16px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 8px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-  }
-  .hero h1 {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -0.6px;
-    margin: 0;
-    line-height: 1.15;
-  }
-  .hero-loc {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-    font-weight: 500;
-  }
-  .drag-hint {
-    font-size: 11px;
-    color: var(--muted);
-    text-align: right;
-    line-height: 1.35;
-    background: color-mix(in srgb, var(--card) 75%, transparent);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 6px 9px;
-    flex-shrink: 0;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
-    align-items: stretch;
+body {
+  background: var(--bg);
+}
+
+.phone {
+  padding: 20px 16px 32px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 2px 24px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+  margin-bottom: 13px;
+}
+
+.hero h1 {
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -1.1px;
+  margin: 0;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.hero-loc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.drag-hint {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 9px 11px;
+  flex-shrink: 0;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--panel-gap);
+  align-items: stretch;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 158px;
+  margin: 0;
+  padding: 15px;
+  border-radius: var(--panel-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--panel-shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .18s ease,box-shadow .18s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: var(--accent);
+  opacity: .9;
+}
+
+.card:active {
+  transform: scale(.975);
+}
+
+.card:hover {
+  box-shadow: var(--panel-shadow-hover);
+}
+
+.card.dragging {
+  opacity: .9;
+  transform: scale(1.035);
+  z-index: 50;
+  box-shadow: 0 15px 35px rgba(15,23,42,.18);
+  outline: 2px solid var(--blue,#3b82f6);
+}
+
+.card.drag-over {
+  outline: 2px dashed var(--blue,#3b82f6);
+}
+
+#card-eczane { --accent:#fa5252; }
+#card-hava { --accent:#f59f00; }
+#card-sinema {
+  --accent:#845ef7;
+  grid-column:1/-1;
+  min-height:174px;
+}
+#card-piyasa { --accent:#12b886; }
+
+.card-h {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+
+.card-h b {
+  font-size:13px;
+  font-weight:750;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.card .ico {
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  font-size:17px;
+  flex:0 0 36px;
+  display:grid;
+  place-items:center;
+  color:white;
+  box-shadow:0 4px 10px rgba(15,23,42,.12);
+}
+
+.card .go {
+  margin-left:auto;
+  font-size:20px;
+  color:var(--muted);
+}
+
+.card .big {
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:-.7px;
+  margin-top:15px;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+
+.card .sub {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+  line-height:1.45;
+}
+
+.card .names {
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:11px;
+  line-height:1.7;
+  color:var(--text);
+}
+
+.card .names:empty {
+  display:none;
+}
+
+.poster-strip {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  margin-top:13px;
+  padding:10px 1px 3px;
+  border-top:1px solid var(--line);
+}
+
+.poster-strip::-webkit-scrollbar {
+  display:none;
+}
+
+.mini-poster {
+  width:43px;
+  height:63px;
+  border-radius:8px;
+  object-fit:cover;
+  flex:0 0 43px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  box-shadow:0 3px 8px rgba(0,0,0,.1);
+}
+
+#card-sinema .mini-poster {
+  width:47px;
+  height:68px;
+  flex-basis:47px;
+}
+
+#extra:not(:empty) {
+  margin-top:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.note {
+  margin-top:22px;
+  font-size:10px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.5;
+}
+
+@media(max-width:360px) {
+  .phone {
+    padding:15px 11px 25px;
   }
 
   .card {
-    position: relative;
-    overflow: hidden;
-    margin: 0;
-    border-radius: var(--panel-radius);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--card);
-    border: 1px solid var(--line);
-    box-shadow: var(--panel-shadow);
-    transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-  }
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--accent, transparent);
-    opacity: 0.85;
-  }
-  .card:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--panel-shadow-hover);
-  }
-  .card.dragging {
-    opacity: 0.88;
-    transform: scale(1.03);
-    z-index: 50;
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
-    outline: 2px solid var(--blue, #3b82f6);
-  }
-  .card.drag-over {
-    outline: 2px dashed var(--blue, #3b82f6);
-    background: var(--bg);
+    padding:12px;
+    min-height:150px;
   }
 
-  #card-eczane { --accent: #fa5252; }
-  #card-hava   { --accent: #f59f00; }
-  #card-sinema { --accent: #845ef7; grid-column: 1 / -1; }
-  #card-piyasa { --accent: #12b886; }
-
-  #card-sinema .mini-poster {
-    width: 46px;
-    height: 66px;
-    flex: 0 0 46px;
-  }
-
-  .card-h {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card-h b {
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .card .ico {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    font-size: 15px;
-    flex: 0 0 32px;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
-  }
-  .card .go {
-    margin-left: auto;
-    font-size: 17px;
-    color: var(--muted);
-    line-height: 1;
-  }
   .card .big {
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.45px;
-    margin-top: 10px;
-    line-height: 1.15;
-  }
-  .card .sub {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 3px;
-    line-height: 1.35;
-  }
-  .card .names {
-    margin-top: 9px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--line);
-    font-size: 11.5px;
-    line-height: 1.45;
-    color: var(--text);
-  }
-  .card .names:empty {
-    display: none;
+    font-size:20px;
   }
 
-  .poster-strip {
-    display: flex;
-    gap: 7px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-top: 10px;
-    padding-top: 9px;
-    padding-bottom: 2px;
-    border-top: 1px dashed var(--line);
+  .hero h1 {
+    font-size:25px;
   }
-  .poster-strip::-webkit-scrollbar {
-    display: none;
-  }
-  .mini-poster {
-    width: 40px;
-    height: 58px;
-    border-radius: 8px;
-    object-fit: cover;
-    flex: 0 0 40px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
-  }
+}
 
-  #extra:not(:empty) {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+@media(prefers-reduced-motion:reduce) {
+  .card {
+    transition:none;
   }
-
-  .note {
-    margin-top: 14px;
-    font-size: 11.5px;
-    color: var(--muted);
-    text-align: center;
-  }
+}
 </style>
 </head>
-<body>
-<div class="phone">
-  <div class="hero">
-    <div>
-      <div class="hero-badge">🕒 <span id="clock">Yükleniyor…</span></div>
-      <h1>Günlük Panel</h1>
-      <div class="hero-loc">📍 Çerkezköy, Tekirdağ</div>
-    </div>
-    <div class="drag-hint">Basılı tut &amp;<br>sırala ⇅</div>
-  </div>
 
-  <div class="cards-grid" id="grid">
-    <a class="card" id="card-eczane" data-key="eczane" href="eczane.html?ilce=Çerkezköy">
+<body>
+
+<div class="phone">
+
+  <header class="hero">
+    <div>
+      <div class="hero-badge">
+        <span>🕒</span>
+        <span id="clock">Yükleniyor…</span>
+      </div>
+
+      <h1>Günlük Panel</h1>
+
+      <div class="hero-loc">
+        📍 Çerkezköy, Tekirdağ
+      </div>
+    </div>
+
+    <div class="drag-hint">
+      <div>✥</div>
+      Kartları<br>sıralayabilirsin
+    </div>
+  </header>
+
+  <main class="cards-grid" id="grid">
+
+    <a class="card" id="card-eczane"
+       data-key="eczane"
+       href="eczane.html?ilce=Çerkezköy">
+
       <div>
         <div class="card-h">
           <div class="ico" style="background:#fa5252">💊</div>
-          <b>Eczane</b>
+          <b>Nöbetçi Eczane</b>
           <span class="go">›</span>
         </div>
+
         <div class="big" id="ph-count">Yükleniyor…</div>
         <div class="sub" id="ph-sub">Çerkezköy · Nöbetçi listesi</div>
       </div>
+
       <div class="names" id="ph-names"></div>
     </a>
 
-    <a class="card" id="card-hava" data-key="hava" href="hava.html">
+    <a class="card" id="card-hava"
+       data-key="hava"
+       href="hava.html">
+
       <div>
         <div class="card-h">
           <div class="ico" style="background:#f59f00">🌤</div>
-          <b>Hava</b>
+          <b>Hava Durumu</b>
           <span class="go">›</span>
         </div>
+
         <div class="big" id="hv-temp">—</div>
         <div class="sub" id="hv-sub">Çerkezköy</div>
       </div>
+
       <div class="names" id="hv-range"></div>
     </a>
 
-    <a class="card" id="card-sinema" data-key="sinema" href="sinema.html">
+    <a class="card" id="card-sinema"
+       data-key="sinema"
+       href="sinema.html">
+
       <div>
         <div class="card-h">
           <div class="ico" style="background:#845ef7">🎬</div>
-          <b>Sinema</b>
+          <b>Sinema & Vizyondakiler</b>
           <span class="go">›</span>
         </div>
+
         <div class="big" id="sn-count">Yükleniyor…</div>
         <div class="sub" id="sn-sub">Bugün vizyonda</div>
       </div>
-      <div class="poster-strip" id="sn-posters" style="display:none"></div>
+
+      <div class="poster-strip"
+           id="sn-posters"
+           style="display:none"></div>
     </a>
 
-    <a class="card" id="card-piyasa" data-key="piyasa" href="piyasa.html">
+    <a class="card" id="card-piyasa"
+       data-key="piyasa"
+       href="piyasa.html">
+
       <div>
         <div class="card-h">
           <div class="ico" style="background:#12b886">💰</div>
-          <b>Altın &amp; Döviz</b>
+          <b>Altın & Döviz</b>
           <span class="go">›</span>
         </div>
+
         <div class="big" id="py-gram">Yükleniyor…</div>
         <div class="sub" id="py-sub">Gram Altın</div>
       </div>
-      <div class="names" id="py-ceyrek">Çeyrek: —</div>
+
+      <div class="names" id="py-ceyrek">
+        Çeyrek: —
+      </div>
     </a>
-  </div>
+
+  </main>
 
   <div id="extra"></div>
 
-  <p class="note">Kartların yerini değiştirmek için üzerine basılı tutup sürükleyin.</p>
+  <p class="note">
+    Kartların yerini değiştirmek için basılı tutup sürükleyebilirsin.
+  </p>
+
 </div>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
+
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const pad = n => String(n).padStart(2, "0");
+  ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c])
+);
+
+const pad = n => String(n).padStart(2,"0");
 
 const isSafeUrl = u => {
   if (!u || typeof u !== "string") return false;
+
   const trimmed = u.trim();
-  if (trimmed.startsWith("/") || trimmed.startsWith("./") || trimmed.startsWith("../")) return true;
+
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("./") ||
+    trimmed.startsWith("../")
+  ) return true;
+
   try {
-    const parsed = new URL(trimmed, window.location.origin);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
+    const parsed = new URL(trimmed,window.location.origin);
+
+    return parsed.protocol === "https:" ||
+           parsed.protocol === "http:";
   } catch {
     return false;
   }
@@ -302,50 +438,68 @@ const isSafeUrl = u => {
 
 const get = async u => {
   const sep = u.includes("?") ? "&" : "?";
-  const r = await fetch(`${u}${sep}t=${Date.now()}`, { cache: "no-store" });
+
+  const r = await fetch(
+    `${u}${sep}t=${Date.now()}`,
+    {cache:"no-store"}
+  );
+
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
+
   return r.json();
 };
 
 function istParts(date = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Istanbul",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false
+  const parts = new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Europe/Istanbul",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit",
+    hour:"2-digit",
+    minute:"2-digit",
+    hour12:false
   }).formatToParts(date);
-  const map = Object.fromEntries(parts.filter(p => p.type !== "literal").map(p => [p.type, p.value]));
+
+  const map = Object.fromEntries(
+    parts
+      .filter(p => p.type !== "literal")
+      .map(p => [p.type,p.value])
+  );
+
   return {
-    year: Number(map.year),
-    month: Number(map.month),
-    day: Number(map.day),
-    hour: Number(map.hour === "24" ? "0" : map.hour)
+    year:Number(map.year),
+    month:Number(map.month),
+    day:Number(map.day),
+    hour:Number(map.hour === "24" ? "0" : map.hour)
   };
 }
 
 const todayIso = () => {
-  const { year, month, day } = istParts();
+  const {year,month,day} = istParts();
+
   return `${year}-${pad(month)}-${pad(day)}`;
 };
 
 function activeDate() {
-  const { year, month, day, hour } = istParts();
-  const base = new Date(Date.UTC(year, month - 1, day));
-  if (hour < 8) base.setUTCDate(base.getUTCDate() - 1);
-  return `${base.getUTCFullYear()}-${pad(base.getUTCMonth() + 1)}-${pad(base.getUTCDate())}`;
+  const {year,month,day,hour} = istParts();
+
+  const base = new Date(Date.UTC(year,month-1,day));
+
+  if (hour < 8) {
+    base.setUTCDate(base.getUTCDate()-1);
+  }
+
+  return `${base.getUTCFullYear()}-${pad(base.getUTCMonth()+1)}-${pad(base.getUTCDate())}`;
 }
 
 function tick() {
-  $("clock").textContent = new Date().toLocaleString("tr-TR", {
-    timeZone: "Europe/Istanbul",
-    day: "numeric",
-    month: "short",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit"
+  $("clock").textContent = new Date().toLocaleString("tr-TR",{
+    timeZone:"Europe/Istanbul",
+    day:"numeric",
+    month:"short",
+    weekday:"short",
+    hour:"2-digit",
+    minute:"2-digit"
   });
 }
 
@@ -353,11 +507,19 @@ const ORDER_KEY = "panel_card_order_v1";
 
 function restoreOrder() {
   try {
-    const saved = JSON.parse(localStorage.getItem(ORDER_KEY) || "[]");
+    const saved = JSON.parse(
+      localStorage.getItem(ORDER_KEY) || "[]"
+    );
+
     if (!Array.isArray(saved)) return;
+
     const grid = $("grid");
+
     saved.forEach(k => {
-      const el = grid.querySelector(`.card[data-key="${CSS.escape(String(k))}"]`);
+      const el = [...grid.children].find(
+        card => card.dataset.key === String(k)
+      );
+
       if (el) grid.appendChild(el);
     });
   } catch {}
@@ -365,13 +527,20 @@ function restoreOrder() {
 
 function saveOrder() {
   try {
-    const keys = [...$("grid").querySelectorAll(".card[data-key]")].map(el => el.dataset.key);
-    localStorage.setItem(ORDER_KEY, JSON.stringify(keys));
+    const keys = [
+      ...$("grid").querySelectorAll(".card[data-key]")
+    ].map(el => el.dataset.key);
+
+    localStorage.setItem(
+      ORDER_KEY,
+      JSON.stringify(keys)
+    );
   } catch {}
 }
 
 function initDragSort() {
   const grid = $("grid");
+
   let dragEl = null;
   let pressTimer = null;
   let startX = 0;
@@ -379,7 +548,9 @@ function initDragSort() {
   let blockNextClick = false;
 
   const clearMarks = () => {
-    grid.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+    grid.querySelectorAll(".drag-over").forEach(
+      el => el.classList.remove("drag-over")
+    );
   };
 
   const cancelPending = () => {
@@ -390,99 +561,161 @@ function initDragSort() {
   const beginDrag = el => {
     dragEl = el;
     blockNextClick = true;
+
     el.classList.add("dragging");
+
     if (navigator.vibrate) navigator.vibrate(25);
   };
 
   const finishDrag = () => {
     cancelPending();
+
     if (dragEl) {
       dragEl.classList.remove("dragging");
+
       saveOrder();
+
       dragEl = null;
-      setTimeout(() => { blockNextClick = false; }, 120);
+
+      setTimeout(() => {
+        blockNextClick = false;
+      },120);
     }
+
     clearMarks();
   };
 
-  const moveAt = (clientX, clientY) => {
+  const moveAt = (clientX,clientY) => {
     if (!dragEl) {
-      if (pressTimer && Math.hypot(clientX - startX, clientY - startY) > 8) {
+      if (
+        pressTimer &&
+        Math.hypot(clientX-startX,clientY-startY)>8
+      ) {
         cancelPending();
       }
+
       return;
     }
+
     clearMarks();
-    const target = document.elementFromPoint(clientX, clientY)?.closest("#grid .card");
+
+    const target = document
+      .elementFromPoint(clientX,clientY)
+      ?.closest("#grid .card");
+
     if (target && target !== dragEl) {
       target.classList.add("drag-over");
+
       const cards = [...grid.children];
+
       const fromIdx = cards.indexOf(dragEl);
       const toIdx = cards.indexOf(target);
-      if (fromIdx < toIdx) grid.insertBefore(dragEl, target.nextSibling);
-      else grid.insertBefore(dragEl, target);
+
+      if (fromIdx < toIdx) {
+        grid.insertBefore(dragEl,target.nextSibling);
+      } else {
+        grid.insertBefore(dragEl,target);
+      }
     }
   };
 
   grid.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("click", e => {
+
+    card.addEventListener("click",e => {
       if (blockNextClick) {
         e.preventDefault();
         e.stopPropagation();
       }
-    }, true);
+    },true);
 
-    card.addEventListener("touchstart", e => {
+    card.addEventListener("touchstart",e => {
       if (e.touches.length !== 1) return;
+
       const t = e.touches[0];
+
       startX = t.clientX;
       startY = t.clientY;
+
       cancelPending();
-      pressTimer = setTimeout(() => beginDrag(card), 280);
-    }, { passive: true });
 
-    card.addEventListener("touchmove", e => {
+      pressTimer = setTimeout(
+        () => beginDrag(card),
+        280
+      );
+    },{passive:true});
+
+    card.addEventListener("touchmove",e => {
       if (!e.touches.length) return;
+
       const t = e.touches[0];
+
       if (dragEl) e.preventDefault();
-      moveAt(t.clientX, t.clientY);
-    }, { passive: false });
 
-    card.addEventListener("touchend", finishDrag);
-    card.addEventListener("touchcancel", finishDrag);
+      moveAt(t.clientX,t.clientY);
+    },{passive:false});
 
-    card.addEventListener("mousedown", e => {
+    card.addEventListener("touchend",finishDrag);
+    card.addEventListener("touchcancel",finishDrag);
+
+    card.addEventListener("mousedown",e => {
       if (e.button !== 0) return;
+
       startX = e.clientX;
       startY = e.clientY;
+
       cancelPending();
-      pressTimer = setTimeout(() => beginDrag(card), 260);
+
+      pressTimer = setTimeout(
+        () => beginDrag(card),
+        260
+      );
     });
   });
 
-  window.addEventListener("mousemove", e => {
-    if (dragEl || pressTimer) moveAt(e.clientX, e.clientY);
+  window.addEventListener("mousemove",e => {
+    if (dragEl || pressTimer) {
+      moveAt(e.clientX,e.clientY);
+    }
   });
-  window.addEventListener("mouseup", finishDrag);
+
+  window.addEventListener("mouseup",finishDrag);
+
+  window.addEventListener("blur",finishDrag);
 }
 
 async function loadEczane() {
   try {
     const idx = await get("data/index.json");
+
     const slug = idx?.districts?.["Çerkezköy"];
+
     if (!slug) {
       $("ph-count").textContent = "Liste yok";
       $("ph-sub").textContent = "Çerkezköy kaydı bulunamadı";
       $("ph-names").innerHTML = "";
       return;
     }
+
     const day = activeDate();
+
     const d = await get(`data/${day}/${slug}.json`);
+
     const items = Array.isArray(d?.items) ? d.items : [];
-    $("ph-count").textContent = items.length ? `${items.length} eczane` : "Kayıt yok";
+
+    $("ph-count").textContent = items.length
+      ? `${items.length} eczane`
+      : "Kayıt yok";
+
     $("ph-sub").textContent = `${day} · 08:00 değişim`;
-    $("ph-names").innerHTML = items.slice(0, 2).map(e => esc(e.name)).join("<br>")
-      + (items.length > 2 ? `<br><span style="color:var(--muted)">+${items.length - 2} daha</span>` : "");
+
+    $("ph-names").innerHTML =
+      items.slice(0,2)
+        .map(e => esc(e.name))
+        .join("<br>") +
+      (items.length > 2
+        ? `<br><span style="color:var(--muted)">+${items.length-2} daha</span>`
+        : "");
+
   } catch {
     $("ph-count").textContent = "Liste yok";
     $("ph-sub").textContent = "Veri alınamadı";
@@ -493,7 +726,9 @@ async function loadEczane() {
 async function loadSinema() {
   try {
     const d = await get("data/cards/sinema.json");
+
     const today = todayIso();
+
     const seen = new Map();
 
     (d?.cinemas || [])
@@ -502,20 +737,42 @@ async function loadSinema() {
         (c?.sessions || [])
           .filter(s => s?.date === today && s?.film)
           .forEach(s => {
-            const safePoster = isSafeUrl(s.poster) ? s.poster.trim() : "";
-            if (!seen.has(s.film) || (!seen.get(s.film) && safePoster)) {
-              seen.set(s.film, safePoster);
+            const safePoster = isSafeUrl(s.poster)
+              ? s.poster.trim()
+              : "";
+
+            if (
+              !seen.has(s.film) ||
+              (!seen.get(s.film) && safePoster)
+            ) {
+              seen.set(s.film,safePoster);
             }
           });
       });
 
-    const entries = [...seen.entries()].filter(([, poster]) => Boolean(poster));
-    $("sn-count").textContent = seen.size ? `${seen.size} film` : "Seans yok";
-    $("sn-sub").textContent = seen.size ? "Bugün vizyonda · Center" : "Bugün seans görünmüyor";
-    $("sn-posters").style.display = entries.length ? "flex" : "none";
+    const entries = [...seen.entries()]
+      .filter(([,poster]) => Boolean(poster));
+
+    $("sn-count").textContent = seen.size
+      ? `${seen.size} film`
+      : "Seans yok";
+
+    $("sn-sub").textContent = seen.size
+      ? "Bugün vizyonda · Center"
+      : "Bugün seans görünmüyor";
+
+    $("sn-posters").style.display =
+      entries.length ? "flex" : "none";
+
     $("sn-posters").innerHTML = entries
-      .map(([film, poster]) => `<img class="mini-poster" src="${esc(poster)}" alt="${esc(film)}" loading="lazy">`)
+      .map(([film,poster]) =>
+        `<img class="mini-poster"
+          src="${esc(poster)}"
+          alt="${esc(film)}"
+          loading="lazy">`
+      )
       .join("");
+
   } catch {
     $("sn-count").textContent = "Veri yok";
     $("sn-sub").textContent = "Vizyon listesi alınamadı";
@@ -526,28 +783,47 @@ async function loadSinema() {
 async function loadPiyasa() {
   try {
     const d = await get("data/cards/piyasa.json");
-    const map = Object.fromEntries((d?.items || []).map(x => [x.code, x]));
-    const f = n => n == null || Number.isNaN(Number(n))
-      ? "—"
-      : "₺" + Number(n).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const map = Object.fromEntries(
+      (d?.items || []).map(x => [x.code,x])
+    );
+
+    const f = n =>
+      n == null || Number.isNaN(Number(n))
+        ? "—"
+        : "₺" + Number(n).toLocaleString("tr-TR",{
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+          });
 
     const g = map.GRA;
     const c = map.CEYREKALTIN;
 
     if (g) {
       $("py-gram").textContent = f(g.sell);
+
       const chg = Number(g.change) || 0;
-      const arrow = chg > 0 ? "▲" : chg < 0 ? "▼" : "•";
-      $("py-sub").textContent = `Gram Altın ${arrow} %${Math.abs(chg).toFixed(2)}`;
+
+      const arrow = chg > 0
+        ? "▲"
+        : chg < 0
+          ? "▼"
+          : "•";
+
+      $("py-sub").textContent =
+        `Gram Altın ${arrow} %${Math.abs(chg).toFixed(2)}`;
+
     } else {
       $("py-gram").textContent = "—";
     }
 
     if (c) {
-      $("py-ceyrek").innerHTML = `Çeyrek: <b>${esc(f(c.sell))}</b>`;
+      $("py-ceyrek").innerHTML =
+        `Çeyrek: <b>${esc(f(c.sell))}</b>`;
     } else {
       $("py-ceyrek").innerHTML = "Çeyrek: —";
     }
+
   } catch {
     $("py-gram").textContent = "Veri yok";
     $("py-sub").textContent = "Piyasa verisi alınamadı";
@@ -556,13 +832,18 @@ async function loadPiyasa() {
 
 restoreOrder();
 initDragSort();
+
 tick();
-setInterval(tick, 30000);
+
+setInterval(tick,30000);
+
 loadEczane();
 loadSinema();
 loadPiyasa();
+
 </script>
+
 <script src="weather-card.js"></script>
+
 </body>
-  </html>
-  
+</html>
