@@ -25,7 +25,7 @@ CINEMAS = [
     },
 ]
 
-DISTRICT_URL = "https://boxofficeturkiye.com"
+DISTRICT_URL = "https://boxofficeturkiye.com" + "/seanslar/sehir/tekirdag/cerkezkoy"
 TIME_RE = re.compile(r"\b\d{2}:\d{2}\b")
 FORMAT_RE = re.compile(r"Dijital|IMAX|3D|Dublaj|Altyaz|Türkçe|Orijinal", re.I)
 GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|Fantastik|Gerilim|Komedi|Korku|Macera|Müzikal|Romantik|Suç|Tarih|Aile|Savaş)(,|$)")
