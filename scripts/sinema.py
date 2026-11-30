@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright
+from curl_cffi import requests
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "data", "cards", "sinema.json")
@@ -31,7 +31,7 @@ FORMAT_RE = re.compile(r"Dijital|IMAX|3D|Dublaj|Altyaz|Türkçe|Orijinal", re.I)
 GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|Fantastik|Gerilim|Komedi|Korku|Macera|Müzikal|Romantik|Suç|Tarih|Aile|Savaş)(,|$)")
 
 
-def download_poster(req_ctx, remote_url):
+def download_poster(sess, remote_url):
     if not remote_url:
         return ""
     os.makedirs(POSTER_DIR, exist_ok=True)
@@ -51,14 +51,11 @@ def download_poster(req_ctx, remote_url):
     ]
     for cand in dict.fromkeys(candidates):
         try:
-            r = req_ctx.get(cand, headers={"Referer": "https://boxofficeturkiye.com"}, timeout=15000)
-            if r.ok:
-                body = r.body()
-                if len(body) > 500:
-                    with open(local_path, "wb") as f:
-                        f.write(body)
-                    print(f"  Afiş indirildi ({len(body)//1024} KB): {fname}")
-                    return rel_path
+            r = sess.get(cand, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com"}, timeout=15)
+            if r.status_code == 200 and len(r.content) > 500:
+                with open(local_path, "wb") as f:
+                    f.write(r.content)
+                return rel_path
         except Exception:
             continue
     return ""
@@ -95,7 +92,7 @@ def target_dates(today):
     return dates
 
 
-def parse_district(raw_html, req_ctx):
+def parse_district(raw_html, sess):
     decoded = html_lib.unescape(raw_html)
     soup = BeautifulSoup(decoded, "html.parser")
     by_cinema = {"Çerkezköy Center Sinema": [], "Çerkezköy Lemar": []}
@@ -112,7 +109,7 @@ def parse_district(raw_html, req_ctx):
             if img:
                 src = img.get("data-src") or img.get("src") or ""
                 if "poster" in src:
-                    poster_map[t] = download_poster(req_ctx, src)
+                    poster_map[t] = download_poster(sess, src)
 
     lines = [l.strip() for l in soup.get_text("\n", strip=True).split("\n") if l.strip()]
     cur_cinema = None
@@ -161,33 +158,24 @@ def main():
     today = datetime.now(TZ).date()
     dates = target_dates(today)
     print("Çekilecek günler:", [d.isoformat() for d in dates])
+    sess = requests.Session()
+
     all_sessions = {c["name"]: [] for c in CINEMAS}
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            locale="tr-TR",
-            timezone_id="Europe/Istanbul",
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-        )
-        page = context.new_page()
-
-        for day in dates:
-            url = DISTRICT_URL if day == today else f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
-            try:
-                page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_timeout(2500)
-                html = page.content()
-                parsed = parse_district(html, context.request)
-                for cname in all_sessions:
-                    films = parsed.get(cname, [])
-                    print(f"  {cname} {day.isoformat()}: {len(films)} film")
-                    all_sessions[cname] += [{**f, "date": day.isoformat()} for f in films]
-            except Exception as e:
-                print(f"  Hata ({day}): {e}")
-            time.sleep(2)
-
-        browser.close()
+    for day in dates:
+        url = f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
+        try:
+            r = sess.get(url, impersonate="chrome", timeout=20)
+            r.raise_for_status()
+            r.encoding = "utf-8"
+            parsed = parse_district(r.text, sess)
+            for cname in all_sessions:
+                films = parsed.get(cname, [])
+                print(f"  {cname} {day.isoformat()}: {len(films)} film")
+                all_sessions[cname] += [{**f, "date": day.isoformat()} for f in films]
+        except Exception as e:
+            print(f"  Hata ({day}): {e}")
+        time.sleep(3)
 
     cinemas_out = [
         {
