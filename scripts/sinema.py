@@ -27,7 +27,6 @@ GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|
 DUR_RE = re.compile(r"^\d+s(\s*\d+dk)?$|^\d+dk$")
 YEAR_RE = re.compile(r"^(19|20)\d{2}$")
 RATE_RE = re.compile(r"^\d{1,2}\.\d$")
-YT_RE = re.compile(r"(?:youtube\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})")
 
 
 def download_poster(sess, remote_url):
@@ -92,39 +91,44 @@ def fetch_film_details(sess, film_url, title):
         raw = html_lib.unescape(r.text)
         soup = BeautifulSoup(raw, "html.parser")
 
-        yt_m = None
-        frag_a = soup.find("a", href=re.compile(r"/(fragman|video|videolar)/"))
-        if frag_a:
-            try:
-                fr = sess.get(urljoin(SITE, frag_a["href"]), impersonate="chrome", headers={"Referer": film_url}, timeout=15)
-                yt_m = re.search(r"(?:youtube\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})", fr.text)
-            except Exception:
-                pass
-        if yt_m:
-            info["trailer_id"] = yt_m.group(1)
+        # 1. Fragman ID (/fragmanlar alt sayfasindan)
+        try:
+            fr = sess.get(film_url.rstrip("/") + "/fragmanlar", impersonate="chrome", headers={"Referer": film_url}, timeout=15)
+            if fr.status_code == 200:
+                yt_m = re.search(r"youtube\.com/embed/([A-Za-z0-9_-]{11})", fr.text)
+                if yt_m:
+                    info["trailer_id"] = yt_m.group(1)
+        except Exception:
+            pass
 
+        # 2. Galeri (/foto-galeri alt sayfasindan yuksek cozunurluklu backdrop gorselleri)
         gallery = []
-        gal_a = soup.find("a", href=re.compile(r"/(galeri|fotograflar)/"))
-        gal_soup = soup
-        if gal_a:
-            try:
-                gr = sess.get(urljoin(SITE, gal_a["href"]), impersonate="chrome", headers={"Referer": film_url}, timeout=15)
-                gal_soup = BeautifulSoup(html_lib.unescape(gr.text), "html.parser")
-            except Exception:
-                pass
-        for img in gal_soup.select("img"):
-            src = img.get("data-src") or img.get("src") or ""
-            if "://boxofficeturkiye.com" in src and "/poster/" not in src:
-                hq = re.sub(r"/\d+x\d+/", "/800x450/", src)
-                if hq not in gallery:
-                    gallery.append(hq)
-        info["gallery"] = gallery[:8]
+        try:
+            gr = sess.get(film_url.rstrip("/") + "/foto-galeri", impersonate="chrome", headers={"Referer": film_url}, timeout=15)
+            if gr.status_code == 200:
+                gsoup = BeautifulSoup(html_lib.unescape(gr.text), "html.parser")
+                for img in gsoup.select("img"):
+                    src = img.get("data-src") or img.get("src") or ""
+                    if "static.boxofficeturkiye.com/movie/" in src and "/poster/" not in src:
+                        hq = re.sub(r"/backdrop/\d+/", "/backdrop/1000/", src)
+                        hq = re.sub(r"/\d+x\d+/", "/800x450/", hq)
+                        if hq not in gallery:
+                            gallery.append(hq)
+        except Exception:
+            pass
+        info["gallery"] = gallery[:10]
 
         lines = [x.strip() for x in soup.get_text("\n", strip=True).split("\n") if x.strip()]
         for i, l in enumerate(lines):
-            if l == title and i + 1 < len(lines):
+            if l == title and i + 1 < len(lines) and not info["original_title"]:
                 nxt = lines[i + 1]
-                if not YEAR_RE.match(nxt) and not DUR_RE.match(nxt) and not nxt.lower().startswith("filmin ") and nxt.lower() not in ("genel bakış", "fragmanlar", "afişler", "haberler", "videolar", "galeri") and len(nxt) < 70:
+                if (
+                    not YEAR_RE.match(nxt)
+                    and not DUR_RE.match(nxt)
+                    and not nxt.lower().startswith("filmin ")
+                    and nxt.lower() not in ("genel bakış", "box office", "fragmanlar", "foto galeri", "afişler", "haberler")
+                    and len(nxt) < 75
+                ):
                     info["original_title"] = nxt
             elif YEAR_RE.match(l) and not info["year"] and i > 20:
                 info["year"] = l
@@ -164,7 +168,7 @@ def fetch_film_details(sess, film_url, title):
                 if len(cast_list) >= 3:
                     break
         info["cast"] = cast_list[:10]
-        print(f"  Detay: {title} (Fragman: {'Var' if info['trailer_id'] else 'Yok'}, Galeri: {len(info['gallery'])})")
+        print(f"  Detay: {title} | Orijinal: {info['original_title']} | Fragman: {info['trailer_id']} | Galeri: {len(info['gallery'])}")
     except Exception as e:
         print(f"  Detay hatası ({title}): {e}")
     return info
