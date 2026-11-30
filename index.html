@@ -3,60 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a7d5c">
+<meta name="theme-color" content="#f3f5f9">
 <title>Panel</title>
-<link rel="stylesheet" href="style.css">
 <style>
-  .grid { display:grid; grid-template-columns:1fr; gap:12px; max-width:900px; margin:0 auto; }
-  @media (min-width:700px) { .grid { grid-template-columns:1fr 1fr; } }
-  .panel { background:var(--card); border-radius:14px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .panel h2 { margin:0 0 10px; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .panel .meta { color:var(--muted); font-size:12px; font-weight:400; }
-  select { width:100%; padding:9px; border-radius:10px; font-size:14px; margin-bottom:10px;
-    border:1px solid rgba(127,127,127,.3); background:var(--bg); color:var(--text); }
-  .item { padding:10px 0; border-top:1px solid rgba(127,127,127,.15); }
-  .item:first-of-type { border-top:none; }
-  .item b { display:block; font-size:14px; }
-  .item p { margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.4; }
-  .btns a { display:inline-block; margin:8px 6px 0 0; padding:8px 12px; border-radius:8px;
-    color:#fff; text-decoration:none; font-size:13px; font-weight:600; }
-  .btns .call { background:var(--accent); }
-  .btns .map { background:#2f5fd0; }
-  .kv { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid rgba(127,127,127,.15); font-size:14px; }
+  :root { --bg:#f3f5f9; --card:#fff; --text:#1c2333; --muted:#8a93a6; --line:#eef1f6; --blue:#4c6ef5; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#0f1320; --card:#1a2030; --text:#e7ebf3; --muted:#8a93a6; --line:#262e42; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .phone { max-width:480px; margin:0 auto; padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px)); }
+  .top { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#4c6ef5,#20c997);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:20px; }
+  .hello { flex:1; }
+  .hello small { color:var(--muted); font-size:12px; display:block; }
+  .hello b { font-size:16px; }
+  .pill { background:var(--card); border-radius:12px; padding:8px 10px; font-size:13px; border:1px solid var(--line); color:var(--text); }
+  .card { background:var(--card); border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(20,30,60,.05); }
+  .card h3 { margin:0 0 12px; font-size:15px; display:flex; justify-content:space-between; align-items:center; }
+  .card h3 small { color:var(--muted); font-weight:400; font-size:12px; }
+  .hero { background:linear-gradient(135deg,#4c6ef5,#7048e8); color:#fff; border-radius:20px; padding:18px; margin-bottom:14px; position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-40px; top:-40px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,.12); }
+  .hero small { opacity:.85; font-size:12px; }
+  .hero .big { font-size:30px; font-weight:700; margin:6px 0 2px; }
+  .hero .row { display:flex; justify-content:space-between; margin-top:14px; font-size:13px; position:relative; z-index:1; }
+  .hero .row div b { display:block; font-size:15px; }
+  .services { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+  .svc { text-align:center; text-decoration:none; color:var(--text); font-size:12px; }
+  .svc .ico { width:56px; height:56px; border-radius:16px; margin:0 auto 6px; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; box-shadow:0 4px 10px rgba(0,0,0,.08); }
+  .sel { width:100%; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:14px; margin-bottom:10px; }
+  .row-item { display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; background:var(--bg); margin-bottom:8px; }
+  .sq { width:44px; height:44px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:17px; }
+  .ri { flex:1; min-width:0; }
+  .ri b { font-size:14px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ri p { margin:2px 0 0; color:var(--muted); font-size:12px; line-height:1.35; }
+  .tel { color:#2f9e44; text-decoration:none; font-weight:700; font-size:12px; white-space:nowrap; }
+  .map { color:#4c6ef5; text-decoration:none; font-size:12px; font-weight:600; white-space:nowrap; }
+  .kv { display:flex; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); font-size:14px; }
   .kv:first-of-type { border-top:none; }
-  .kv span:last-child { font-weight:600; text-align:right; }
-  .empty { color:var(--muted); font-size:14px; padding:8px 0; }
+  .kv b { font-weight:700; }
+  .empty { color:var(--muted); font-size:13px; text-align:center; padding:14px 0; }
+  .ring-wrap { display:flex; gap:12px; flex-wrap:wrap; justify-content:space-around; }
+  .ring { text-align:center; font-size:12px; color:var(--muted); }
+  .ring b { display:block; color:var(--text); font-size:14px; margin-top:4px; }
+  svg text { fill:var(--muted); font-size:11px; }
+  .note { text-align:center; color:var(--muted); font-size:11px; margin:6px 0 0; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Panel</h1>
-  <p id="clock" style="font-size:13px;opacity:.9"></p>
-</header>
+<div class="phone">
 
-<main>
-  <div class="grid">
-
-    <section class="panel" id="card-eczane">
-      <h2>Nöbetçi Eczaneler <span class="meta" id="ph-meta"></span></h2>
-      <select id="ilce"></select>
-      <div id="ph-list"><div class="empty">Yükleniyor…</div></div>
-    </section>
-
-    <div id="extra"></div>
-
+  <div class="top">
+    <div class="avatar">⚕</div>
+    <div class="hello">
+      <small id="clock"></small>
+      <b>Nöbetçi Eczaneler</b>
+    </div>
+    <select id="ilceTop" class="pill"></select>
   </div>
-  <p class="notice" style="text-align:center;font-size:12px;color:var(--muted);margin:14px 0">
-    Çalışma saatleri değişebilir. Gitmeden önce arayarak teyit edin.
-  </p>
-</main>
+
+  <div class="hero">
+    <small id="heroDate"></small>
+    <div class="big" id="heroCount">—</div>
+    <small id="heroIlce"></small>
+    <div class="row">
+      <div><small>Değişim</small><b>08:00</b></div>
+      <div><small>Kaynak</small><b>TEO</b></div>
+      <div><small>Son güncelleme</small><b id="heroUpd">—</b></div>
+    </div>
+  </div>
+
+  <div class="services" id="services"></div>
+
+  <section class="card" id="sec-eczane">
+    <h3>Bugünkü nöbetçi eczaneler <small id="ph-meta"></small></h3>
+    <div id="ph-list"><div class="empty">Yükleniyor…</div></div>
+  </section>
+
+  <div id="extra"></div>
+
+  <p class="note">Çalışma saatleri değişebilir. Gitmeden önce arayarak teyit edin.</p>
+</div>
 
 <script>
-// Yeni kart eklemek için buraya ekleyin. Veri: data/cards/<id>.json
-const EXTRA_CARDS = [
-  // { id: "hava", title: "Hava Durumu" },
-  // { id: "doviz", title: "Döviz" },
+// Ek kartlar. Veri: data/cards/<id>.json
+// Format: { "updated": "...", "items": [{ "label":"", "value":"", "pct":0-100 (isteğe bağlı) }], "series": [sayılar (isteğe bağlı)] }
+const EXTRA = [
+  // { id:"hava",  title:"Hava Durumu", icon:"🌤", color:"#f59f00" },
+  // { id:"doviz", title:"Döviz",       icon:"💱", color:"#20c997" },
 ];
+const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
@@ -67,78 +104,135 @@ const get = async u => {
   if (!r.ok) throw new Error(r.status);
   return r.json();
 };
+const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
 
 let idx = null;
 
-// Türkiye saatine göre aktif nöbet günü: 08:00'den önceyse dünkü nöbet geçerli
 function activeDate() {
-  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+  const d = istNow();
   if (d.getHours() < 8) d.setDate(d.getDate() - 1);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 function tick() {
-  $("clock").textContent = new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
+  $("clock").textContent = new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", dateStyle: "full", timeStyle: "short" });
 }
 
-// ---- Nöbetçi eczane kartı ----
+// ---- Servis ikonları (üst menü) ----
+function renderServices() {
+  const tiles = [{ id: "sec-eczane", title: "Eczane", icon: "💊", color: PALETTE[0] }]
+    .concat(EXTRA.map((c, i) => ({ id: "card-" + c.id, title: c.title, icon: c.icon || "•", color: c.color || PALETTE[(i + 1) % PALETTE.length] })));
+  $("services").innerHTML = tiles.map(t => `
+    <a class="svc" href="#${t.id}">
+      <div class="ico" style="background:${t.color}">${esc(t.icon)}</div>
+      ${esc(t.title)}
+    </a>`).join("");
+}
+
+// ---- Nöbetçi eczane ----
 async function showPharmacy() {
-  const name = $("ilce").value;
+  const name = $("ilceTop").value;
   const date = activeDate();
+  $("heroIlce").textContent = name;
+  $("heroDate").textContent = new Date(date + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
   $("ph-meta").textContent = `${date} · 08:00'de değişir`;
   $("ph-list").innerHTML = '<div class="empty">Yükleniyor…</div>';
   try {
     const d = await get(`data/${date}/${idx.districts[name]}.json`);
-    $("ph-list").innerHTML = d.items.map(e => {
+    $("heroCount").textContent = d.items.length + " eczane";
+    $("heroUpd").textContent = new Date(d.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    $("ph-list").innerHTML = d.items.map((e, i) => {
       const tel = e.phone.replace(/[^\d+]/g, "");
       const q = encodeURIComponent(`${e.name} ${e.address}`);
       return `
-        <div class="item">
-          <b>${esc(e.name)}</b>
-          <p>${esc(e.address)}</p>
-          <div class="btns">
-            <a class="call" href="tel:${tel}">Ara · ${esc(e.phone)}</a>
+        <div class="row-item">
+          <div class="sq" style="background:${PALETTE[i % PALETTE.length]}">${esc(e.name.charAt(0))}</div>
+          <div class="ri">
+            <b>${esc(e.name)}</b>
+            <p>${esc(e.address)}</p>
+          </div>
+          <div style="text-align:right;display:flex;flex-direction:column;gap:6px">
+            <a class="tel" href="tel:${tel}">${esc(e.phone)}</a>
             <a class="map" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Yol tarifi</a>
           </div>
         </div>`;
     }).join("");
   } catch (e) {
+    $("heroCount").textContent = "0 eczane";
     $("ph-list").innerHTML = '<div class="empty">Bu ilçe için liste bulunamadı.</div>';
   }
 }
 
 async function loadPharmacy() {
   idx = await get("data/index.json");
-  $("ilce").innerHTML = Object.keys(idx.districts).map(n => `<option>${esc(n)}</option>`).join("");
-  $("ilce").value = "Çerkezköy";
-  $("ilce").addEventListener("change", showPharmacy);
+  $("ilceTop").innerHTML = Object.keys(idx.districts).map(n => `<option>${esc(n)}</option>`).join("");
+  $("ilceTop").value = "Çerkezköy";
+  $("ilceTop").addEventListener("change", showPharmacy);
   showPharmacy();
 }
 
-// ---- Ek kartlar: data/cards/<id>.json ----
-// Beklenen format:
-// { "updated": "...", "items": [ { "label": "...", "value": "...", "note": "isteğe bağlı" } ] }
-async function loadExtra(card) {
-  const box = document.createElement("section");
-  box.className = "panel";
-  box.innerHTML = `<h2>${esc(card.title)} <span class="meta" data-meta></span></h2><div data-body><div class="empty">Veri bekleniyor…</div></div>`;
-  $("extra").appendChild(box);
+// ---- Grafik yardımcıları ----
+function ringSvg(pct, color) {
+  const r = 22, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct));
+  return `<svg width="56" height="56" viewBox="0 0 56 56">
+    <circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/>
+    <circle cx="28" cy="28" r="${r}" fill="none" stroke="${color}" stroke-width="6"
+      stroke-linecap="round" stroke-dasharray="${(c * p / 100).toFixed(1)} ${c}"
+      transform="rotate(-90 28 28)"/>
+    <text x="28" y="32" text-anchor="middle" style="fill:var(--text);font-size:12px;font-weight:700">${Math.round(p)}%</text>
+  </svg>`;
+}
+
+function lineSvg(series, color) {
+  const W = 320, H = 120, P = 8;
+  const min = Math.min(...series), max = Math.max(...series);
+  const span = max - min || 1;
+  const pts = series.map((v, i) => [
+    P + (i * (W - 2 * P)) / Math.max(series.length - 1, 1),
+    H - P - ((v - min) / span) * (H - 2 * P),
+  ]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const last = pts[pts.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none">
+    <path d="${d} L${last[0]} ${H} L${P} ${H} Z" fill="${color}" opacity=".12"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="${color}"/>
+  </svg>`;
+}
+
+// ---- Ek kartlar ----
+async function loadExtra(card, i) {
+  const color = card.color || PALETTE[(i + 1) % PALETTE.length];
+  const sec = document.createElement("section");
+  sec.className = "card";
+  sec.id = "card-" + card.id;
+  sec.innerHTML = `<h3>${esc(card.title)} <small data-meta></small></h3><div data-body><div class="empty">Veri bekleniyor…</div></div>`;
+  $("extra").appendChild(sec);
   try {
     const d = await get(`data/cards/${card.id}.json`);
-    box.querySelector("[data-meta]").textContent = d.updated ? new Date(d.updated).toLocaleString("tr-TR") : "";
-    box.querySelector("[data-body]").innerHTML = (d.items || []).map(i => `
-      <div class="kv"><span>${esc(i.label)}</span><span>${esc(i.value)}</span></div>
-      ${i.note ? `<p class="empty" style="padding:0 0 6px">${esc(i.note)}</p>` : ""}`).join("")
-      || '<div class="empty">Kayıt yok.</div>';
+    sec.querySelector("[data-meta]").textContent = d.updated ? new Date(d.updated).toLocaleString("tr-TR") : "";
+    let html = "";
+    const withPct = (d.items || []).filter(x => typeof x.pct === "number");
+    if (withPct.length) {
+      html += `<div class="ring-wrap">${withPct.map(x =>
+        `<div class="ring">${ringSvg(x.pct, color)}<b>${esc(x.label)}</b></div>`).join("")}</div>`;
+    }
+    if (Array.isArray(d.series) && d.series.length > 1) {
+      html += `<div style="margin:10px 0">${lineSvg(d.series, color)}</div>`;
+    }
+    html += (d.items || []).filter(x => typeof x.pct !== "number").map(x => `
+      <div class="kv"><span>${esc(x.label)}</span><b style="color:${color}">${esc(x.value)}</b></div>`).join("");
+    sec.querySelector("[data-body]").innerHTML = html || '<div class="empty">Kayıt yok.</div>';
   } catch (e) {
-    /* dosya henüz yok: "Veri bekleniyor" kalır */
+    /* dosya henüz yok */
   }
 }
 
 tick();
 setInterval(tick, 30000);
+renderServices();
 loadPharmacy().catch(() => { $("ph-list").innerHTML = '<div class="empty">Veri alınamadı.</div>'; });
-EXTRA_CARDS.forEach(loadExtra);
+EXTRA.forEach(loadExtra);
 </script>
 </body>
 </html>
