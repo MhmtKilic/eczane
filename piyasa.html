@@ -7,14 +7,28 @@
 <title>Döviz &amp; Altın</title>
 <link rel="stylesheet" href="app.css">
 <style>
-  .tabs { display:flex; gap:8px; margin-bottom:12px; }
-  .tab { flex:1; padding:9px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:13px; font-weight:700; text-align:center; cursor:pointer; }
-  .tab.on { background:var(--blue); border-color:var(--blue); color:#fff; }
-  .calc { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:12px; display:flex; gap:8px; align-items:center; }
-  .calc input, .calc select { border:1px solid var(--line); background:var(--bg); border-radius:10px; padding:8px 10px; font-size:14px; font-weight:700; color:var(--text); }
-  .calc input { width:84px; }
-  .calc select { flex:1; min-width:0; }
-  .calc-res { font-size:14px; font-weight:800; color:var(--blue); white-space:nowrap; }
+  .calc-box { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; margin-bottom:14px; box-shadow:0 4px 14px rgba(15,23,42,.04); }
+  .calc-cats { display:flex; gap:6px; margin-bottom:10px; }
+  .ccat { flex:1; padding:7px 6px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--muted); font-size:12px; font-weight:700; text-align:center; cursor:pointer; }
+  .ccat.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+
+  .calc-row { display:flex; gap:8px; margin-bottom:8px; }
+  .calc-row input, .calc-row select { border:1px solid var(--line); background:var(--bg); border-radius:11px; padding:9px 11px; font-size:14px; font-weight:700; color:var(--text); }
+  .calc-row input { width:105px; flex:0 0 105px; }
+  .calc-row select { flex:1; min-width:0; }
+
+  .calc-opts { display:flex; gap:6px; margin-bottom:10px; }
+  .copt { flex:1; padding:6px 8px; border-radius:9px; border:1px solid var(--line); background:var(--bg); color:var(--muted); font-size:11.5px; font-weight:700; text-align:center; cursor:pointer; }
+  .copt.on { background:#edf2ff; border-color:var(--blue); color:var(--blue); }
+
+  .calc-out { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; }
+  .calc-out small { font-size:11.5px; color:var(--muted); display:block; }
+  .calc-out b { font-size:18px; font-weight:800; color:var(--blue); }
+
+  .tabs { display:flex; gap:8px; margin-bottom:10px; }
+  .tab { flex:1; padding:8px; border-radius:11px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:12.5px; font-weight:700; text-align:center; cursor:pointer; }
+  .tab.on { background:var(--text); border-color:var(--text); color:var(--card); }
+
   .p-card { display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:15px; padding:12px 14px; margin-bottom:8px; }
   .p-name { font-size:14px; font-weight:700; color:var(--text); }
   .p-sub { font-size:11.5px; color:var(--muted); margin-top:2px; }
@@ -32,11 +46,32 @@
     <a class="back" href="index.html">‹</a>
     <div style="flex:1"><small id="info"></small><h1>Döviz &amp; Altın</h1></div>
   </div>
-  <div class="calc">
-    <input type="number" id="amt" value="1" min="0" step="any">
-    <select id="unit"></select>
-    <div class="calc-res" id="res">—</div>
+
+  <div class="calc-box">
+    <div class="calc-cats">
+      <div class="ccat on" data-c="altin">Altın</div>
+      <div class="ccat" data-c="doviz">Döviz</div>
+      <div class="ccat" data-c="gumus">Gümüş</div>
+    </div>
+    <div class="calc-row">
+      <input type="number" id="amt" value="1" min="0" step="any" placeholder="Miktar">
+      <select id="unit"></select>
+    </div>
+    <div class="calc-opts">
+      <div class="copt on" id="mode-to-tl">Miktar → TL</div>
+      <div class="copt" id="mode-from-tl">TL → Miktar</div>
+      <div class="copt on" id="rate-sell">Satış Kuru</div>
+      <div class="copt" id="rate-buy">Alış Kuru</div>
+    </div>
+    <div class="calc-out">
+      <div>
+        <small id="res-label">Toplam Tutar</small>
+        <small id="res-unit">Birim: —</small>
+      </div>
+      <b id="res">—</b>
+    </div>
   </div>
+
   <div class="tabs">
     <div class="tab on" data-g="all">Tümü</div>
     <div class="tab" data-g="altin">Altın &amp; Gümüş</div>
@@ -49,13 +84,35 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'" }[c]));
 const fmt = (n, code) => n == null ? "—" : (code === "ONS" ? "$" : "₺") + Number(n).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-let items = [], curGroup = "all";
+
+let items = [], curGroup = "all", calcCat = "altin", toTL = true, useSell = true, filteredUnits = [];
+
+function fillUnits() {
+  filteredUnits = items.filter(x => {
+    if (calcCat === "gumus") return x.code === "GUMUS";
+    if (calcCat === "altin") return x.group === "altin" && x.code !== "GUMUS" && x.code !== "ONS";
+    return x.group === "doviz";
+  });
+  if (!filteredUnits.length) filteredUnits = items;
+  $("unit").innerHTML = filteredUnits.map((x, i) => `<option value="${i}">${esc(x.name)}</option>`).join("");
+  calc();
+}
 
 function calc() {
-  const it = items[+$("unit").value];
+  const it = filteredUnits[+$("unit").value];
   const v = parseFloat($("amt").value) || 0;
   if (!it) return;
-  $("res").textContent = fmt(v * it.sell, it.code);
+  const price = useSell ? it.sell : (it.buy || it.sell);
+  $("res-unit").textContent = `${useSell ? "Satış" : "Alış"}: ${fmt(price, it.code)}`;
+
+  if (toTL) {
+    $("res-label").textContent = `${v} × ${it.name}`;
+    $("res").textContent = fmt(v * price, it.code);
+  } else {
+    const qty = price > 0 ? v / price : 0;
+    $("res-label").textContent = `${fmt(v, "TRY")} karşılığı`;
+    $("res").textContent = `${qty.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 })} adet/gr`;
+  }
 }
 
 function render() {
@@ -83,16 +140,30 @@ async function init() {
   items = d.items || [];
   const upd = d.source_date || (d.updated ? new Date(d.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "");
   $("info").textContent = upd ? `Güncelleme: ${upd}` : "Serbest Piyasa";
-  $("unit").innerHTML = items.map((x, i) => `<option value="${i}">${esc(x.name)}</option>`).join("");
+
+  document.querySelectorAll(".ccat").forEach(el => el.onclick = () => {
+    document.querySelectorAll(".ccat").forEach(x => x.classList.remove("on"));
+    el.classList.add("on");
+    calcCat = el.dataset.c;
+    fillUnits();
+  });
+
+  $("mode-to-tl").onclick = () => { toTL = true; $("mode-to-tl").classList.add("on"); $("mode-from-tl").classList.remove("on"); calc(); };
+  $("mode-from-tl").onclick = () => { toTL = false; $("mode-from-tl").classList.add("on"); $("mode-to-tl").classList.remove("on"); calc(); };
+  $("rate-sell").onclick = () => { useSell = true; $("rate-sell").classList.add("on"); $("rate-buy").classList.remove("on"); calc(); };
+  $("rate-buy").onclick = () => { useSell = false; $("rate-buy").classList.add("on"); $("rate-sell").classList.remove("on"); calc(); };
+
   $("amt").oninput = calc;
   $("unit").onchange = calc;
+
   document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
     t.classList.add("on");
     curGroup = t.dataset.g;
     render();
   });
-  calc();
+
+  fillUnits();
   render();
 }
 init().catch(() => { $("list").innerHTML = '<div class="empty">Piyasa verisi henüz yok.</div>'; });
