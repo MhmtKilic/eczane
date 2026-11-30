@@ -1,27 +1,27 @@
 {
-  "updated": "2026-11-29T23:51:01.638931+00:00",
+  "updated": "2026-11-30T00:02:19.893250+00:00",
   "date": "2026-11-30",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Narin Eczanesi",
-      "address": "ALTINOVA MAH.SEDA SOK.NO:100/A ALTINOVA A.S.M. KARŞISI-ALTINOVA POLİS KARAKOLU KARŞISI Süleymanpaşa / Tekirdağ",
-      "phone": "0543 123 10 59"
-    },
     {
       "name": "İrem Duyan Eczanesi",
       "address": "ORTACAMİ MAH. HASTANE SOK. NO:14/A ESKİ DEVLET HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 261 18 19"
     },
     {
-      "name": "Rodosto Eczanesi",
-      "address": "HÜRRİYET MAH.TEPEBAŞI CAD.NO:35/C BİLİM SANAYİ YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 293 11 50"
+      "name": "Narin Eczanesi",
+      "address": "ALTINOVA MAH.SEDA SOK.NO:100/A ALTINOVA A.S.M. KARŞISI-ALTINOVA POLİS KARAKOLU KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0543 123 10 59"
     },
     {
       "name": "Şifa Eczanesi",
       "address": "ESKİ CAMİ ORTA CAMİ MAH HÜKÜMET CAD. NO:40/A ESKİ SİNEMALAR SOKAĞI KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 261 23 08"
+    },
+    {
+      "name": "Rodosto Eczanesi",
+      "address": "HÜRRİYET MAH.TEPEBAŞI CAD.NO:35/C BİLİM SANAYİ YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 293 11 50"
     }
   ]
 }

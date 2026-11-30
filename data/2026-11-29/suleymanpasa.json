@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T23:51:01.638931+00:00",
+  "updated": "2026-11-30T00:02:19.893250+00:00",
   "date": "2026-11-29",
   "district": "Süleymanpaşa",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0282 264 25 24"
     },
     {
-      "name": "Selis Eczanesi",
-      "address": "HÜRRİYET MAH.ŞEHİT ŞABAN ÖZTÜRK SOK. NO:7 HÜRRİYET MAHALLESİ CUMARTESİ PAZARI SOKAĞI-HÜRRİYET ASM YANI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 262 86 40"
-    },
-    {
       "name": "Pelin Eczanesi",
       "address": "AYDOĞDU MAH.ŞABANOĞLU BAYIRI NO:35/B BEŞ YOL EKMEK FIRINI KARŞISI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 264 01 10"
+    },
+    {
+      "name": "Selis Eczanesi",
+      "address": "HÜRRİYET MAH.ŞEHİT ŞABAN ÖZTÜRK SOK. NO:7 HÜRRİYET MAHALLESİ CUMARTESİ PAZARI SOKAĞI-HÜRRİYET ASM YANI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 86 40"
     }
   ]
 }

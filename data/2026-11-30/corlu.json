@@ -1,8 +1,13 @@
 {
-  "updated": "2026-11-29T23:51:01.638931+00:00",
+  "updated": "2026-11-30T00:02:19.893250+00:00",
   "date": "2026-11-30",
   "district": "Çorlu",
   "items": [
+    {
+      "name": "Yeni Sağlık Eczanesi",
+      "address": "CEMALİYE MAH.DR.ÖMER TANSUĞ SOK.NO:9/A BELEDİYE BİNASI ZİRAAT BANKASI ARKASI-ESKİ BALIK PAZARI Çorlu / Tekirdağ",
+      "phone": "0282 651 16 31"
+    },
     {
       "name": "Şamiözen Eczanesi",
       "address": "REŞADİYE MAH.FEVZİ ÇAKMAK CAD.NO:5/B Bulvar Yolu Yapı Kredi bankası ve manav arasından girince; Reşadiye ASM arkası Çorlu / Tekirdağ",
@@ -12,11 +17,6 @@
       "name": "Defne Eczanesi",
       "address": "HÜRRİYET MAH. ERİM CAD.NO:2-1A EMLAK KONUTLARI-ÇORDAŞ KARŞISI Çorlu / Tekirdağ",
       "phone": "0282 999 10 96"
-    },
-    {
-      "name": "Yeni Sağlık Eczanesi",
-      "address": "CEMALİYE MAH.DR.ÖMER TANSUĞ SOK.NO:9/A BELEDİYE BİNASI ZİRAAT BANKASI ARKASI-ESKİ BALIK PAZARI Çorlu / Tekirdağ",
-      "phone": "0282 651 16 31"
     },
     {
       "name": "Bilim Eczanesi",
