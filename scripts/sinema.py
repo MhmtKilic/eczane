@@ -92,7 +92,7 @@ def fetch_film_details(sess, film_url, title):
         raw = html_lib.unescape(r.text)
         soup = BeautifulSoup(raw, "html.parser")
 
-        yt_m = re.search(r"<iframe[^>]+src=['"][^'"]*youtube\.com/embed/([A-Za-z0-9_-]{11})", raw)
+        yt_m = re.search(r'<iframe[^>]+src=["\'][^"\']*youtube\.com/embed/([A-Za-z0-9_-]{11})', raw)
         if not yt_m:
             frag_a = soup.find("a", href=re.compile(r"/fragman/"))
             if frag_a:
