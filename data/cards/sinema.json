@@ -1,0 +1,263 @@
+{
+  "updated": "2026-11-30T00:17:11.439115+00:00",
+  "date": "2026-11-30",
+  "cinemas": [
+    {
+      "name": "Çerkezköy Lemar",
+      "address": "İstasyon Mah. H.Uğraş Cad. No:6 Çerkezköy",
+      "source": "beyazperde.com",
+      "sessions": [
+        {
+          "film": "6.2.2. Evrenin Merkezine Yolculuk",
+          "version": "Türkçe",
+          "times": [
+            "12:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Av. Mahsun: Ben Sana İnanıyorum",
+          "version": "Türkçe",
+          "times": [
+            "12:00",
+            "14:00",
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Açlık Oyunları: Hasatta Gündoğumu",
+          "version": "Türkçe",
+          "times": [
+            "09:45",
+            "17:00",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Aşk Tesadüfleri Sever 3",
+          "version": "Türkçe",
+          "times": [
+            "11:00",
+            "13:15",
+            "15:30",
+            "18:00",
+            "20:15"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Kuzular Firarda: Gizemli Canavar",
+          "version": "Türkçe",
+          "times": [
+            "14:00",
+            "15:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Pırıl 3: Kayıp Anahtarın Gizemi",
+          "version": "Türkçe",
+          "times": [
+            "11:00",
+            "12:30",
+            "14:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Çakallarla Dans 8: Şututgart Çıkarması",
+          "version": "Türkçe",
+          "times": [
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "name": "Cerkezkoy Center Sinema",
+      "address": "Cerkezkoy Center AVM No:1/47 Çerkezköy",
+      "source": "beyazperde.com",
+      "sessions": [
+        {
+          "film": "Av. Mahsun: Ben Sana İnanıyorum",
+          "version": "Türkçe",
+          "times": [
+            "15:00",
+            "17:30",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Açlık Oyunları: Hasatta Gündoğumu",
+          "version": "Türkçe",
+          "times": [
+            "12:30",
+            "15:30",
+            "19:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Aşk Tesadüfleri Sever 3",
+          "version": "Türkçe",
+          "times": [
+            "16:00",
+            "19:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Gupi ve Gülmeyen Kral",
+          "version": "Türkçe",
+          "times": [
+            "14:00",
+            "16:00",
+            "18:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Pırıl 3: Kayıp Anahtarın Gizemi",
+          "version": "Türkçe",
+          "times": [
+            "13:00",
+            "15:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Çakallarla Dans 8: Şututgart Çıkarması",
+          "version": "Türkçe",
+          "times": [
+            "17:30",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "name": "Çorlu Trend Arena Cinemarine",
+      "address": "Çorlu",
+      "source": "beyazperde.com",
+      "sessions": [
+        {
+          "film": "Av. Mahsun: Ben Sana İnanıyorum",
+          "version": "Türkçe",
+          "times": [
+            "13:45",
+            "16:15",
+            "18:45",
+            "21:15"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Açlık Oyunları: Hasatta Gündoğumu",
+          "version": "Türkçe",
+          "times": [
+            "11:30",
+            "14:30",
+            "17:30",
+            "20:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Aşk Tesadüfleri Sever 3",
+          "version": "Türkçe",
+          "times": [
+            "14:00",
+            "16:30",
+            "19:00",
+            "21:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Buddy",
+          "version": "Türkçe",
+          "times": [
+            "12:30",
+            "16:45",
+            "19:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Gupi ve Gülmeyen Kral",
+          "version": "Türkçe",
+          "times": [
+            "11:30",
+            "13:30",
+            "15:30",
+            "17:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Mutter: Bir Annenin Hatıra Defteri",
+          "version": "Türkçe",
+          "times": [
+            "15:15",
+            "19:30",
+            "21:45"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Pırıl 3: Kayıp Anahtarın Gizemi",
+          "version": "Türkçe",
+          "times": [
+            "11:45"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Tasallut: İloğlu Vakaları",
+          "version": "Türkçe",
+          "times": [
+            "14:45",
+            "19:30",
+            "21:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Unutulmuş Ada",
+          "version": "Türkçe",
+          "times": [
+            "11:15",
+            "13:15",
+            "17:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Çakallarla Dans 8: Şututgart Çıkarması",
+          "version": "Türkçe",
+          "times": [
+            "21:15"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Şapkalı Kedi",
+          "version": "Türkçe",
+          "times": [
+            "11:45"
+          ],
+          "date": "2026-11-30"
+        }
+      ]
+    }
+  ]
+}
