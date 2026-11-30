@@ -366,3 +366,176 @@ init().catch(() => {
 </script>
 </body>
 </html>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c]));
+const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
+const pad = n => String(n).padStart(2, "0");
+const get = async u => {
+  const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+const todayStr = () => {
+  const d = istNow();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+const nowHHMM = () => {
+  const d = istNow();
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+const dayLabel = (iso, today) => {
+  if (iso === today) return "Bugün";
+  const dow = new Date(iso + "T12:00:00").getDay();
+  return dow === 6 ? "Cumartesi" : dow === 0 ? "Pazar"
+    : new Date(iso + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long" });
+};
+
+let data = null;
+let curDate = null;
+let curSessions = [];
+
+function allDates(cinema) {
+  const set = new Set(data.dates || []);
+  (cinema.sessions || []).forEach(s => set.add(s.date));
+  return [...set].sort();
+}
+
+function renderDays(cinema) {
+  const today = todayStr();
+  const dates = allDates(cinema);
+  if (!dates.includes(today)) dates.unshift(today);
+  if (!curDate || !dates.includes(curDate)) curDate = today;
+  $("days").innerHTML = dates.map(d => {
+    const short = new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+    return `<div class="day ${d === curDate ? "on" : ""}" data-d="${d}">
+      ${esc(short)}<small>${esc(dayLabel(d, today))}</small></div>`;
+  }).join("");
+  document.querySelectorAll(".day").forEach(el =>
+    el.addEventListener("click", () => { curDate = el.dataset.d; render(); }));
+}
+
+function renderTimes(times, isToday) {
+  const cur = nowHHMM();
+  let nextFound = false;
+  return (times || []).map(t => {
+    let cls = "";
+    if (isToday) {
+      if (t < cur) {
+        cls = "past";
+      } else if (!nextFound) {
+        cls = "next";
+        nextFound = true;
+      }
+    }
+    return `<span class="${cls}">${esc(t)}</span>`;
+  }).join("");
+}
+
+function openModal(idx) {
+  const s = curSessions[idx];
+  if (!s) return;
+  const chips = [
+    s.year ? `${s.year}` : "",
+    s.duration ? `⏱ ${s.duration}` : "",
+    s.rating ? `★ ${s.rating}` : "",
+    s.country ? s.country : "",
+  ].filter(Boolean);
+
+  const rows = [
+    ["Tür", s.genre],
+    ["Yönetmen", s.director],
+    ["Oyuncular", (s.cast || []).join(", ")],
+    ["Vizyon Tarihi", s.release_date],
+    ["Format", s.version],
+    ["Dağıtım", s.distributor],
+    ["İthalatçı", s.importer],
+  ].filter(r => r);
+
+  $("modalBox").innerHTML = `
+    <div class="modal-top">
+      ${s.poster ? `<img class="modal-poster" src="${esc(s.poster)}" alt="${esc(s.film)}">` : ""}
+      <div style="flex:1;min-width:0">
+        <h2 style="margin:0;font-size:17px;line-height:1.25">${esc(s.film)}</h2>
+        ${s.original_title ? `<div class="modal-orig">${esc(s.original_title)}</div>` : ""}
+        <div class="modal-chips">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+      </div>
+      <button class="modal-close" id="closeModal">✕</button>
+    </div>
+    ${s.summary ? `<div class="modal-sec"><h4>Filmin Konusu</h4><p class="modal-summary">${esc(s.summary)}</p></div>` : ""}
+    ${rows.length ? `<div class="modal-sec"><h4>Künye &amp; Kadro</h4><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
+    ${s.url ? `<a class="ext-btn" href="${esc(s.url)}" target="_blank" rel="noopener">Box Office Türkiye (Fragman &amp; Galeri) ↗</a>` : ""}
+  `;
+  $("modal").classList.add("open");
+  $("closeModal").onclick = () => $("modal").classList.remove("open");
+}
+
+$("modal").addEventListener("click", e => {
+  if (e.target === $("modal")) $("modal").classList.remove("open");
+});
+
+function render() {
+  const cinema = data.cinemas[+$("salon").value];
+  renderDays(cinema);
+  const today = todayStr();
+  const isToday = curDate === today;
+  curSessions = (cinema.sessions || []).filter(s => s.date === curDate);
+  const updated = data.updated ? new Date(data.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
+  $("info").textContent = `${cinema.name}${updated ? " · güncellendi " + updated : ""}`;
+
+  if (cinema.address) {
+    $("addr").style.display = "flex";
+    $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
+  } else {
+    $("addr").style.display = "none";
+  }
+
+  if (!curSessions.length) {
+    $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>';
+    return;
+  }
+
+  $("list").innerHTML = curSessions.map((s, i) => {
+    const bg = PALETTE[i % PALETTE.length];
+    const media = s.poster
+      ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy"
+           onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">`
+      : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
+    const subParts = [s.duration, s.version].filter(Boolean).join(" · ");
+    return `
+      <div class="film-card" data-idx="${i}">
+        ${media}
+        <div class="film-body">
+          <div class="film-head">
+            <b class="film-title">${esc(s.film)}</b>
+            ${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}
+          </div>
+          ${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}
+          ${subParts ? `<div class="film-meta">${esc(subParts)}</div>` : ""}
+          <div class="times">${renderTimes(s.times, isToday)}</div>
+          <span class="film-more">Detay &amp; Konu ›</span>
+        </div>
+      </div>`;
+  }).join("");
+
+  document.querySelectorAll(".film-card").forEach(el =>
+    el.addEventListener("click", () => openModal(+el.dataset.idx)));
+}
+
+async function init() {
+  data = await get("data/cards/sinema.json");
+  if (!data.cinemas || !data.cinemas.length) throw new Error("boş");
+  $("salon").innerHTML = data.cinemas.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+  $("salon").addEventListener("change", () => { curDate = null; render(); });
+  curDate = todayStr();
+  render();
+}
+init().catch(() => {
+  $("info").textContent = "";
+  $("list").innerHTML = '<div class="empty">Seans verisi henüz yok.</div>';
+});
+</script>
+</body>
+</html>
