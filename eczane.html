@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f9">
+<title>Nöbetçi Eczaneler</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <a class="back" href="index.html">‹</a>
+    <div style="flex:1">
+      <small id="info"></small>
+      <h1>Nöbetçi Eczaneler</h1>
+    </div>
+  </div>
+  <select class="sel" id="ilce"></select>
+  <div id="list"><div class="empty">Yükleniyor…</div></div>
+  <p class="note">Nöbet sabah 08:00'de değişir. Çalışma saatleri değişebilir, gitmeden önce arayarak teyit edin.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
+const get = async u => {
+  const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+function activeDate() {
+  const d = istNow();
+  if (d.getHours() < 8) d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+let idx = null;
+
+async function show() {
+  const name = $("ilce").value;
+  const date = activeDate();
+  history.replaceState(null, "", "?ilce=" + encodeURIComponent(name));
+  $("info").textContent = `${name} · ${date} (08:00'de değişir)`;
+  $("list").innerHTML = '<div class="empty">Yükleniyor…</div>';
+  try {
+    const d = await get(`data/${date}/${idx.districts[name]}.json`);
+    $("list").innerHTML = d.items.map((e, i) => {
+      const tel = e.phone.replace(/[^\d+]/g, "");
+      const q = encodeURIComponent(`${e.name} ${e.address}`);
+      return `
+        <div class="row-item">
+          <div class="sq" style="background:${PALETTE[i % PALETTE.length]}">${esc(e.name.charAt(0))}</div>
+          <div class="ri"><b>${esc(e.name)}</b><p>${esc(e.address)}</p></div>
+          <div class="side">
+            <a class="tel" href="tel:${tel}">${esc(e.phone)}</a>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Yol tarifi</a>
+          </div>
+        </div>`;
+    }).join("") || '<div class="empty">Liste boş.</div>';
+  } catch (e) {
+    $("list").innerHTML = '<div class="empty">Bu ilçe için liste bulunamadı.</div>';
+  }
+}
+
+async function init() {
+  idx = await get("data/index.json");
+  const names = Object.keys(idx.districts);
+  $("ilce").innerHTML = names.map(n => `<option>${esc(n)}</option>`).join("");
+  const want = new URLSearchParams(location.search).get("ilce");
+  $("ilce").value = names.includes(want) ? want : "Çerkezköy";
+  $("ilce").addEventListener("change", show);
+  show();
+}
+init().catch(() => { $("list").innerHTML = '<div class="empty">Veri alınamadı.</div>'; });
+</script>
+</body>
+</html>
