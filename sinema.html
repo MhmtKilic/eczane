@@ -34,17 +34,22 @@
   .modal-box { width:100%; max-width:480px; max-height:88vh; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; background:var(--card); border-radius:22px 22px 0 0; padding:18px 18px 28px; position:relative; }
   .modal-top { display:flex; gap:14px; align-items:flex-start; }
   .modal-poster { width:92px; height:132px; border-radius:12px; object-fit:cover; flex:0 0 92px; }
-  .modal-close { position:sticky; top:0; margin-left:auto; width:38px; height:38px; border-radius:50%; border:1.5px solid #cbd5e1; background:#e2e8f0; color:#0f172a; font-size:20px; font-weight:800; line-height:1; cursor:pointer; flex:0 0 38px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.12); }
+  .modal-close { position:sticky; top:0; margin-left:auto; width:38px; height:38px; border-radius:50%; border:1.5px solid #cbd5e1; background:#e2e8f0; color:#0f172a; font-size:20px; font-weight:800; line-height:1; cursor:pointer; flex:0 0 38px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.12); z-index:5; }
   .modal-orig { font-size:12px; color:var(--muted); font-style:italic; margin-top:2px; }
   .modal-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .chip { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:3px 8px; font-size:11.5px; font-weight:600; }
   .modal-sec { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
-  .modal-sec h4 { font-size:12px; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .modal-sec h4 { font-size:12px; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
   .modal-summary { font-size:13.5px; line-height:1.5; color:var(--text); margin:0; }
+  .trailer-wrap { position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--line); }
+  .trailer-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .gallery-strip { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+  .gallery-strip::-webkit-scrollbar { display:none; }
+  .gallery-img { height:130px; width:auto; border-radius:10px; object-fit:cover; flex:0 0 auto; border:1px solid var(--line); }
   .kv { display:grid; grid-template-columns:105px 1fr; gap:6px 10px; font-size:13px; }
   .kv dt { color:var(--muted); font-weight:500; }
   .kv dd { margin:0; color:var(--text); font-weight:600; }
-  .ext-btn { display:block; text-align:center; margin-top:16px; padding:11px; border-radius:12px; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; font-size:13.5px; }
+  .ext-btn { display:block; text-align:center; margin-top:16px; padding:11px; border-radius:12px; background:var(--bg); color:var(--text); border:1px solid var(--line); text-decoration:none; font-weight:700; font-size:13px; }
 </style>
 </head>
 <body>
@@ -62,20 +67,17 @@
 <div class="modal-bg" id="modal"><div class="modal-box" id="modalBox"></div></div>
 <script>
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'" }[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const PALETTE = ["#fa5252","#4dabf7","#ffa94d","#51cf66","#845ef7","#20c997","#f06595"];
-const pad = n => String(n).padStart(2,"0");
 const get = async u => { const r = await fetch(u + (u.includes("?")?"&":"?") + "t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); };
-const istNow = () => new Date(new Date().toLocaleString("en-US", {timeZone:"Europe/Istanbul"}));
-const todayStr = () => { const d = istNow(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
-const nowHHMM = () => { const d = istNow(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const todayStr = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul" }).format(new Date());
+const nowHHMM = () => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
 const dayLabel = (iso, today) => iso === today ? "Bugün" : new Date(iso+"T12:00:00").getDay() === 6 ? "Cumartesi" : new Date(iso+"T12:00:00").getDay() === 0 ? "Pazar" : new Date(iso+"T12:00:00").toLocaleDateString("tr-TR",{weekday:"long"});
 let data = null, curDate = null, curSessions = [], savedY = 0;
 
-const posterUrl = p => p || "";
-
 function closeModal() {
   $("modal").classList.remove("open");
+  $("modalBox").innerHTML = "";
   document.body.classList.remove("noscroll");
   document.body.style.top = "";
   window.scrollTo(0, savedY);
@@ -102,12 +104,12 @@ function renderTimes(times, isToday) {
 
 function openModal(idx) {
   const s = curSessions[idx]; if (!s) return;
-  const img = posterUrl(s.poster);
   const chips = [s.year, s.duration ? `⏱ ${s.duration}` : "", s.rating ? `★ ${s.rating}` : "", s.country].filter(Boolean);
-  const rows = [["Tür", s.genre], ["Yönetmen", s.director], ["Oyuncular", (s.cast||[]).join(", ")], ["Vizyon Tarihi", s.release_date], ["Format", s.version], ["Dağıtım", s.distributor], ["İthalatçı", s.importer]].filter(r => r[1]);
+  const rows = [["Tür", s.genre], ["Yönetmen", s.director], ["Oyuncular", (s.cast||[]).join(", ")], ["Vizyon Tarihi", s.release_date], ["Format", s.version], ["Dağıtım", s.distributor], ["İthalatçı", s.importer]].filter(r => r);
+  const gallery = (s.gallery || []).filter(Boolean);
   $("modalBox").innerHTML = `
     <div class="modal-top">
-      ${img ? `<img class="modal-poster" src="${esc(img)}" alt="${esc(s.film)}">` : ""}
+      ${s.poster ? `<img class="modal-poster" src="${esc(s.poster)}" alt="${esc(s.film)}">` : ""}
       <div style="flex:1;min-width:0">
         <h2 style="margin:0;font-size:17px;line-height:1.25">${esc(s.film)}</h2>
         ${s.original_title ? `<div class="modal-orig">${esc(s.original_title)}</div>` : ""}
@@ -115,9 +117,11 @@ function openModal(idx) {
       </div>
       <button class="modal-close" id="closeModal" aria-label="Kapat">✕</button>
     </div>
+    ${s.trailer_id ? `<div class="modal-sec"><h4>Fragman</h4><div class="trailer-wrap"><iframe src="https://youtube.com{esc(s.trailer_id)}?rel=0" allowfullscreen loading="lazy"></iframe></div></div>` : ""}
     ${s.summary ? `<div class="modal-sec"><h4>Filmin Konusu</h4><p class="modal-summary">${esc(s.summary)}</p></div>` : ""}
+    ${gallery.length ? `<div class="modal-sec"><h4>Galeri</h4><div class="gallery-strip">${gallery.map(u => `<img class="gallery-img" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div></div>` : ""}
     ${rows.length ? `<div class="modal-sec"><h4>Künye &amp; Kadro</h4><dl class="kv">${rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
-    ${s.url ? `<a class="ext-btn" href="${esc(s.url)}" target="_blank" rel="noopener">Box Office Türkiye (Fragman &amp; Galeri) ↗</a>` : ""}`;
+    ${s.url ? `<a class="ext-btn" href="${esc(s.url)}" target="_blank" rel="noopener">Box Office Türkiye Sayfası ↗</a>` : ""}`;
   savedY = window.scrollY;
   document.body.classList.add("noscroll");
   document.body.style.top = `-${savedY}px`;
@@ -139,10 +143,10 @@ function render() {
   if (cinema.address) $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
   if (!curSessions.length) { $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>'; return; }
   $("list").innerHTML = curSessions.map((s, i) => {
-    const bg = PALETTE[i % PALETTE.length], img = posterUrl(s.poster);
-    const media = img ? `<img class="poster" src="${esc(img)}" alt="${esc(s.film)}" loading="lazy" onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">` : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
+    const bg = PALETTE[i % PALETTE.length];
+    const media = s.poster ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy" onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">` : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
     const sub = [s.duration, s.version].filter(Boolean).join(" · ");
-    return `<div class="film-card" data-idx="${i}">${media}<div class="film-body"><div class="film-head"><b class="film-title">${esc(s.film)}</b>${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}</div>${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}${sub ? `<div class="film-meta">${esc(sub)}</div>` : ""}<div class="times">${renderTimes(s.times, isToday)}</div><span class="film-more">Detay &amp; Konu ›</span></div></div>`;
+    return `<div class="film-card" data-idx="${i}">${media}<div class="film-body"><div class="film-head"><b class="film-title">${esc(s.film)}</b>${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}</div>${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}${sub ? `<div class="film-meta">${esc(sub)}</div>` : ""}<div class="times">${renderTimes(s.times, isToday)}</div><span class="film-more">Detay &amp; Fragman ›</span></div></div>`;
   }).join("");
   document.querySelectorAll(".film-card").forEach(el => el.onclick = () => openModal(+el.dataset.idx));
 }

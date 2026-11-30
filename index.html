@@ -148,10 +148,7 @@ const get = async u => {
   return r.json();
 };
 const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
-const todayIso = () => {
-  const d = istNow();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
+const todayIso = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul" }).format(new Date());
 function activeDate() {
   const d = istNow();
   if (d.getHours() < 8) d.setDate(d.getDate() - 1);

@@ -27,6 +27,7 @@ GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|
 DUR_RE = re.compile(r"^\d+s(\s*\d+dk)?$|^\d+dk$")
 YEAR_RE = re.compile(r"^(19|20)\d{2}$")
 RATE_RE = re.compile(r"^\d{1,2}\.\d$")
+YT_RE = re.compile(r"(?:youtube\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})")
 
 
 def download_poster(sess, remote_url):
@@ -76,14 +77,34 @@ def target_dates(today):
 
 
 def fetch_film_details(sess, film_url, title):
-    info = {"url": film_url, "original_title": "", "year": "", "duration": "", "director": "", "cast": [], "release_date": "", "country": "", "distributor": "", "importer": "", "rating": "", "summary": ""}
+    info = {
+        "url": film_url, "original_title": "", "year": "", "duration": "",
+        "director": "", "cast": [], "release_date": "", "country": "",
+        "distributor": "", "importer": "", "rating": "", "summary": "",
+        "trailer_id": "", "gallery": []
+    }
     if not film_url:
         return info
     try:
         r = sess.get(film_url, impersonate="chrome", headers={"Referer": DISTRICT_URL}, timeout=20)
         r.raise_for_status()
         r.encoding = "utf-8"
-        soup = BeautifulSoup(html_lib.unescape(r.text), "html.parser")
+        raw = html_lib.unescape(r.text)
+        soup = BeautifulSoup(raw, "html.parser")
+
+        yt = YT_RE.search(raw)
+        if yt:
+            info["trailer_id"] = yt.group(1)
+
+        gallery = []
+        for img in soup.select("img"):
+            src = img.get("data-src") or img.get("src") or ""
+            if "://boxofficeturkiye.com" in src and "/poster/" not in src:
+                hq = re.sub(r"/\d+x\d+/", "/800x450/", src)
+                if hq not in gallery:
+                    gallery.append(hq)
+        info["gallery"] = gallery[:8]
+
         lines = [x.strip() for x in soup.get_text("\n", strip=True).split("\n") if x.strip()]
         for i, l in enumerate(lines):
             if l == title and i + 1 < len(lines):
@@ -128,7 +149,7 @@ def fetch_film_details(sess, film_url, title):
                 if len(cast_list) >= 3:
                     break
         info["cast"] = cast_list[:10]
-        print(f"  Detay: {title}")
+        print(f"  Detay: {title} (Fragman: {'Var' if info['trailer_id'] else 'Yok'}, Galeri: {len(info['gallery'])})")
     except Exception as e:
         print(f"  Detay hatası ({title}): {e}")
     return info
