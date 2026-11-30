@@ -7,6 +7,7 @@
 <title>Sinema</title>
 <link rel="stylesheet" href="app.css">
 <style>
+  body.noscroll { overflow:hidden; position:fixed; width:100%; }
   .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; scrollbar-width:none; }
   .days::-webkit-scrollbar { display:none; }
   .day { flex:0 0 auto; min-width:74px; padding:9px 12px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:13px; font-weight:600; text-align:center; cursor:pointer; }
@@ -28,12 +29,12 @@
   .times span.past { opacity:.42; text-decoration:line-through; font-weight:500; }
   .times span.next { background:var(--blue); border-color:var(--blue); color:#fff; }
   .cinema-addr { font-size:12px; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
-  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:99; display:none; align-items:flex-end; justify-content:center; }
+  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.6); z-index:99; display:none; align-items:flex-end; justify-content:center; touch-action:none; }
   .modal-bg.open { display:flex; }
-  .modal-box { width:100%; max-width:480px; max-height:88vh; overflow-y:auto; background:var(--card); border-radius:22px 22px 0 0; padding:18px 18px 28px; }
+  .modal-box { width:100%; max-width:480px; max-height:88vh; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; background:var(--card); border-radius:22px 22px 0 0; padding:18px 18px 28px; position:relative; }
   .modal-top { display:flex; gap:14px; align-items:flex-start; }
   .modal-poster { width:92px; height:132px; border-radius:12px; object-fit:cover; flex:0 0 92px; }
-  .modal-close { margin-left:auto; width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--bg); font-size:18px; cursor:pointer; flex:0 0 32px; }
+  .modal-close { position:sticky; top:0; margin-left:auto; width:38px; height:38px; border-radius:50%; border:1.5px solid #cbd5e1; background:#e2e8f0; color:#0f172a; font-size:20px; font-weight:800; line-height:1; cursor:pointer; flex:0 0 38px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.12); }
   .modal-orig { font-size:12px; color:var(--muted); font-style:italic; margin-top:2px; }
   .modal-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .chip { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:3px 8px; font-size:11.5px; font-weight:600; }
@@ -69,7 +70,21 @@ const istNow = () => new Date(new Date().toLocaleString("en-US", {timeZone:"Euro
 const todayStr = () => { const d = istNow(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const nowHHMM = () => { const d = istNow(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const dayLabel = (iso, today) => iso === today ? "Bugün" : new Date(iso+"T12:00:00").getDay() === 6 ? "Cumartesi" : new Date(iso+"T12:00:00").getDay() === 0 ? "Pazar" : new Date(iso+"T12:00:00").toLocaleDateString("tr-TR",{weekday:"long"});
-let data = null, curDate = null, curSessions = [];
+let data = null, curDate = null, curSessions = [], savedY = 0;
+
+const posterUrl = p => {
+  if (!p) return "";
+  if (p.startsWith("http")) return p.replace("/110x157/", "/300x429/");
+  const m = p.match(/(\d+)-[^/]+$/);
+  return m ? `https://boxofficeturkiye.com{m[1].slice(-2)}/${m[0]}` : p;
+};
+
+function closeModal() {
+  $("modal").classList.remove("open");
+  document.body.classList.remove("noscroll");
+  document.body.style.top = "";
+  window.scrollTo(0, savedY);
+}
 
 function renderDays(cinema) {
   const today = todayStr(), set = new Set(data.dates || []);
@@ -92,26 +107,31 @@ function renderTimes(times, isToday) {
 
 function openModal(idx) {
   const s = curSessions[idx]; if (!s) return;
+  const img = posterUrl(s.poster);
   const chips = [s.year, s.duration ? `⏱ ${s.duration}` : "", s.rating ? `★ ${s.rating}` : "", s.country].filter(Boolean);
   const rows = [["Tür", s.genre], ["Yönetmen", s.director], ["Oyuncular", (s.cast||[]).join(", ")], ["Vizyon Tarihi", s.release_date], ["Format", s.version], ["Dağıtım", s.distributor], ["İthalatçı", s.importer]].filter(r => r[1]);
   $("modalBox").innerHTML = `
     <div class="modal-top">
-      ${s.poster ? `<img class="modal-poster" src="${esc(s.poster)}" alt="${esc(s.film)}">` : ""}
+      ${img ? `<img class="modal-poster" referrerpolicy="no-referrer" src="${esc(img)}" alt="${esc(s.film)}">` : ""}
       <div style="flex:1;min-width:0">
         <h2 style="margin:0;font-size:17px;line-height:1.25">${esc(s.film)}</h2>
         ${s.original_title ? `<div class="modal-orig">${esc(s.original_title)}</div>` : ""}
         <div class="modal-chips">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
       </div>
-      <button class="modal-close" id="closeModal">✕</button>
+      <button class="modal-close" id="closeModal" aria-label="Kapat">✕</button>
     </div>
     ${s.summary ? `<div class="modal-sec"><h4>Filmin Konusu</h4><p class="modal-summary">${esc(s.summary)}</p></div>` : ""}
     ${rows.length ? `<div class="modal-sec"><h4>Künye &amp; Kadro</h4><dl class="kv">${rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
     ${s.url ? `<a class="ext-btn" href="${esc(s.url)}" target="_blank" rel="noopener">Box Office Türkiye (Fragman &amp; Galeri) ↗</a>` : ""}`;
+  savedY = window.scrollY;
+  document.body.classList.add("noscroll");
+  document.body.style.top = `-${savedY}px`;
   $("modal").classList.add("open");
-  $("closeModal").onclick = () => $("modal").classList.remove("open");
+  $("modalBox").scrollTop = 0;
+  $("closeModal").onclick = closeModal;
 }
 
-$("modal").onclick = e => { if (e.target === $("modal")) $("modal").classList.remove("open"); };
+$("modal").onclick = e => { if (e.target === $("modal")) closeModal(); };
 
 function render() {
   const cinema = data.cinemas[+$("salon").value];
@@ -124,8 +144,8 @@ function render() {
   if (cinema.address) $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
   if (!curSessions.length) { $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>'; return; }
   $("list").innerHTML = curSessions.map((s, i) => {
-    const bg = PALETTE[i % PALETTE.length];
-    const media = s.poster ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy" onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">` : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
+    const bg = PALETTE[i % PALETTE.length], img = posterUrl(s.poster);
+    const media = img ? `<img class="poster" referrerpolicy="no-referrer" src="${esc(img)}" alt="${esc(s.film)}" loading="lazy" onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">` : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
     const sub = [s.duration, s.version].filter(Boolean).join(" · ");
     return `<div class="film-card" data-idx="${i}">${media}<div class="film-body"><div class="film-head"><b class="film-title">${esc(s.film)}</b>${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}</div>${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}${sub ? `<div class="film-meta">${esc(sub)}</div>` : ""}<div class="times">${renderTimes(s.times, isToday)}</div><span class="film-more">Detay &amp; Konu ›</span></div></div>`;
   }).join("");
