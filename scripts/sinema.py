@@ -92,9 +92,17 @@ def fetch_film_details(sess, film_url, title):
         raw = html_lib.unescape(r.text)
         soup = BeautifulSoup(raw, "html.parser")
 
-        yt = YT_RE.search(raw)
-        if yt:
-            info["trailer_id"] = yt.group(1)
+        yt_m = re.search(r"<iframe[^>]+src=['"][^'"]*youtube\.com/embed/([A-Za-z0-9_-]{11})", raw)
+        if not yt_m:
+            frag_a = soup.find("a", href=re.compile(r"/fragman/"))
+            if frag_a:
+                try:
+                    fr = sess.get(urljoin(SITE, frag_a["href"]), impersonate="chrome", headers={"Referer": film_url}, timeout=15)
+                    yt_m = re.search(r"youtube\.com/embed/([A-Za-z0-9_-]{11})", fr.text)
+                except Exception:
+                    pass
+        if yt_m:
+            info["trailer_id"] = yt_m.group(1)
 
         gallery = []
         for img in soup.select("img"):
@@ -109,7 +117,7 @@ def fetch_film_details(sess, film_url, title):
         for i, l in enumerate(lines):
             if l == title and i + 1 < len(lines):
                 nxt = lines[i + 1]
-                if not YEAR_RE.match(nxt) and not DUR_RE.match(nxt) and nxt not in ("genel bakış", "filmin vizyon güncellemeleri", "fragmanlar", "afişler") and len(nxt) < 70:
+                if not YEAR_RE.match(nxt) and not DUR_RE.match(nxt) and nxt.lower() not in ("genel bakış", "filmin vizyon güncellemeleri", "fragmanlar", "afişler", "haberler") and len(nxt) < 70:
                     info["original_title"] = nxt
             elif YEAR_RE.match(l) and not info["year"] and i > 20:
                 info["year"] = l
