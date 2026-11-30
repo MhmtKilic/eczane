@@ -7,15 +7,53 @@
 <title>Sinema</title>
 <link rel="stylesheet" href="app.css">
 <style>
-  .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:10px; }
-  .day { flex:0 0 auto; padding:8px 12px; border-radius:12px; border:1px solid var(--line);
-    background:var(--card); color:var(--text); font-size:13px; text-align:center; cursor:pointer; }
-  .day small { display:block; color:var(--muted); font-size:11px; }
-  .day.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; scrollbar-width:none; }
+  .days::-webkit-scrollbar { display:none; }
+  .day {
+    flex:0 0 auto; min-width:74px; padding:9px 12px; border-radius:14px;
+    border:1px solid var(--line); background:var(--card); color:var(--text);
+    font-size:13px; font-weight:600; text-align:center; cursor:pointer;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .day:active { transform:scale(.96); }
+  .day small { display:block; color:var(--muted); font-size:11px; font-weight:500; margin-top:2px; }
+  .day.on { background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 4px 12px rgba(59,91,219,.25); }
   .day.on small { color:#dfe6ff; }
-  .times { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-  .times span { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:4px 9px; font-size:13px; font-weight:700; }
-  .film-meta { color:var(--muted); font-size:12px; margin-top:2px; }
+
+  .film-card {
+    display:flex; gap:13px; align-items:flex-start;
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:12px; margin-bottom:10px; box-shadow:0 2px 8px rgba(15,23,42,.03);
+  }
+  .poster {
+    width:62px; height:90px; border-radius:10px; object-fit:cover; flex:0 0 62px;
+    background:var(--bg); border:1px solid var(--line);
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+  }
+  .poster-fallback {
+    width:62px; height:90px; border-radius:10px; flex:0 0 62px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; color:#fff; font-weight:700;
+  }
+  .film-body { flex:1; min-width:0; }
+  .film-title { font-size:15px; font-weight:700; line-height:1.25; color:var(--text); display:block; }
+  .film-genre { font-size:11.5px; color:var(--blue); font-weight:600; margin-top:3px; }
+  .film-meta { font-size:12px; color:var(--muted); margin-top:2px; }
+
+  .times { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .times span {
+    background:var(--bg); border:1px solid var(--line); border-radius:9px;
+    padding:5px 10px; font-size:13px; font-weight:700; letter-spacing:.2px;
+  }
+  .times span.past { opacity:.42; text-decoration:line-through; font-weight:500; }
+  .times span.next {
+    background:var(--blue); border-color:var(--blue); color:#fff;
+    box-shadow:0 2px 6px rgba(59,91,219,.25);
+  }
+  .cinema-addr {
+    font-size:12px; color:var(--muted); background:var(--card); border:1px solid var(--line);
+    border-radius:12px; padding:9px 12px; margin-bottom:12px; display:flex; align-items:center; gap:8px;
+  }
 </style>
 </head>
 <body>
@@ -27,18 +65,16 @@
       <h1>Sinema Seansları</h1>
     </div>
   </div>
-
   <select class="sel" id="salon"></select>
+  <div class="cinema-addr" id="addr" style="display:none"></div>
   <div class="days" id="days"></div>
   <div id="list"><div class="empty">Yükleniyor…</div></div>
-
   <p class="note">Seans saatleri değişebilir. Biletinizi almadan önce sinemadan teyit edin.</p>
 </div>
-
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c]));
 const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
 const pad = n => String(n).padStart(2, "0");
 const get = async u => {
@@ -51,11 +87,15 @@ const todayStr = () => {
   const d = istNow();
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
+const nowHHMM = () => {
+  const d = istNow();
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
 const dayLabel = (iso, today) => {
   if (iso === today) return "Bugün";
   const dow = new Date(iso + "T12:00:00").getDay();
-  return dow === 6 ? "Cumartesi" : dow === 0 ? "Pazar" : new Date(iso + "T12:00:00")
-    .toLocaleDateString("tr-TR", { weekday: "long" });
+  return dow === 6 ? "Cumartesi" : dow === 0 ? "Pazar"
+    : new Date(iso + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long" });
 };
 
 let data = null;
@@ -73,8 +113,7 @@ function renderDays(cinema) {
   if (!dates.includes(today)) dates.unshift(today);
   if (!curDate || !dates.includes(curDate)) curDate = today;
   $("days").innerHTML = dates.map(d => {
-    const dt = new Date(d + "T12:00:00");
-    const short = dt.toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+    const short = new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
     return `<div class="day ${d === curDate ? "on" : ""}" data-d="${d}">
       ${esc(short)}<small>${esc(dayLabel(d, today))}</small></div>`;
   }).join("");
@@ -82,27 +121,61 @@ function renderDays(cinema) {
     el.addEventListener("click", () => { curDate = el.dataset.d; render(); }));
 }
 
+function renderTimes(times, isToday) {
+  const cur = nowHHMM();
+  let nextFound = false;
+  return (times || []).map(t => {
+    let cls = "";
+    if (isToday) {
+      if (t < cur) {
+        cls = "past";
+      } else if (!nextFound) {
+        cls = "next";
+        nextFound = true;
+      }
+    }
+    return `<span class="${cls}">${esc(t)}</span>`;
+  }).join("");
+}
+
 function render() {
-  const idx = +$("salon").value;
-  const cinema = data.cinemas[idx];
+  const cinema = data.cinemas[+$("salon").value];
   renderDays(cinema);
+  const today = todayStr();
+  const isToday = curDate === today;
   const sessions = (cinema.sessions || []).filter(s => s.date === curDate);
-  const updated = data.updated ? new Date(data.updated).toLocaleString("tr-TR") : "";
-  $("info").textContent = `${cinema.name} · ${curDate}${updated ? " · güncelleme " + updated : ""}`;
+  const updated = data.updated ? new Date(data.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
+  $("info").textContent = `${cinema.name}${updated ? " · güncellendi " + updated : ""}`;
+
+  if (cinema.address) {
+    $("addr").style.display = "flex";
+    $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
+  } else {
+    $("addr").style.display = "none";
+  }
 
   if (!sessions.length) {
     $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>';
     return;
   }
-  $("list").innerHTML = sessions.map((s, i) => `
-    <div class="row-item" style="align-items:flex-start">
-      <div class="sq" style="background:${PALETTE[i % PALETTE.length]}">🎬</div>
-      <div class="ri">
-        <b>${esc(s.film)}</b>
-        ${s.version ? `<p class="film-meta">${esc(s.version)}</p>` : ""}
-        <div class="times">${(s.times || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      </div>
-    </div>`).join("");
+
+  $("list").innerHTML = sessions.map((s, i) => {
+    const bg = PALETTE[i % PALETTE.length];
+    const media = s.poster
+      ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy"
+           onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">`
+      : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
+    return `
+      <div class="film-card">
+        ${media}
+        <div class="film-body">
+          <b class="film-title">${esc(s.film)}</b>
+          ${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}
+          ${s.version ? `<div class="film-meta">${esc(s.version)}</div>` : ""}
+          <div class="times">${renderTimes(s.times, isToday)}</div>
+        </div>
+      </div>`;
+  }).join("");
 }
 
 async function init() {
@@ -113,7 +186,6 @@ async function init() {
   curDate = todayStr();
   render();
 }
-
 init().catch(() => {
   $("info").textContent = "";
   $("list").innerHTML = '<div class="empty">Seans verisi henüz yok.</div>';
