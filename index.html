@@ -114,9 +114,9 @@
           <span class="go">›</span>
         </div>
         <div class="big" id="sn-count">—</div>
-        <div class="sub" id="sn-sub">Center &amp; Lemar</div>
+        <div class="sub" id="sn-sub">Bugün vizyonda</div>
       </div>
-      <div class="poster-strip" id="sn-posters"></div>
+      <div class="poster-strip" id="sn-posters" style="display:none"></div>
     </a>
 
     <a class="card" id="card-piyasa" data-key="piyasa" href="piyasa.html">
@@ -140,7 +140,7 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c]));
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = n => String(n).padStart(2, "0");
 const get = async u => {
   const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
@@ -163,7 +163,6 @@ function tick() {
   });
 }
 
-// Kart sıralamasını kaydet / yükle
 const ORDER_KEY = "panel_card_order_v1";
 function restoreOrder() {
   try {
@@ -180,7 +179,6 @@ function saveOrder() {
   localStorage.setItem(ORDER_KEY, JSON.stringify(keys));
 }
 
-// Basılı tutup sürükle-bırak (Mobil dokunmatik + Masaüstü fare desteği)
 function initDragSort() {
   const grid = $("grid");
   let dragEl = null, pressTimer = null, moved = false;
@@ -280,16 +278,16 @@ async function loadSinema() {
 
     const posters = [...seen.values()].filter(Boolean);
     $("sn-count").textContent = seen.size ? `${seen.size} film` : "Seans yok";
-    $("sn-sub").textContent = "Bugün vizyonda";
+    $("sn-sub").textContent = seen.size ? "Bugün vizyonda" : "Center & Lemar";
+    $("sn-posters").style.display = posters.length ? "flex" : "none";
     $("sn-posters").innerHTML = posters.map(p =>
       `<img class="mini-poster" src="${esc(p)}" alt="" loading="lazy">`
     ).join("");
   } catch (e) {
     $("sn-count").textContent = "Veri yok";
-    $("sn-posters").innerHTML = "";
+    $("sn-posters").style.display = "none";
   }
 }
-
 
 async function loadPiyasa() {
   try {
