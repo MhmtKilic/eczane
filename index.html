@@ -4,16 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f9">
-<title>Panel</title>
+<title>Panel · Çerkezköy</title>
 <link rel="stylesheet" href="app.css">
+<style>
+  .hero { padding: 6px 2px 14px; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:99px; padding:5px 12px; font-size:11.5px;
+    font-weight:600; color:var(--muted); margin-bottom:8px;
+    box-shadow:0 1px 4px rgba(15,23,42,.03);
+  }
+  .hero h1 { font-size:26px; letter-spacing:-.5px; margin:0; line-height:1.15; }
+  .hero-loc { font-size:13px; color:var(--muted); margin-top:3px; font-weight:500; }
+
+  .card {
+    position:relative; overflow:hidden;
+    border-radius:20px; padding:16px; margin-bottom:12px;
+    box-shadow:0 4px 16px rgba(15,23,42,.04);
+    transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .card:active { transform:scale(.985); }
+  .card::before {
+    content:""; position:absolute; left:0; top:14px; bottom:14px;
+    width:4px; border-radius:0 4px 4px 0;
+  }
+  #card-eczane::before { background:#fa5252; }
+  #card-hava::before { background:#f59f00; }
+  #card-sinema::before { background:#845ef7; }
+
+  .card .ico { width:36px; height:36px; border-radius:11px; font-size:18px; }
+  .card .big { font-size:24px; font-weight:800; letter-spacing:-.4px; margin-top:8px; }
+  .card .sub { font-size:12.5px; margin-top:2px; }
+  .card .names {
+    margin-top:10px; padding-top:9px; border-top:1px dashed var(--line);
+    font-size:12.5px; line-height:1.5; color:var(--text);
+  }
+  .pill-next {
+    display:inline-block; background:#f3f0ff; color:#6741d9;
+    border:1px solid #d0bfff; border-radius:7px; padding:1px 7px;
+    font-size:11px; font-weight:700; margin-left:6px; vertical-align:middle;
+  }
+</style>
 </head>
 <body>
 <div class="phone">
-  <div class="top">
-    <div style="flex:1">
-      <small id="clock"></small>
-      <h1>Panel</h1>
-    </div>
+  <div class="hero">
+    <div class="hero-badge">🕒 <span id="clock">Yükleniyor…</span></div>
+    <h1>Günlük Panel</h1>
+    <div class="hero-loc">📍 Çerkezköy, Tekirdağ</div>
   </div>
 
   <a class="card" id="card-eczane" href="eczane.html?ilce=Çerkezköy">
@@ -27,7 +66,7 @@
     <div class="names" id="ph-names"></div>
   </a>
 
-    <a class="card" id="card-hava" href="hava.html">
+  <a class="card" id="card-hava" href="hava.html">
     <div class="card-h">
       <div class="ico" style="background:#f59f00">🌤</div>
       <b>Hava Durumu</b>
@@ -38,30 +77,28 @@
     <div class="names" id="hv-range"></div>
   </a>
 
-    <a class="card" id="card-sinema" href="sinema.html">
+  <a class="card" id="card-sinema" href="sinema.html">
     <div class="card-h">
       <div class="ico" style="background:#845ef7">🎬</div>
-      <b>Sinema</b>
+      <b>Sinema Seansları</b>
       <span class="go">›</span>
     </div>
-    <div class="sub">Çerkezköy Center &amp; Lemar · bugün ve hafta sonu</div>
+    <div class="big" id="sn-count">—</div>
+    <div class="sub" id="sn-sub">Çerkezköy Center &amp; Lemar</div>
+    <div class="names" id="sn-names"></div>
   </a>
 
   <div id="extra"></div>
 
-  <p class="note">Çalışma saatleri değişebilir. Gitmeden önce arayarak teyit edin.</p>
+  <p class="note">Çalışma saatleri ve seanslar değişebilir. Gitmeden önce teyit edin.</p>
 </div>
-
 <script>
-// Ek kartlar. Veri: data/cards/<id>.json
-const EXTRA = [
-  // { id:"hava", title:"Hava Durumu", icon:"🌤", color:"#f59f00" },
-];
+const EXTRA = [];
 const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997"];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c]));
 const pad = n => String(n).padStart(2, "0");
 const get = async u => {
   const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
@@ -69,13 +106,19 @@ const get = async u => {
   return r.json();
 };
 const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+const todayIso = () => {
+  const d = istNow();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
 function activeDate() {
   const d = istNow();
   if (d.getHours() < 8) d.setDate(d.getDate() - 1);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 function tick() {
-  $("clock").textContent = new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", dateStyle: "full", timeStyle: "short" });
+  $("clock").textContent = new Date().toLocaleString("tr-TR", {
+    timeZone: "Europe/Istanbul", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"
+  });
 }
 
 async function loadEczane() {
@@ -92,7 +135,38 @@ async function loadEczane() {
   }
 }
 
-// ---- Ek kartlar ----
+async function loadSinema() {
+  try {
+    const d = await get("data/cards/sinema.json");
+    const today = todayIso();
+    const dNow = istNow();
+    const nowHHMM = `${pad(dNow.getHours())}:${pad(dNow.getMinutes())}`;
+    const films = new Set();
+    const upcoming = [];
+
+    (d.cinemas || []).forEach(c => {
+      (c.sessions || []).filter(s => s.date === today).forEach(s => {
+        films.add(s.film);
+        (s.times || []).forEach(t => {
+          if (t >= nowHHMM) upcoming.push(t);
+        });
+      });
+    });
+
+    upcoming.sort();
+    const list = [...films];
+    $("sn-count").innerHTML = list.length
+      ? `${list.length} film vizyonda${upcoming.length ? `<span class="pill-next">Sonraki ${esc(upcoming)}</span>` : ""}`
+      : "Seans bilgisi yok";
+    $("sn-sub").textContent = `Çerkezköy Center & Lemar · ${today}`;
+    $("sn-names").innerHTML = list.slice(0, 3).map(f => esc(f)).join("<br>")
+      + (list.length > 3 ? `<br><span style="color:var(--muted)">+${list.length - 3} film daha</span>` : "");
+  } catch (e) {
+    $("sn-count").textContent = "Veri bekleniyor";
+    $("sn-names").innerHTML = "";
+  }
+}
+
 function ringSvg(pct, color) {
   const r = 22, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct));
   return `<svg width="56" height="56" viewBox="0 0 56 56">
@@ -133,12 +207,13 @@ async function loadExtra(card, i) {
     html += (d.items || []).filter(x => typeof x.pct !== "number").map(x =>
       `<div class="kv"><span>${esc(x.label)}</span><b style="color:${color}">${esc(x.value)}</b></div>`).join("");
     sec.querySelector("[data-body]").innerHTML = html || '<div class="empty">Kayıt yok.</div>';
-  } catch (e) { /* dosya henüz yok */ }
+  } catch (e) {}
 }
 
 tick();
 setInterval(tick, 30000);
 loadEczane().catch(() => {});
+loadSinema().catch(() => {});
 EXTRA.forEach(loadExtra);
 </script>
 <script src="weather-card.js"></script>
