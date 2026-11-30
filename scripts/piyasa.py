@@ -8,6 +8,9 @@ from curl_cffi import requests
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "data", "cards", "piyasa.json")
 
+ALTIN_URL = "https://" + "altin.doviz.com/"
+KUR_URL = "https://" + "kur.doviz.com/"
+
 ALTIN_MAP = [
     ("gram-altin", "GRA", "Gram Altın"),
     ("ceyrek-altin", "CEYREKALTIN", "Çeyrek Altın"),
@@ -49,24 +52,27 @@ def scrape_table(sess, url, mapping, group):
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     by_slug = {}
+
     for tr in soup.select("table tr"):
         a = tr.find("a", href=True)
         if not a:
             continue
         slug = a["href"].rstrip("/").split("/")[-1]
         tds = [td.get_text(" ", strip=True) for td in tr.select("td")]
-        nums = [parse_tr(x) for x in tds if parse_tr(x) is not None]
-        if len(nums) >= 2:
-            buy, sell = nums[0], nums[1]
-            chg = nums[-1] if len(nums) >= 3 and abs(nums[-1]) < 50 else 0.0
-            if "%" in " ".join(tds[-2:]):
-                for cell in reversed(tds):
-                    if "%" in cell:
-                        c = parse_tr(cell)
-                        if c is not None:
-                            chg = c
-                        break
-            by_slug[slug] = (buy, sell, chg)
+        # Satırda fiyat hücrelerini (yüzde işareti olmayan sayısal hücreleri) sırayla al
+        price_vals = []
+        chg = 0.0
+        for cell in tds:
+            if "%" in cell:
+                c = parse_tr(cell)
+                if c is not None:
+                    chg = c
+            elif re.search(r"\d", cell) and ":" not in cell:
+                v = parse_tr(cell)
+                if v is not None:
+                    price_vals.append(v)
+        if len(price_vals) >= 2:
+            by_slug[slug] = (price_vals[0], price_vals[1], chg)
 
     out = []
     for slug, code, name in mapping:
@@ -79,8 +85,8 @@ def scrape_table(sess, url, mapping, group):
 def main():
     sess = requests.Session()
     items = []
-    items += scrape_table(sess, "https://doviz.com", ALTIN_MAP, "altin")
-    items += scrape_table(sess, "https://doviz.com", DOVIZ_MAP, "doviz")
+    items += scrape_table(sess, ALTIN_URL, ALTIN_MAP, "altin")
+    items += scrape_table(sess, KUR_URL, DOVIZ_MAP, "doviz")
 
     if not items:
         raise SystemExit("Piyasa verisi alınamadı, eski veri korundu.")
@@ -97,8 +103,8 @@ def main():
             ensure_ascii=False,
             indent=2,
         )
-    print(f"Yazıldı ({len(items)} kalem):", OUT)
-    for it in items[:4]:
+    print(f"Yazıldı ({len(items)} kalem):")
+    for it in items:
         print(f"  {it['name']}: Alış={it['buy']} | Satış={it['sell']} | Değişim=%{it['change']}")
 
 
