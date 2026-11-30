@@ -26,7 +26,7 @@ CINEMAS = [
     },
 ]
 
-DISTRICT_URL = "https://boxofficeturkiye.com/seanslar/sehir/tekirdag/cerkezkoy"
+DISTRICT_URL = "https://boxofficeturkiye.com"
 TIME_RE = re.compile(r"\b\d{2}:\d{2}\b")
 FORMAT_RE = re.compile(r"Dijital|IMAX|3D|Dublaj|Altyaz|Türkçe|Orijinal", re.I)
 GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|Fantastik|Gerilim|Komedi|Korku|Macera|Müzikal|Romantik|Suç|Tarih|Aile|Savaş)(,|$)")
@@ -41,16 +41,25 @@ def download_poster(sess, remote_url):
         return ""
     local_path = os.path.join(POSTER_DIR, fname)
     rel_path = f"data/cards/posters/{fname}"
-    if os.path.exists(local_path) and os.path.getsize(local_path) > 500:
+    if os.path.exists(local_path) and os.path.getsize(local_path) > 10000:
         return rel_path
-    try:
-        r = sess.get(remote_url, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com/"}, timeout=15)
-        if r.status_code == 200 and len(r.content) > 500:
-            with open(local_path, "wb") as f:
-                f.write(r.content)
-            return rel_path
-    except Exception as e:
-        print(f"  Afiş indirilemedi ({fname}): {e}")
+
+    candidates = [
+        re.sub(r"/poster/\d+x\d+/", "/poster/300x429/", remote_url),
+        re.sub(r"/poster/\d+x\d+/", "/poster/250x357/", remote_url),
+        re.sub(r"/poster/\d+x\d+/", "/poster/220x314/", remote_url),
+        remote_url,
+    ]
+    for cand in dict.fromkeys(candidates):
+        try:
+            r = sess.get(cand, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com/"}, timeout=15)
+            if r.status_code == 200 and len(r.content) > 500:
+                with open(local_path, "wb") as f:
+                    f.write(r.content)
+                print(f"  Afiş indirildi ({len(r.content)//1024} KB): {fname}")
+                return rel_path
+        except Exception:
+            continue
     return ""
 
 
@@ -146,22 +155,33 @@ def parse_district(html, sess):
     return by_cinema
 
 
+def fetch_page(sess, url):
+    for attempt in range(3):
+        r = sess.get(url, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com"}, timeout=20)
+        r.raise_for_status()
+        r.encoding = "utf-8"
+        if "Center Sinema" in r.text or "Lemar" in r.text:
+            return r.text
+        time.sleep(2)
+    return ""
+
+
 def main():
     today = datetime.now(TZ).date()
     dates = target_dates(today)
     print("Çekilecek günler:", [d.isoformat() for d in dates])
     sess = requests.Session()
+    sess.get("https://boxofficeturkiye.com/", impersonate="chrome", timeout=15)
 
     all_sessions = {c["name"]: [] for c in CINEMAS}
 
     for day in dates:
-        url = f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
+        url = DISTRICT_URL if day == today else f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
         try:
-            r = sess.get(url, impersonate="chrome", timeout=20)
-            r.raise_for_status()
-            r.encoding = "utf-8"
-            parsed = parse_district(r.text, sess)
-            for cname, films in parsed.items():
+            html = fetch_page(sess, url)
+            parsed = parse_district(html, sess) if html else {}
+            for cname in all_sessions:
+                films = parsed.get(cname, [])
                 print(f"  {cname} {day.isoformat()}: {len(films)} film")
                 all_sessions[cname] += [{**f, "date": day.isoformat()} for f in films]
         except Exception as e:
