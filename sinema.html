@@ -9,278 +9,91 @@
 <style>
   .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; scrollbar-width:none; }
   .days::-webkit-scrollbar { display:none; }
-  .day {
-    flex:0 0 auto; min-width:74px; padding:9px 12px; border-radius:14px;
-    border:1px solid var(--line); background:var(--card); color:var(--text);
-    font-size:13px; font-weight:600; text-align:center; cursor:pointer;
-    transition:transform .12s ease, background .15s ease;
-  }
-  .day:active { transform:scale(.96); }
+  .day { flex:0 0 auto; min-width:74px; padding:9px 12px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:13px; font-weight:600; text-align:center; cursor:pointer; }
   .day small { display:block; color:var(--muted); font-size:11px; font-weight:500; margin-top:2px; }
-  .day.on { background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 4px 12px rgba(59,91,219,.25); }
+  .day.on { background:var(--blue); border-color:var(--blue); color:#fff; }
   .day.on small { color:#dfe6ff; }
-
-  .film-card {
-    display:flex; gap:13px; align-items:flex-start;
-    background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:12px; margin-bottom:10px; box-shadow:0 2px 8px rgba(15,23,42,.03);
-  }
-  .poster {
-    width:62px; height:90px; border-radius:10px; object-fit:cover; flex:0 0 62px;
-    background:var(--bg); border:1px solid var(--line);
-    box-shadow:0 3px 10px rgba(0,0,0,.08);
-  }
-  .poster-fallback {
-    width:62px; height:90px; border-radius:10px; flex:0 0 62px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:24px; color:#fff; font-weight:700;
-  }
+  .film-card { display:flex; gap:13px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:10px; cursor:pointer; }
+  .poster { width:68px; height:98px; border-radius:10px; object-fit:cover; flex:0 0 68px; background:var(--bg); border:1px solid var(--line); }
+  .poster-fallback { width:68px; height:98px; border-radius:10px; flex:0 0 68px; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; font-weight:700; }
   .film-body { flex:1; min-width:0; }
-  .film-title { font-size:15px; font-weight:700; line-height:1.25; color:var(--text); display:block; }
+  .film-head { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; }
+  .film-title { font-size:15px; font-weight:700; line-height:1.25; color:var(--text); }
+  .badge-rate { flex:0 0 auto; background:#fff3bf; color:#e67700; border:1px solid #ffe066; border-radius:7px; padding:2px 6px; font-size:11px; font-weight:800; }
   .film-genre { font-size:11.5px; color:var(--blue); font-weight:600; margin-top:3px; }
-  .film-meta { font-size:12px; color:var(--muted); margin-top:2px; }
-
-  .times { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .times span {
-    background:var(--bg); border:1px solid var(--line); border-radius:9px;
-    padding:5px 10px; font-size:13px; font-weight:700; letter-spacing:.2px;
-  }
+  .film-meta { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .film-more { font-size:11px; color:var(--blue); font-weight:600; margin-top:5px; display:inline-block; }
+  .times { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .times span { background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:5px 10px; font-size:13px; font-weight:700; }
   .times span.past { opacity:.42; text-decoration:line-through; font-weight:500; }
-  .times span.next {
-    background:var(--blue); border-color:var(--blue); color:#fff;
-    box-shadow:0 2px 6px rgba(59,91,219,.25);
-  }
-  .cinema-addr {
-    font-size:12px; color:var(--muted); background:var(--card); border:1px solid var(--line);
-    border-radius:12px; padding:9px 12px; margin-bottom:12px; display:flex; align-items:center; gap:8px;
-  }
+  .times span.next { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .cinema-addr { font-size:12px; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:99; display:none; align-items:flex-end; justify-content:center; }
+  .modal-bg.open { display:flex; }
+  .modal-box { width:100%; max-width:480px; max-height:88vh; overflow-y:auto; background:var(--card); border-radius:22px 22px 0 0; padding:18px 18px 28px; }
+  .modal-top { display:flex; gap:14px; align-items:flex-start; }
+  .modal-poster { width:92px; height:132px; border-radius:12px; object-fit:cover; flex:0 0 92px; }
+  .modal-close { margin-left:auto; width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--bg); font-size:18px; cursor:pointer; flex:0 0 32px; }
+  .modal-orig { font-size:12px; color:var(--muted); font-style:italic; margin-top:2px; }
+  .modal-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:3px 8px; font-size:11.5px; font-weight:600; }
+  .modal-sec { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+  .modal-sec h4 { font-size:12px; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .modal-summary { font-size:13.5px; line-height:1.5; color:var(--text); margin:0; }
+  .kv { display:grid; grid-template-columns:105px 1fr; gap:6px 10px; font-size:13px; }
+  .kv dt { color:var(--muted); font-weight:500; }
+  .kv dd { margin:0; color:var(--text); font-weight:600; }
+  .ext-btn { display:block; text-align:center; margin-top:16px; padding:11px; border-radius:12px; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; font-size:13.5px; }
 </style>
 </head>
 <body>
 <div class="phone">
   <div class="top">
     <a class="back" href="index.html">‹</a>
-    <div style="flex:1">
-      <small id="info"></small>
-      <h1>Sinema Seansları</h1>
-    </div>
+    <div style="flex:1"><small id="info"></small><h1>Sinema Seansları</h1></div>
   </div>
   <select class="sel" id="salon"></select>
   <div class="cinema-addr" id="addr" style="display:none"></div>
   <div class="days" id="days"></div>
   <div id="list"><div class="empty">Yükleniyor…</div></div>
-  <p class="note">Seans saatleri değişebilir. Biletinizi almadan önce sinemadan teyit edin.</p>
+  <p class="note">Film detayları için kartlara dokunun. Seans saatleri değişebilir.</p>
 </div>
+<div class="modal-bg" id="modal"><div class="modal-box" id="modalBox"></div></div>
 <script>
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c]));
-const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
-const pad = n => String(n).padStart(2, "0");
-const get = async u => {
-  const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
-};
-const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
-const todayStr = () => {
-  const d = istNow();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
-const nowHHMM = () => {
-  const d = istNow();
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
-const dayLabel = (iso, today) => {
-  if (iso === today) return "Bugün";
-  const dow = new Date(iso + "T12:00:00").getDay();
-  return dow === 6 ? "Cumartesi" : dow === 0 ? "Pazar"
-    : new Date(iso + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long" });
-};
-
-let data = null;
-let curDate = null;
-
-function allDates(cinema) {
-  const set = new Set(data.dates || []);
-  (cinema.sessions || []).forEach(s => set.add(s.date));
-  return [...set].sort();
-}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'" }[c]));
+const PALETTE = ["#fa5252","#4dabf7","#ffa94d","#51cf66","#845ef7","#20c997","#f06595"];
+const pad = n => String(n).padStart(2,"0");
+const get = async u => { const r = await fetch(u + (u.includes("?")?"&":"?") + "t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); };
+const istNow = () => new Date(new Date().toLocaleString("en-US", {timeZone:"Europe/Istanbul"}));
+const todayStr = () => { const d = istNow(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const nowHHMM = () => { const d = istNow(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const dayLabel = (iso, today) => iso === today ? "Bugün" : new Date(iso+"T12:00:00").getDay() === 6 ? "Cumartesi" : new Date(iso+"T12:00:00").getDay() === 0 ? "Pazar" : new Date(iso+"T12:00:00").toLocaleDateString("tr-TR",{weekday:"long"});
+let data = null, curDate = null, curSessions = [];
 
 function renderDays(cinema) {
-  const today = todayStr();
-  const dates = allDates(cinema);
+  const today = todayStr(), set = new Set(data.dates || []);
+  (cinema.sessions || []).forEach(s => set.add(s.date));
+  const dates = [...set].sort();
   if (!dates.includes(today)) dates.unshift(today);
   if (!curDate || !dates.includes(curDate)) curDate = today;
-  $("days").innerHTML = dates.map(d => {
-    const short = new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
-    return `<div class="day ${d === curDate ? "on" : ""}" data-d="${d}">
-      ${esc(short)}<small>${esc(dayLabel(d, today))}</small></div>`;
-  }).join("");
-  document.querySelectorAll(".day").forEach(el =>
-    el.addEventListener("click", () => { curDate = el.dataset.d; render(); }));
+  $("days").innerHTML = dates.map(d => `<div class="day ${d===curDate?"on":""}" data-d="${d}">${esc(new Date(d+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"}))}<small>${esc(dayLabel(d,today))}</small></div>`).join("");
+  document.querySelectorAll(".day").forEach(el => el.onclick = () => { curDate = el.dataset.d; render(); });
 }
 
 function renderTimes(times, isToday) {
-  const cur = nowHHMM();
-  let nextFound = false;
+  const cur = nowHHMM(); let nextFound = false;
   return (times || []).map(t => {
     let cls = "";
-    if (isToday) {
-      if (t < cur) {
-        cls = "past";
-      } else if (!nextFound) {
-        cls = "next";
-        nextFound = true;
-      }
-    }
-    return `<span class="${cls}">${esc(t)}</span>`;
-  }).join("");
-}
-
-function render() {
-  const cinema = data.cinemas[+$("salon").value];
-  renderDays(cinema);
-  const today = todayStr();
-  const isToday = curDate === today;
-  const sessions = (cinema.sessions || []).filter(s => s.date === curDate);
-  const updated = data.updated ? new Date(data.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
-  $("info").textContent = `${cinema.name}${updated ? " · güncellendi " + updated : ""}`;
-
-  if (cinema.address) {
-    $("addr").style.display = "flex";
-    $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
-  } else {
-    $("addr").style.display = "none";
-  }
-
-  if (!sessions.length) {
-    $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>';
-    return;
-  }
-
-  $("list").innerHTML = sessions.map((s, i) => {
-    const bg = PALETTE[i % PALETTE.length];
-    const media = s.poster
-      ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy"
-           onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">`
-      : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
-    return `
-      <div class="film-card">
-        ${media}
-        <div class="film-body">
-          <b class="film-title">${esc(s.film)}</b>
-          ${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}
-          ${s.version ? `<div class="film-meta">${esc(s.version)}</div>` : ""}
-          <div class="times">${renderTimes(s.times, isToday)}</div>
-        </div>
-      </div>`;
-  }).join("");
-}
-
-async function init() {
-  data = await get("data/cards/sinema.json");
-  if (!data.cinemas || !data.cinemas.length) throw new Error("boş");
-  $("salon").innerHTML = data.cinemas.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
-  $("salon").addEventListener("change", () => { curDate = null; render(); });
-  curDate = todayStr();
-  render();
-}
-init().catch(() => {
-  $("info").textContent = "";
-  $("list").innerHTML = '<div class="empty">Seans verisi henüz yok.</div>';
-});
-</script>
-</body>
-</html>
-<script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c]));
-const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
-const pad = n => String(n).padStart(2, "0");
-const get = async u => {
-  const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
-};
-const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
-const todayStr = () => {
-  const d = istNow();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
-const nowHHMM = () => {
-  const d = istNow();
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
-const dayLabel = (iso, today) => {
-  if (iso === today) return "Bugün";
-  const dow = new Date(iso + "T12:00:00").getDay();
-  return dow === 6 ? "Cumartesi" : dow === 0 ? "Pazar"
-    : new Date(iso + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long" });
-};
-
-let data = null;
-let curDate = null;
-let curSessions = [];
-
-function allDates(cinema) {
-  const set = new Set(data.dates || []);
-  (cinema.sessions || []).forEach(s => set.add(s.date));
-  return [...set].sort();
-}
-
-function renderDays(cinema) {
-  const today = todayStr();
-  const dates = allDates(cinema);
-  if (!dates.includes(today)) dates.unshift(today);
-  if (!curDate || !dates.includes(curDate)) curDate = today;
-  $("days").innerHTML = dates.map(d => {
-    const short = new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
-    return `<div class="day ${d === curDate ? "on" : ""}" data-d="${d}">
-      ${esc(short)}<small>${esc(dayLabel(d, today))}</small></div>`;
-  }).join("");
-  document.querySelectorAll(".day").forEach(el =>
-    el.addEventListener("click", () => { curDate = el.dataset.d; render(); }));
-}
-
-function renderTimes(times, isToday) {
-  const cur = nowHHMM();
-  let nextFound = false;
-  return (times || []).map(t => {
-    let cls = "";
-    if (isToday) {
-      if (t < cur) {
-        cls = "past";
-      } else if (!nextFound) {
-        cls = "next";
-        nextFound = true;
-      }
-    }
+    if (isToday) { if (t < cur) cls = "past"; else if (!nextFound) { cls = "next"; nextFound = true; } }
     return `<span class="${cls}">${esc(t)}</span>`;
   }).join("");
 }
 
 function openModal(idx) {
-  const s = curSessions[idx];
-  if (!s) return;
-  const chips = [
-    s.year ? `${s.year}` : "",
-    s.duration ? `⏱ ${s.duration}` : "",
-    s.rating ? `★ ${s.rating}` : "",
-    s.country ? s.country : "",
-  ].filter(Boolean);
-
-  const rows = [
-    ["Tür", s.genre],
-    ["Yönetmen", s.director],
-    ["Oyuncular", (s.cast || []).join(", ")],
-    ["Vizyon Tarihi", s.release_date],
-    ["Format", s.version],
-    ["Dağıtım", s.distributor],
-    ["İthalatçı", s.importer],
-  ].filter(r => r);
-
+  const s = curSessions[idx]; if (!s) return;
+  const chips = [s.year, s.duration ? `⏱ ${s.duration}` : "", s.rating ? `★ ${s.rating}` : "", s.country].filter(Boolean);
+  const rows = [["Tür", s.genre], ["Yönetmen", s.director], ["Oyuncular", (s.cast||[]).join(", ")], ["Vizyon Tarihi", s.release_date], ["Format", s.version], ["Dağıtım", s.distributor], ["İthalatçı", s.importer]].filter(r => r[1]);
   $("modalBox").innerHTML = `
     <div class="modal-top">
       ${s.poster ? `<img class="modal-poster" src="${esc(s.poster)}" alt="${esc(s.film)}">` : ""}
@@ -292,250 +105,42 @@ function openModal(idx) {
       <button class="modal-close" id="closeModal">✕</button>
     </div>
     ${s.summary ? `<div class="modal-sec"><h4>Filmin Konusu</h4><p class="modal-summary">${esc(s.summary)}</p></div>` : ""}
-    ${rows.length ? `<div class="modal-sec"><h4>Künye &amp; Kadro</h4><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
-    ${s.url ? `<a class="ext-btn" href="${esc(s.url)}" target="_blank" rel="noopener">Box Office Türkiye (Fragman &amp; Galeri) ↗</a>` : ""}
-  `;
+    ${rows.length ? `<div class="modal-sec"><h4>Künye &amp; Kadro</h4><dl class="kv">${rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
+    ${s.url ? `<a class="ext-btn" href="${esc(s.url)}" target="_blank" rel="noopener">Box Office Türkiye (Fragman &amp; Galeri) ↗</a>` : ""}`;
   $("modal").classList.add("open");
   $("closeModal").onclick = () => $("modal").classList.remove("open");
 }
 
-$("modal").addEventListener("click", e => {
-  if (e.target === $("modal")) $("modal").classList.remove("open");
-});
+$("modal").onclick = e => { if (e.target === $("modal")) $("modal").classList.remove("open"); };
 
 function render() {
   const cinema = data.cinemas[+$("salon").value];
   renderDays(cinema);
-  const today = todayStr();
-  const isToday = curDate === today;
+  const isToday = curDate === todayStr();
   curSessions = (cinema.sessions || []).filter(s => s.date === curDate);
-  const updated = data.updated ? new Date(data.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
+  const updated = data.updated ? new Date(data.updated).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}) : "";
   $("info").textContent = `${cinema.name}${updated ? " · güncellendi " + updated : ""}`;
-
-  if (cinema.address) {
-    $("addr").style.display = "flex";
-    $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
-  } else {
-    $("addr").style.display = "none";
-  }
-
-  if (!curSessions.length) {
-    $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>';
-    return;
-  }
-
+  $("addr").style.display = cinema.address ? "flex" : "none";
+  if (cinema.address) $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
+  if (!curSessions.length) { $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>'; return; }
   $("list").innerHTML = curSessions.map((s, i) => {
     const bg = PALETTE[i % PALETTE.length];
-    const media = s.poster
-      ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy"
-           onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">`
-      : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
-    const subParts = [s.duration, s.version].filter(Boolean).join(" · ");
-    return `
-      <div class="film-card" data-idx="${i}">
-        ${media}
-        <div class="film-body">
-          <div class="film-head">
-            <b class="film-title">${esc(s.film)}</b>
-            ${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}
-          </div>
-          ${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}
-          ${subParts ? `<div class="film-meta">${esc(subParts)}</div>` : ""}
-          <div class="times">${renderTimes(s.times, isToday)}</div>
-          <span class="film-more">Detay &amp; Konu ›</span>
-        </div>
-      </div>`;
+    const media = s.poster ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy" onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">` : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
+    const sub = [s.duration, s.version].filter(Boolean).join(" · ");
+    return `<div class="film-card" data-idx="${i}">${media}<div class="film-body"><div class="film-head"><b class="film-title">${esc(s.film)}</b>${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}</div>${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}${sub ? `<div class="film-meta">${esc(sub)}</div>` : ""}<div class="times">${renderTimes(s.times, isToday)}</div><span class="film-more">Detay &amp; Konu ›</span></div></div>`;
   }).join("");
-
-  document.querySelectorAll(".film-card").forEach(el =>
-    el.addEventListener("click", () => openModal(+el.dataset.idx)));
+  document.querySelectorAll(".film-card").forEach(el => el.onclick = () => openModal(+el.dataset.idx));
 }
 
 async function init() {
   data = await get("data/cards/sinema.json");
   if (!data.cinemas || !data.cinemas.length) throw new Error("boş");
   $("salon").innerHTML = data.cinemas.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
-  $("salon").addEventListener("change", () => { curDate = null; render(); });
+  $("salon").onchange = () => { curDate = null; render(); };
   curDate = todayStr();
   render();
 }
-init().catch(() => {
-  $("info").textContent = "";
-  $("list").innerHTML = '<div class="empty">Seans verisi henüz yok.</div>';
-});
-</script>
-</body>
-</html>
-<script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'" }[c]));
-const PALETTE = ["#fa5252", "#4dabf7", "#ffa94d", "#51cf66", "#845ef7", "#20c997", "#f06595"];
-const pad = n => String(n).padStart(2, "0");
-const get = async u => {
-  const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
-};
-const istNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
-const todayStr = () => {
-  const d = istNow();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
-const nowHHMM = () => {
-  const d = istNow();
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
-const dayLabel = (iso, today) => {
-  if (iso === today) return "Bugün";
-  const dow = new Date(iso + "T12:00:00").getDay();
-  return dow === 6 ? "Cumartesi" : dow === 0 ? "Pazar"
-    : new Date(iso + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long" });
-};
-
-let data = null;
-let curDate = null;
-let curSessions = [];
-
-function allDates(cinema) {
-  const set = new Set(data.dates || []);
-  (cinema.sessions || []).forEach(s => set.add(s.date));
-  return [...set].sort();
-}
-
-function renderDays(cinema) {
-  const today = todayStr();
-  const dates = allDates(cinema);
-  if (!dates.includes(today)) dates.unshift(today);
-  if (!curDate || !dates.includes(curDate)) curDate = today;
-  $("days").innerHTML = dates.map(d => {
-    const short = new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
-    return `<div class="day ${d === curDate ? "on" : ""}" data-d="${d}">
-      ${esc(short)}<small>${esc(dayLabel(d, today))}</small></div>`;
-  }).join("");
-  document.querySelectorAll(".day").forEach(el =>
-    el.addEventListener("click", () => { curDate = el.dataset.d; render(); }));
-}
-
-function renderTimes(times, isToday) {
-  const cur = nowHHMM();
-  let nextFound = false;
-  return (times || []).map(t => {
-    let cls = "";
-    if (isToday) {
-      if (t < cur) {
-        cls = "past";
-      } else if (!nextFound) {
-        cls = "next";
-        nextFound = true;
-      }
-    }
-    return `<span class="${cls}">${esc(t)}</span>`;
-  }).join("");
-}
-
-function openModal(idx) {
-  const s = curSessions[idx];
-  if (!s) return;
-  const chips = [
-    s.year ? `${s.year}` : "",
-    s.duration ? `⏱ ${s.duration}` : "",
-    s.rating ? `★ ${s.rating}` : "",
-    s.country ? s.country : "",
-  ].filter(Boolean);
-
-  const rows = [
-    ["Tür", s.genre],
-    ["Yönetmen", s.director],
-    ["Oyuncular", (s.cast || []).join(", ")],
-    ["Vizyon Tarihi", s.release_date],
-    ["Format", s.version],
-    ["Dağıtım", s.distributor],
-    ["İthalatçı", s.importer],
-  ].filter(r => r);
-
-  $("modalBox").innerHTML = `
-    <div class="modal-top">
-      ${s.poster ? `<img class="modal-poster" src="${esc(s.poster)}" alt="${esc(s.film)}">` : ""}
-      <div style="flex:1;min-width:0">
-        <h2 style="margin:0;font-size:17px;line-height:1.25">${esc(s.film)}</h2>
-        ${s.original_title ? `<div class="modal-orig">${esc(s.original_title)}</div>` : ""}
-        <div class="modal-chips">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
-      </div>
-      <button class="modal-close" id="closeModal">✕</button>
-    </div>
-    ${s.summary ? `<div class="modal-sec"><h4>Filmin Konusu</h4><p class="modal-summary">${esc(s.summary)}</p></div>` : ""}
-    ${rows.length ? `<div class="modal-sec"><h4>Künye &amp; Kadro</h4><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
-    ${s.url ? `<a class="ext-btn" href="${esc(s.url)}" target="_blank" rel="noopener">Box Office Türkiye (Fragman &amp; Galeri) ↗</a>` : ""}
-  `;
-  $("modal").classList.add("open");
-  $("closeModal").onclick = () => $("modal").classList.remove("open");
-}
-
-$("modal").addEventListener("click", e => {
-  if (e.target === $("modal")) $("modal").classList.remove("open");
-});
-
-function render() {
-  const cinema = data.cinemas[+$("salon").value];
-  renderDays(cinema);
-  const today = todayStr();
-  const isToday = curDate === today;
-  curSessions = (cinema.sessions || []).filter(s => s.date === curDate);
-  const updated = data.updated ? new Date(data.updated).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "";
-  $("info").textContent = `${cinema.name}${updated ? " · güncellendi " + updated : ""}`;
-
-  if (cinema.address) {
-    $("addr").style.display = "flex";
-    $("addr").innerHTML = `<span>📍</span><span>${esc(cinema.address)}</span>`;
-  } else {
-    $("addr").style.display = "none";
-  }
-
-  if (!curSessions.length) {
-    $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>';
-    return;
-  }
-
-  $("list").innerHTML = curSessions.map((s, i) => {
-    const bg = PALETTE[i % PALETTE.length];
-    const media = s.poster
-      ? `<img class="poster" src="${esc(s.poster)}" alt="${esc(s.film)}" loading="lazy"
-           onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">`
-      : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
-    const subParts = [s.duration, s.version].filter(Boolean).join(" · ");
-    return `
-      <div class="film-card" data-idx="${i}">
-        ${media}
-        <div class="film-body">
-          <div class="film-head">
-            <b class="film-title">${esc(s.film)}</b>
-            ${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}
-          </div>
-          ${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}
-          ${subParts ? `<div class="film-meta">${esc(subParts)}</div>` : ""}
-          <div class="times">${renderTimes(s.times, isToday)}</div>
-          <span class="film-more">Detay &amp; Konu ›</span>
-        </div>
-      </div>`;
-  }).join("");
-
-  document.querySelectorAll(".film-card").forEach(el =>
-    el.addEventListener("click", () => openModal(+el.dataset.idx)));
-}
-
-async function init() {
-  data = await get("data/cards/sinema.json");
-  if (!data.cinemas || !data.cinemas.length) throw new Error("boş");
-  $("salon").innerHTML = data.cinemas.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
-  $("salon").addEventListener("change", () => { curDate = null; render(); });
-  curDate = todayStr();
-  render();
-}
-init().catch(() => {
-  $("info").textContent = "";
-  $("list").innerHTML = '<div class="empty">Seans verisi henüz yok.</div>';
-});
+init().catch(() => { $("info").textContent = ""; $("list").innerHTML = '<div class="empty">Seans verisi henüz yok.</div>'; });
 </script>
 </body>
 </html>
