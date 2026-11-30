@@ -110,10 +110,8 @@ def fetch_film_details(sess, film_url, title):
                 for img in gsoup.select("img"):
                     src = img.get("data-src") or img.get("src") or ""
                     if "static.boxofficeturkiye.com/movie/" in src and "/poster/" not in src:
-                        hq = re.sub(r"/backdrop/\d+/", "/backdrop/1000/", src)
-                        hq = re.sub(r"/\d+x\d+/", "/800x450/", hq)
-                        if hq not in gallery:
-                            gallery.append(hq)
+                        if src not in gallery:
+                            gallery.append(src)
         except Exception:
             pass
         info["gallery"] = gallery[:10]
