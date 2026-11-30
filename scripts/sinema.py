@@ -4,7 +4,7 @@ import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 from curl_cffi import requests
@@ -13,6 +13,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "data", "cards", "sinema.json")
 POSTER_DIR = os.path.join(BASE, "data", "cards", "posters")
 TZ = timezone(timedelta(hours=3))
+SITE = "https://boxofficeturkiye.com"
 
 CINEMAS = [
     {
@@ -25,10 +26,13 @@ CINEMAS = [
     },
 ]
 
-DISTRICT_URL = "https://boxofficeturkiye.com" + "/seanslar/sehir/tekirdag/cerkezkoy"
+DISTRICT_URL = SITE + "/seanslar/sehir/tekirdag/cerkezkoy"
 TIME_RE = re.compile(r"\b\d{2}:\d{2}\b")
 FORMAT_RE = re.compile(r"Dijital|IMAX|3D|Dublaj|Altyaz|Türkçe|Orijinal", re.I)
 GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|Fantastik|Gerilim|Komedi|Korku|Macera|Müzikal|Romantik|Suç|Tarih|Aile|Savaş)(,|$)")
+DUR_RE = re.compile(r"^\d+s(\s*\d+dk)?$|^\d+dk$")
+YEAR_RE = re.compile(r"^(19|20)\d{2}$")
+RATE_RE = re.compile(r"^\d{1,2}\.\d$")
 
 
 def download_poster(sess, remote_url):
@@ -51,7 +55,7 @@ def download_poster(sess, remote_url):
     ]
     for cand in dict.fromkeys(candidates):
         try:
-            r = sess.get(cand, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com"}, timeout=15)
+            r = sess.get(cand, impersonate="chrome", headers={"Referer": SITE + "/"}, timeout=15)
             if r.status_code == 200 and len(r.content) > 500:
                 with open(local_path, "wb") as f:
                     f.write(r.content)
@@ -92,18 +96,100 @@ def target_dates(today):
     return dates
 
 
+def fetch_film_details(sess, film_url, title):
+    info = {
+        "url": film_url,
+        "original_title": "",
+        "year": "",
+        "duration": "",
+        "director": "",
+        "cast": [],
+        "release_date": "",
+        "country": "",
+        "distributor": "",
+        "importer": "",
+        "rating": "",
+        "summary": "",
+    }
+    if not film_url:
+        return info
+    try:
+        r = sess.get(film_url, impersonate="chrome", headers={"Referer": DISTRICT_URL}, timeout=20)
+        r.raise_for_status()
+        r.encoding = "utf-8"
+        soup = BeautifulSoup(html_lib.unescape(r.text), "html.parser")
+        lines = [x.strip() for x in soup.get_text("\n", strip=True).split("\n") if x.strip()]
+
+        for i, l in enumerate(lines):
+            if l == title and i + 1 < len(lines):
+                nxt = lines[i + 1]
+                if not YEAR_RE.match(nxt) and not DUR_RE.match(nxt) and nxt != "genel bakış":
+                    info["original_title"] = nxt
+            elif YEAR_RE.match(l) and not info["year"] and i > 20:
+                info["year"] = l
+            elif DUR_RE.match(l) and not info["duration"]:
+                info["duration"] = l
+            elif l == "Yönetmen" and i + 1 < len(lines) and not info["director"]:
+                info["director"] = lines[i + 1]
+            elif l == "Vizyon Tarihi" and i + 1 < len(lines) and not info["release_date"]:
+                info["release_date"] = lines[i + 1]
+            elif l == "Ülke" and i + 1 < len(lines) and not info["country"]:
+                info["country"] = lines[i + 1]
+            elif l == "Sinema Dağıtım" and i + 1 < len(lines) and not info["distributor"]:
+                info["distributor"] = lines[i + 1]
+            elif l == "İthalatçı" and i + 1 < len(lines) and not info["importer"]:
+                info["importer"] = lines[i + 1]
+            elif RATE_RE.match(l) and not info["rating"] and 35 < i < 95:
+                info["rating"] = l
+            elif l == "Filmin Konusu":
+                for j in range(i + 1, min(i + 6, len(lines))):
+                    cand = lines[j]
+                    if cand.startswith("&") or GENRE_RE.match(cand) or cand.startswith("Filmin Oyuncu"):
+                        continue
+                    if len(cand) > 25:
+                        info["summary"] = cand
+                        break
+
+        cast_list = []
+        for idx, l in enumerate(lines):
+            if l == "Oyuncular":
+                for k in range(idx + 1, min(idx + 25, len(lines))):
+                    item = lines[k]
+                    if item == ",":
+                        continue
+                    if item in ("Vizyon Tarihi", "Yönetmen", "Yapımcı", "Senarist", "Müzik", "Görüntü Yönetmeni", "Kurgu", "en son haberler"):
+                        break
+                    if item not in cast_list and len(item) < 45:
+                        cast_list.append(item)
+                if len(cast_list) >= 3:
+                    break
+        info["cast"] = cast_list[:10]
+        print(f"  Detay çekildi: {title} ({info['duration'] or '-'}, Yönetmen: {info['director'] or '-'})")
+    except Exception as e:
+        print(f"  Detay hatası ({title}): {e}")
+    return info
+
+
 def parse_district(raw_html, sess):
     decoded = html_lib.unescape(raw_html)
     soup = BeautifulSoup(decoded, "html.parser")
     by_cinema = {"Çerkezköy Center Sinema": [], "Çerkezköy Lemar": []}
 
     poster_map = {}
+    url_map = {}
     h3_titles = set()
     for h in soup.select("h3"):
         t = h.get_text(" ", strip=True)
         if not t or t in by_cinema:
             continue
         h3_titles.add(t)
+        a = h.find("a", href=True) or h.find_parent("a", href=True)
+        if not a:
+            prev_a = h.find_previous("a", href=re.compile(r"/film/"))
+            if prev_a:
+                a = prev_a
+        if a and "/film/" in a.get("href", "") and t not in url_map:
+            url_map[t] = urljoin(SITE, a["href"])
         if t not in poster_map:
             img = h.find_previous("img")
             if img:
@@ -131,6 +217,7 @@ def parse_district(raw_html, sess):
                 by_cinema[cur_cinema].append(cur_film)
             cur_film = {
                 "film": l,
+                "url": url_map.get(l, ""),
                 "poster": poster_map.get(l, ""),
                 "genre": "",
                 "version": "",
@@ -175,7 +262,19 @@ def main():
                 all_sessions[cname] += [{**f, "date": day.isoformat()} for f in films]
         except Exception as e:
             print(f"  Hata ({day}): {e}")
-        time.sleep(3)
+        time.sleep(2)
+
+    if not any(all_sessions.values()):
+        raise SystemExit("Seans alınamadı, eski veri korundu.")
+
+    details_cache = {}
+    for cname, sess_list in all_sessions.items():
+        for s in sess_list:
+            title = s["film"]
+            if title not in details_cache:
+                details_cache[title] = fetch_film_details(sess, s.get("url", ""), title)
+                time.sleep(1.5)
+            s.update(details_cache[title])
 
     cinemas_out = [
         {
@@ -186,9 +285,6 @@ def main():
         }
         for c in CINEMAS
     ]
-
-    if not any(c["sessions"] for c in cinemas_out):
-        raise SystemExit("Seans alınamadı, eski veri korundu.")
 
     cleanup_posters(cinemas_out)
 

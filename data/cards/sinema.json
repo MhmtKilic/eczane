@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T07:30:54.714536+00:00",
+  "updated": "2026-11-30T07:36:11.207053+00:00",
   "dates": [
     "2026-11-30",
     "2026-12-05",
@@ -13,6 +13,7 @@
       "sessions": [
         {
           "film": "Açlık Oyunları: Hasatta Gündoğumu",
+          "url": "https://boxofficeturkiye.com/film/aclik-oyunlari-hasatta-gundogumu--2018047",
           "poster": "data/cards/posters/2018047-79421954.jpg",
           "genre": "Aksiyon, Fantastik, Macera",
           "version": "Dijital (2D), Türkçe Dublaj",
@@ -21,10 +22,26 @@
             "15:30",
             "19:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "2s 38dk",
+          "director": "Francis Lawrence",
+          "cast": [
+            "Joseph Zada",
+            "Elle Fanning",
+            "Mckenna Grace"
+          ],
+          "release_date": "20 Kasım 2026",
+          "country": "ABD",
+          "distributor": "Global Pictures",
+          "importer": "BG Film",
+          "rating": "7.5",
+          "summary": "Film, orijinal seride Katniss Everdeen'in mentörü olarak gördüğümüz Haymitch Abernathy'nin gençliğinde kendisinin yer aldığı Açlık Oyunları'nı anlatıyor."
         },
         {
           "film": "Aşk Tesadüfleri Sever 3",
+          "url": "https://boxofficeturkiye.com/film/ask-tesadufleri-sever-3--2017532",
           "poster": "data/cards/posters/2017532-82083289.jpg",
           "genre": "Dram, Romantik",
           "version": "Dijital (2D), Türkçe",
@@ -32,10 +49,26 @@
             "16:00",
             "19:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2025",
+          "duration": "2s 3dk",
+          "director": "Ömer Faruk Sorak",
+          "cast": [
+            "Mehmet Günsür",
+            "Devrim Özkan",
+            "Serkan Altunorak"
+          ],
+          "release_date": "20 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "6.7",
+          "summary": "Film, üç kuşağa yayılan görünmez bir bağın, yıllar sonra organ bağışı projesinde yolları kesişen Özgür ve Mavi’yi ortak geçmişlerinden habersiz biçimde bir araya getirmesini anlatıyor."
         },
         {
           "film": "Av. Mahsun: Ben Sana İnanıyorum",
+          "url": "https://boxofficeturkiye.com/film/av-mahsun-ben-sana-inaniyorum--2018513",
           "poster": "data/cards/posters/2018513-82061135.jpg",
           "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
@@ -44,10 +77,26 @@
             "17:30",
             "20:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 43dk",
+          "director": "Ömer Faruk Sorak",
+          "cast": [
+            "Mahsun Karaca",
+            "Mahir İpek",
+            "Levent Ülgen"
+          ],
+          "release_date": "13 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "Global Pictures",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, uyanık avukat Mahsun'un, yeraltı dünyasının tehlikeli isimlerinden Mümin ile yollarının kesişmesinden sonra başından geçenleri anlatıyor."
         },
         {
           "film": "Pırıl 3: Kayıp Anahtarın Gizemi",
+          "url": "https://boxofficeturkiye.com/film/piril-3-kayip-anahtarin-gizemi--2018152",
           "poster": "data/cards/posters/2018152-81757804.jpg",
           "genre": "Animasyon",
           "version": "Dijital (2D), Türkçe",
@@ -55,10 +104,22 @@
             "13:00",
             "15:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 21dk",
+          "director": "Mustafa Burak Kalaç",
+          "cast": [],
+          "release_date": "13 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, matematikçilerin gizemli bir şekilde ortadan kaybolduğu bir dünyada arkadaşları Deha'nın kaçırılması üzerine harekete geçen Pırıl ve ekibinin, dünyayı kendi kurallarına göre yeniden tasarlamak isteyen Bay Ze-Ze'yi durdurmak için sonsuz odalı fantastik bir otelde gizli anahtarın peşine düşmesini anlatıyor."
         },
         {
           "film": "Çakallarla Dans 8: Şututgart Çıkarması",
+          "url": "https://boxofficeturkiye.com/film/cakallarla-dans-8-sututgart-cikarmasi--2018332",
           "poster": "data/cards/posters/2018332-81189464.jpg",
           "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
@@ -66,10 +127,26 @@
             "17:30",
             "20:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 47dk",
+          "director": "Murat Şeker",
+          "cast": [
+            "Şevket Çoruh",
+            "Murat Akkoyunlu",
+            "Timur Acar"
+          ],
+          "release_date": "6 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "",
+          "summary": "Serinin sekizinci filmi, kendilerini insan kaçakçılığı ağının ortasında bulan ekibin bu kez Almanya'daki maceralarını anlatıyor."
         },
         {
           "film": "Gupi ve Gülmeyen Kral",
+          "url": "https://boxofficeturkiye.com/film/gupi-ve-gulmeyen-kral--2018370",
           "poster": "data/cards/posters/2018370-80519269.jpg",
           "genre": "",
           "version": "Aile, Animasyon, IMAX, Komedi, Macera",
@@ -78,10 +155,22 @@
             "16:00",
             "18:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 21dk",
+          "director": "Arkın Aktaç",
+          "cast": [],
+          "release_date": "23 Ekim 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, yaşadıkları apartmandaki boş daireye gitmeleriyle kendilerini bambaşka bir dünyanın içinde bulan Gupi ve arkadaşlarının, mutsuzluğu tüm diyara yayılan Gülmeyen Kral'ı neşelendirmek için verdikleri çabayı konu ediniyor."
         },
         {
           "film": "2 Aile Arasında",
+          "url": "https://boxofficeturkiye.com/film/2-aile-arasinda--2018360",
           "poster": "data/cards/posters/2018360-81815185.jpg",
           "genre": "",
           "version": "Aile, IMAX, Komedi",
@@ -90,10 +179,26 @@
             "16:00",
             "19:00"
           ],
-          "date": "2026-12-05"
+          "date": "2026-12-05",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "2s 17dk",
+          "director": "Ozan Açıktan",
+          "cast": [
+            "Engin Günaydın",
+            "Demet Evgar",
+            "Erdal Özyağcılar"
+          ],
+          "release_date": "4 Aralık 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "",
+          "summary": "Türkiye'de tüm zamanların en çok izlenen filmlerinden biri olan Aile Arasında'nın devam filmi, yıllar önce bir düğün telaşında karşı karşıya gelen iki ailenin kendilerini yeniden bir kaosun içerisinde bulmasını anlatıyor."
         },
         {
           "film": "2 Aile Arasında",
+          "url": "https://boxofficeturkiye.com/film/2-aile-arasinda--2018360",
           "poster": "data/cards/posters/2018360-81815185.jpg",
           "genre": "",
           "version": "Aile, IMAX, Komedi",
@@ -102,7 +207,22 @@
             "16:00",
             "19:00"
           ],
-          "date": "2026-12-06"
+          "date": "2026-12-06",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "2s 17dk",
+          "director": "Ozan Açıktan",
+          "cast": [
+            "Engin Günaydın",
+            "Demet Evgar",
+            "Erdal Özyağcılar"
+          ],
+          "release_date": "4 Aralık 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "",
+          "summary": "Türkiye'de tüm zamanların en çok izlenen filmlerinden biri olan Aile Arasında'nın devam filmi, yıllar önce bir düğün telaşında karşı karşıya gelen iki ailenin kendilerini yeniden bir kaosun içerisinde bulmasını anlatıyor."
         }
       ]
     },
@@ -113,6 +233,7 @@
       "sessions": [
         {
           "film": "Açlık Oyunları: Hasatta Gündoğumu",
+          "url": "https://boxofficeturkiye.com/film/aclik-oyunlari-hasatta-gundogumu--2018047",
           "poster": "data/cards/posters/2018047-79421954.jpg",
           "genre": "Aksiyon, Fantastik, Macera",
           "version": "Dijital (2D), Türkçe Dublaj",
@@ -121,10 +242,26 @@
             "17:00",
             "20:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "2s 38dk",
+          "director": "Francis Lawrence",
+          "cast": [
+            "Joseph Zada",
+            "Elle Fanning",
+            "Mckenna Grace"
+          ],
+          "release_date": "20 Kasım 2026",
+          "country": "ABD",
+          "distributor": "Global Pictures",
+          "importer": "BG Film",
+          "rating": "7.5",
+          "summary": "Film, orijinal seride Katniss Everdeen'in mentörü olarak gördüğümüz Haymitch Abernathy'nin gençliğinde kendisinin yer aldığı Açlık Oyunları'nı anlatıyor."
         },
         {
           "film": "Aşk Tesadüfleri Sever 3",
+          "url": "https://boxofficeturkiye.com/film/ask-tesadufleri-sever-3--2017532",
           "poster": "data/cards/posters/2017532-82083289.jpg",
           "genre": "Dram, Romantik",
           "version": "Dijital (2D), Türkçe",
@@ -135,20 +272,48 @@
             "18:00",
             "20:15"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2025",
+          "duration": "2s 3dk",
+          "director": "Ömer Faruk Sorak",
+          "cast": [
+            "Mehmet Günsür",
+            "Devrim Özkan",
+            "Serkan Altunorak"
+          ],
+          "release_date": "20 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "6.7",
+          "summary": "Film, üç kuşağa yayılan görünmez bir bağın, yıllar sonra organ bağışı projesinde yolları kesişen Özgür ve Mavi’yi ortak geçmişlerinden habersiz biçimde bir araya getirmesini anlatıyor."
         },
         {
           "film": "6.2.2. Evrenin Merkezine Yolculuk",
+          "url": "https://boxofficeturkiye.com/film/6-2-2-evrenin-merkezine-yolculuk--2018091",
           "poster": "data/cards/posters/2018091-80948473.jpg",
           "genre": "Animasyon",
           "version": "Dijital (2D), Türkçe",
           "times": [
             "12:30"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 19dk",
+          "director": "Muhammet Musab Gündüz",
+          "cast": [],
+          "release_date": "13 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "Global Pictures",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, uzay gemisiyle yolculuğa çıkan üç kardeşin, kazara girdikleri solucan deliğiyle 622 senesine ışınlanmalarını ve Hz. Muhammed'i görme çabalarını anlatıyor."
         },
         {
           "film": "Av. Mahsun: Ben Sana İnanıyorum",
+          "url": "https://boxofficeturkiye.com/film/av-mahsun-ben-sana-inaniyorum--2018513",
           "poster": "data/cards/posters/2018513-82061135.jpg",
           "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
@@ -159,10 +324,26 @@
             "18:00",
             "20:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 43dk",
+          "director": "Ömer Faruk Sorak",
+          "cast": [
+            "Mahsun Karaca",
+            "Mahir İpek",
+            "Levent Ülgen"
+          ],
+          "release_date": "13 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "Global Pictures",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, uyanık avukat Mahsun'un, yeraltı dünyasının tehlikeli isimlerinden Mümin ile yollarının kesişmesinden sonra başından geçenleri anlatıyor."
         },
         {
           "film": "Pırıl 3: Kayıp Anahtarın Gizemi",
+          "url": "https://boxofficeturkiye.com/film/piril-3-kayip-anahtarin-gizemi--2018152",
           "poster": "data/cards/posters/2018152-81757804.jpg",
           "genre": "Animasyon",
           "version": "Dijital (2D), Türkçe",
@@ -171,10 +352,22 @@
             "12:30",
             "14:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 21dk",
+          "director": "Mustafa Burak Kalaç",
+          "cast": [],
+          "release_date": "13 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, matematikçilerin gizemli bir şekilde ortadan kaybolduğu bir dünyada arkadaşları Deha'nın kaçırılması üzerine harekete geçen Pırıl ve ekibinin, dünyayı kendi kurallarına göre yeniden tasarlamak isteyen Bay Ze-Ze'yi durdurmak için sonsuz odalı fantastik bir otelde gizli anahtarın peşine düşmesini anlatıyor."
         },
         {
           "film": "Çakallarla Dans 8: Şututgart Çıkarması",
+          "url": "https://boxofficeturkiye.com/film/cakallarla-dans-8-sututgart-cikarmasi--2018332",
           "poster": "data/cards/posters/2018332-81189464.jpg",
           "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
@@ -183,10 +376,26 @@
             "18:00",
             "20:00"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 47dk",
+          "director": "Murat Şeker",
+          "cast": [
+            "Şevket Çoruh",
+            "Murat Akkoyunlu",
+            "Timur Acar"
+          ],
+          "release_date": "6 Kasım 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "",
+          "summary": "Serinin sekizinci filmi, kendilerini insan kaçakçılığı ağının ortasında bulan ekibin bu kez Almanya'daki maceralarını anlatıyor."
         },
         {
           "film": "Kuzular Firarda: Gizemli Canavar",
+          "url": "https://boxofficeturkiye.com/film/kuzular-firarda-gizemli-canavar--2017986",
           "poster": "data/cards/posters/2017986-82059401.jpg",
           "genre": "Aile, Animasyon, Komedi",
           "version": "Dijital (2D), Türkçe Dublaj",
@@ -194,7 +403,18 @@
             "14:00",
             "15:30"
           ],
-          "date": "2026-11-30"
+          "date": "2026-11-30",
+          "original_title": "filmin vizyon güncellemeleri",
+          "year": "2026",
+          "duration": "1s 21dk",
+          "director": "Steve Cox",
+          "cast": [],
+          "release_date": "30 Ekim 2026",
+          "country": "Birleşik Krallık",
+          "distributor": "TME Films",
+          "importer": "TME Films",
+          "rating": "7.1",
+          "summary": "Film, Çiftçi'nin mahvettiği balkabağı tarlasını kurtarmak için çılgın bir bilim insanına dönüşen koyun Shaun'un, Çiftçi'nin kaybolması ve ormanda bir canavarın belirmesiyle çiftliği sürüklediği eğlenceli Cadılar Bayramı kaosunu konu ediniyor."
         }
       ]
     }
