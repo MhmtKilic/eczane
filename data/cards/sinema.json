@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T00:54:36.118836+00:00",
+  "updated": "2026-11-30T01:06:07.928443+00:00",
   "dates": [
     "2026-11-30",
     "2026-12-05",
@@ -13,6 +13,8 @@
       "sessions": [
         {
           "film": "Açlık Oyunları: Hasatta Gündoğumu",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/47/2018047-79421954.jpg",
+          "genre": "Aksiyon, Fantastik, Macera",
           "version": "Dijital (2D), Türkçe Dublaj",
           "times": [
             "12:30",
@@ -23,6 +25,8 @@
         },
         {
           "film": "Aşk Tesadüfleri Sever 3",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/32/2017532-82083289.jpg",
+          "genre": "Dram, Romantik",
           "version": "Dijital (2D), Türkçe",
           "times": [
             "16:00",
@@ -32,6 +36,8 @@
         },
         {
           "film": "Av. Mahsun: Ben Sana İnanıyorum",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/13/2018513-82061135.jpg",
+          "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
           "times": [
             "15:00",
@@ -42,6 +48,8 @@
         },
         {
           "film": "Pırıl 3: Kayıp Anahtarın Gizemi",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/52/2018152-81757804.jpg",
+          "genre": "Animasyon",
           "version": "Dijital (2D), Türkçe",
           "times": [
             "13:00",
@@ -51,6 +59,8 @@
         },
         {
           "film": "Çakallarla Dans 8: Şututgart Çıkarması",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/32/2018332-81189464.jpg",
+          "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
           "times": [
             "17:30",
@@ -59,17 +69,9 @@
           "date": "2026-11-30"
         },
         {
-          "film": "Gupi ve Gülmeyen Kral",
-          "version": "Aile, Animasyon, IMAX, Komedi, Macera",
-          "times": [
-            "14:00",
-            "16:00",
-            "18:00"
-          ],
-          "date": "2026-11-30"
-        },
-        {
           "film": "2 Aile Arasında",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/60/2018360-81815185.jpg",
+          "genre": "",
           "version": "Aile, IMAX, Komedi",
           "times": [
             "13:00",
@@ -80,6 +82,8 @@
         },
         {
           "film": "2 Aile Arasında",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/60/2018360-81815185.jpg",
+          "genre": "",
           "version": "Aile, IMAX, Komedi",
           "times": [
             "13:00",
@@ -87,6 +91,98 @@
             "19:00"
           ],
           "date": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "name": "Çerkezköy Lemar",
+      "address": "İstasyon Mah. H.Uğraş Cad. No:6 Çerkezköy",
+      "source": "boxofficeturkiye.com",
+      "sessions": [
+        {
+          "film": "Açlık Oyunları: Hasatta Gündoğumu",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/47/2018047-79421954.jpg",
+          "genre": "Aksiyon, Fantastik, Macera",
+          "version": "Dijital (2D), Türkçe Dublaj",
+          "times": [
+            "09:45",
+            "17:00",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Aşk Tesadüfleri Sever 3",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/32/2017532-82083289.jpg",
+          "genre": "Dram, Romantik",
+          "version": "Dijital (2D), Türkçe",
+          "times": [
+            "11:00",
+            "13:15",
+            "15:30",
+            "18:00",
+            "20:15"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "6.2.2. Evrenin Merkezine Yolculuk",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/91/2018091-80948473.jpg",
+          "genre": "Animasyon",
+          "version": "Dijital (2D), Türkçe",
+          "times": [
+            "12:30"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Av. Mahsun: Ben Sana İnanıyorum",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/13/2018513-82061135.jpg",
+          "genre": "Komedi",
+          "version": "Dijital (2D), Türkçe",
+          "times": [
+            "12:00",
+            "14:00",
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Pırıl 3: Kayıp Anahtarın Gizemi",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/52/2018152-81757804.jpg",
+          "genre": "Animasyon",
+          "version": "Dijital (2D), Türkçe",
+          "times": [
+            "11:00",
+            "12:30",
+            "14:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Çakallarla Dans 8: Şututgart Çıkarması",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/32/2018332-81189464.jpg",
+          "genre": "Komedi",
+          "version": "Dijital (2D), Türkçe",
+          "times": [
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "date": "2026-11-30"
+        },
+        {
+          "film": "Kuzular Firarda: Gizemli Canavar",
+          "poster": "https://static.boxofficeturkiye.com/movie/poster/220x314/86/2017986-82059401.jpg",
+          "genre": "Aile, Animasyon, Komedi",
+          "version": "Dijital (2D), Türkçe Dublaj",
+          "times": [
+            "14:00",
+            "15:30"
+          ],
+          "date": "2026-11-30"
         }
       ]
     }
