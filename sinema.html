@@ -112,7 +112,7 @@ function openModal(idx) {
   const rows = [["Tür", s.genre], ["Yönetmen", s.director], ["Oyuncular", (s.cast||[]).join(", ")], ["Vizyon Tarihi", s.release_date], ["Format", s.version], ["Dağıtım", s.distributor], ["İthalatçı", s.importer]].filter(r => r[1]);
   $("modalBox").innerHTML = `
     <div class="modal-top">
-      ${img ? `<img class="modal-poster" referrerpolicy="no-referrer" src="${esc(img)}" alt="${esc(s.film)}">` : ""}
+      ${img ? `<img class="modal-poster" src="${esc(img)}" alt="${esc(s.film)}">` : ""}
       <div style="flex:1;min-width:0">
         <h2 style="margin:0;font-size:17px;line-height:1.25">${esc(s.film)}</h2>
         ${s.original_title ? `<div class="modal-orig">${esc(s.original_title)}</div>` : ""}
@@ -145,7 +145,7 @@ function render() {
   if (!curSessions.length) { $("list").innerHTML = '<div class="empty">Bu gün için seans bilgisi yok.</div>'; return; }
   $("list").innerHTML = curSessions.map((s, i) => {
     const bg = PALETTE[i % PALETTE.length], img = posterUrl(s.poster);
-    const media = img ? `<img class="poster" referrerpolicy="no-referrer" src="${esc(img)}" alt="${esc(s.film)}" loading="lazy" onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">` : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
+    const media = img ? `<img class="poster" src="${esc(img)}" alt="${esc(s.film)}" loading="lazy" onerror="this.outerHTML='<div class=\\'poster-fallback\\' style=\\'background:${bg}\\'>🎬</div>'">` : `<div class="poster-fallback" style="background:${bg}">🎬</div>`;
     const sub = [s.duration, s.version].filter(Boolean).join(" · ");
     return `<div class="film-card" data-idx="${i}">${media}<div class="film-body"><div class="film-head"><b class="film-title">${esc(s.film)}</b>${s.rating ? `<span class="badge-rate">★ ${esc(s.rating)}</span>` : ""}</div>${s.genre ? `<div class="film-genre">${esc(s.genre)}</div>` : ""}${sub ? `<div class="film-meta">${esc(sub)}</div>` : ""}<div class="times">${renderTimes(s.times, isToday)}</div><span class="film-more">Detay &amp; Konu ›</span></div></div>`;
   }).join("");
