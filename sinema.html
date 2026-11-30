@@ -117,7 +117,7 @@ function openModal(idx) {
       </div>
       <button class="modal-close" id="closeModal" aria-label="Kapat">✕</button>
     </div>
-    ${s.trailer_id ? `<div class="modal-sec"><h4>Fragman</h4><div class="trailer-wrap"><iframe src="https://youtube.com{esc(s.trailer_id)}?rel=0" allowfullscreen loading="lazy"></iframe></div></div>` : ""}
+    ${s.trailer_id ? `<div class="modal-sec"><h4>Fragman</h4><div class="trailer-wrap"><iframe src="https://youtube.com${esc(s.trailer_id)}?rel=0" allowfullscreen loading="lazy"></iframe></div></div>` : ""}
     ${s.summary ? `<div class="modal-sec"><h4>Filmin Konusu</h4><p class="modal-summary">${esc(s.summary)}</p></div>` : ""}
     ${gallery.length ? `<div class="modal-sec"><h4>Galeri</h4><div class="gallery-strip">${gallery.map(u => `<img class="gallery-img" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div></div>` : ""}
     ${rows.length ? `<div class="modal-sec"><h4>Künye &amp; Kadro</h4><dl class="kv">${rows.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
