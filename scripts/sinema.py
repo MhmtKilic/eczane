@@ -1,3 +1,4 @@
+import html as html_lib
 import json
 import os
 import re
@@ -17,12 +18,10 @@ CINEMAS = [
     {
         "name": "Çerkezköy Center Sinema",
         "address": "Gazi Mustafa Kemal Paşa Cad. Kadife Sk. Çerkezköy Center AVM No:1/47 Çerkezköy",
-        "url": "https://boxofficeturkiye.com",
     },
     {
         "name": "Çerkezköy Lemar",
         "address": "İstasyon Mah. H.Uğraş Cad. No:6 Çerkezköy",
-        "url": "https://boxofficeturkiye.com",
     },
 ]
 
@@ -35,6 +34,15 @@ GENRE_RE = re.compile(r"^(Aksiyon|Animasyon|Belgesel|Bilim Kurgu|Biyografi|Dram|
 def download_poster(sess, remote_url):
     if not remote_url:
         return ""
+    if remote_url.startswith("data/cards/posters/"):
+        fname = os.path.basename(remote_url)
+        # Uzak URL'yi yeniden kur (klasör 2 haneli film ID sonu)
+        m = re.match(r"(\d+)-", fname)
+        if not m:
+            return remote_url
+        mid = m.group(1)
+        remote_url = f"https://boxofficeturkiye.com{mid[-2:]}/{fname}"
+
     os.makedirs(POSTER_DIR, exist_ok=True)
     fname = os.path.basename(urlparse(remote_url).path)
     if not fname:
@@ -52,7 +60,7 @@ def download_poster(sess, remote_url):
     ]
     for cand in dict.fromkeys(candidates):
         try:
-            r = sess.get(cand, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com/"}, timeout=15)
+            r = sess.get(cand, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com"}, timeout=15)
             if r.status_code == 200 and len(r.content) > 500:
                 with open(local_path, "wb") as f:
                     f.write(r.content)
@@ -78,8 +86,8 @@ def cleanup_posters(cinemas_out):
             try:
                 os.remove(os.path.join(POSTER_DIR, fname))
                 removed += 1
-            except OSError as e:
-                print(f"  Eski afiş silinemedi ({fname}): {e}")
+            except OSError:
+                pass
     if removed:
         print(f"Temizlenen eski afiş sayısı: {removed}")
 
@@ -94,8 +102,9 @@ def target_dates(today):
     return dates
 
 
-def parse_district(html, sess):
-    soup = BeautifulSoup(html, "html.parser")
+def parse_district(raw_html, sess):
+    decoded = html_lib.unescape(raw_html)
+    soup = BeautifulSoup(decoded, "html.parser")
     by_cinema = {"Çerkezköy Center Sinema": [], "Çerkezköy Lemar": []}
 
     poster_map = {}
@@ -155,31 +164,22 @@ def parse_district(html, sess):
     return by_cinema
 
 
-def fetch_page(sess, url):
-    for attempt in range(3):
-        r = sess.get(url, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.com"}, timeout=20)
-        r.raise_for_status()
-        r.encoding = "utf-8"
-        if "Center Sinema" in r.text or "Lemar" in r.text:
-            return r.text
-        time.sleep(2)
-    return ""
-
-
 def main():
     today = datetime.now(TZ).date()
     dates = target_dates(today)
     print("Çekilecek günler:", [d.isoformat() for d in dates])
     sess = requests.Session()
-    sess.get("https://boxofficeturkiye.com/", impersonate="chrome", timeout=15)
+    sess.get("https://boxofficeturkiye.com", impersonate="chrome", timeout=15)
 
     all_sessions = {c["name"]: [] for c in CINEMAS}
 
     for day in dates:
-        url = DISTRICT_URL if day == today else f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
+        url = f"{DISTRICT_URL}?d={day.strftime('%Y%m%d')}"
         try:
-            html = fetch_page(sess, url)
-            parsed = parse_district(html, sess) if html else {}
+            r = sess.get(url, impersonate="chrome", headers={"Referer": "https://boxofficeturkiye.comseanslar/sehir/tekirdag"}, timeout=20)
+            r.raise_for_status()
+            r.encoding = "utf-8"
+            parsed = parse_district(r.text, sess)
             for cname in all_sessions:
                 films = parsed.get(cname, [])
                 print(f"  {cname} {day.isoformat()}: {len(films)} film")
@@ -188,19 +188,26 @@ def main():
             print(f"  Hata ({day}): {e}")
         time.sleep(2)
 
-    cinemas_out = []
-    for c in CINEMAS:
-        cinemas_out.append(
+    if any(all_sessions.values()):
+        cinemas_out = [
             {
                 "name": c["name"],
                 "address": c["address"],
                 "source": "boxofficeturkiye.com",
                 "sessions": all_sessions[c["name"]],
             }
-        )
-
-    if not any(c["sessions"] for c in cinemas_out):
-        raise SystemExit("Seans alınamadı, eski veri korundu.")
+            for c in CINEMAS
+        ]
+    elif os.path.exists(OUT):
+        print("Canlı sayfa yönlendirdi, mevcut sinema.json içindeki afişler 300x429'a yükseltiliyor...")
+        old = json.load(open(OUT, encoding="utf-8"))
+        cinemas_out = old.get("cinemas", [])
+        for c in cinemas_out:
+            for s in c.get("sessions", []):
+                if s.get("poster"):
+                    s["poster"] = download_poster(sess, s["poster"])
+    else:
+        raise SystemExit("Seans alınamadı.")
 
     cleanup_posters(cinemas_out)
 

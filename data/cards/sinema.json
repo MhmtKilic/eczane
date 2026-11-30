@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T01:23:11.244238+00:00",
+  "updated": "2026-11-30T01:26:24.914582+00:00",
   "dates": [
     "2026-11-30",
     "2026-12-05",
@@ -59,7 +59,7 @@
         },
         {
           "film": "Çakallarla Dans 8: Şututgart Çıkarması",
-          "poster": "data/cards/posters/2018332-81189464.jpg",
+          "poster": "",
           "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
           "times": [
@@ -82,7 +82,7 @@
         },
         {
           "film": "2 Aile Arasında",
-          "poster": "data/cards/posters/2018360-81815185.jpg",
+          "poster": "",
           "genre": "",
           "version": "Aile, IMAX, Komedi",
           "times": [
@@ -94,7 +94,7 @@
         },
         {
           "film": "2 Aile Arasında",
-          "poster": "data/cards/posters/2018360-81815185.jpg",
+          "poster": "",
           "genre": "",
           "version": "Aile, IMAX, Komedi",
           "times": [
@@ -139,7 +139,7 @@
         },
         {
           "film": "6.2.2. Evrenin Merkezine Yolculuk",
-          "poster": "data/cards/posters/2018091-80948473.jpg",
+          "poster": "",
           "genre": "Animasyon",
           "version": "Dijital (2D), Türkçe",
           "times": [
@@ -175,7 +175,7 @@
         },
         {
           "film": "Çakallarla Dans 8: Şututgart Çıkarması",
-          "poster": "data/cards/posters/2018332-81189464.jpg",
+          "poster": "",
           "genre": "Komedi",
           "version": "Dijital (2D), Türkçe",
           "times": [
@@ -187,7 +187,7 @@
         },
         {
           "film": "Kuzular Firarda: Gizemli Canavar",
-          "poster": "data/cards/posters/2017986-82059401.jpg",
+          "poster": "",
           "genre": "Aile, Animasyon, Komedi",
           "version": "Dijital (2D), Türkçe Dublaj",
           "times": [
