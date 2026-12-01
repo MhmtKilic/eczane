@@ -1,27 +1,27 @@
 {
-  "updated": "2026-11-30T14:48:43.818711+00:00",
+  "updated": "2026-12-01T01:11:07.646331+00:00",
   "date": "2026-11-30",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Işık Eczanesi",
-      "address": "FATİH MAH. ÜZÜMLÜ SOK NO:2/A ÇERKEZKÖY DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0534 892 82 77"
-    },
     {
       "name": "Köroğlu Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH.FATİH CAD. NO:31-33C PUTZMEİSTER FABRİKA KARŞISI -İRMET HAST ARKASI - SEVGİ ASM KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0282 726 18 06"
     },
     {
-      "name": "İstasyon Eczanesi",
-      "address": "İSTASYON MAH.HİKMET UĞRAŞ CAD.NO:112/A İSTASYON MAH . İLÇE EMNET MÜDÜRLÜĞÜ KARŞISI -ASBAŞ MARKET ÇAPRAZI Çerkezköy / Tekirdağ",
-      "phone": "0282 726 20 19"
+      "name": "Işık Eczanesi",
+      "address": "FATİH MAH. ÜZÜMLÜ SOK NO:2/A ÇERKEZKÖY DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0534 892 82 77"
     },
     {
       "name": "Alaz Eczanesi",
       "address": "KIZILPINAR GÜLTEPE MAH. BİRDAL SOK.NO:21A KIZILPINAR SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
       "phone": "0530 889 20 31"
+    },
+    {
+      "name": "İstasyon Eczanesi",
+      "address": "İSTASYON MAH.HİKMET UĞRAŞ CAD.NO:112/A İSTASYON MAH . İLÇE EMNET MÜDÜRLÜĞÜ KARŞISI -ASBAŞ MARKET ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 20 19"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-01T01:11:07.646331+00:00",
+  "date": "2026-12-01",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Erkan Eczanesi",
+      "address": "ÇINARLI MAH.TEPEDEĞİRMENLER CAD.NO:11/A 17 NOLU SAĞLIK OCAĞI KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 264 08 48"
+    },
+    {
+      "name": "Gökçe Eczanesi",
+      "address": "ORTA CAMİ MAH.HASANEFENDİ CAD.NO:3-1 YUNUSBEY 1 NOLU A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 94 64"
+    },
+    {
+      "name": "Elvan Eczanesi",
+      "address": "ERTUĞRUL MAH.KIZILAY SOK.NO:2/E ESKİ BEDESTEN KARŞISI - ŞOK MARKET YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 13 04"
+    },
+    {
+      "name": "Nehir Eczanesi",
+      "address": "HÜRRİYET MAH. MÜJGAN KALELİOĞLU CAD. NO:7A 80.YIL İLKOKUL CİVARI-TAPU MÜDÜRLÜĞÜ YAKINI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 293 93 83"
+    }
+  ]
+}
