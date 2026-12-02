@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-01T22:09:56.832827+00:00",
+  "updated": "2026-12-02T01:20:21.440223+00:00",
   "date": "2026-12-01",
   "district": "Çorlu",
   "items": [
-    {
-      "name": "Bahar Eczanesi",
-      "address": "KAZİMİYE MAH.UĞUR MUMCU CAD.NO:4/A ÖZEL VEGA HASTANESİ YANI Çorlu / Tekirdağ",
-      "phone": "0282 651 31 48"
-    },
     {
       "name": "Akgün Eczanesi",
       "address": "ALİPAŞA MAH. ÇETİN EMEÇ BULVARI NO:89/1B KAPALI SALI PAZARI KARŞISI-FİLE MARKET YANI Çorlu / Tekirdağ",
@@ -17,6 +12,11 @@
       "name": "Ekin Eczanesi",
       "address": "ŞEYH SİNAN MAH.SALİH OMURTAK CAD.VAKIFLAR İŞ MERKEZİ VAKIFLAR İŞ MERKEZİ PTT YANI YAPIKREDİ KARŞISI Çorlu / Tekirdağ",
       "phone": "0282 651 34 34"
+    },
+    {
+      "name": "Bahar Eczanesi",
+      "address": "KAZİMİYE MAH.UĞUR MUMCU CAD.NO:4/A ÖZEL VEGA HASTANESİ YANI Çorlu / Tekirdağ",
+      "phone": "0282 651 31 48"
     },
     {
       "name": "Altıntaş Eczanesi",
