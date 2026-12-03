@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-03T03:22:48.750154+00:00",
+  "updated": "2026-12-03T06:20:47.940532+00:00",
   "date": "2026-12-02",
   "district": "Kapaklı",
   "items": [
     {
-      "name": "Miray Akbaş Eczanesi",
-      "address": "ÖMER HALİSDEMİR MAH. SUNA SOK.NO:99A MEVLANA ASM YANI - KAPAKLI ANADOLU LİSESİNDEN ESKİ MEZARLIĞA GİDİŞ YOLUNDA Kapaklı / Tekirdağ",
-      "phone": "0542 391 11 05"
-    },
-    {
       "name": "Tuğçe Eczanesi",
       "address": "19 MAYIS MAH. MİTHATPAŞA CAD. NO:76-78A YENİ KAPAKLI DEVLET HASTANESİ KARŞISI (KAZAK GÖLÜ YOLU ÜZERİNDE) Kapaklı / Tekirdağ",
       "phone": "0505 803 58 59"
+    },
+    {
+      "name": "Miray Akbaş Eczanesi",
+      "address": "ÖMER HALİSDEMİR MAH. SUNA SOK.NO:99A MEVLANA ASM YANI - KAPAKLI ANADOLU LİSESİNDEN ESKİ MEZARLIĞA GİDİŞ YOLUNDA Kapaklı / Tekirdağ",
+      "phone": "0542 391 11 05"
     }
   ]
 }

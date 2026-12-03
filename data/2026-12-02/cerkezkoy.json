@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-03T03:22:48.750154+00:00",
+  "updated": "2026-12-03T06:20:47.940532+00:00",
   "date": "2026-12-02",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Gülay Eczanesi",
-      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. 120/A ÖZEL OPTİMED HASTANESİ YANI Çerkezköy / Tekirdağ",
-      "phone": "0282 725 42 57"
-    },
     {
       "name": "Merve Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH. ATATÜRK CAD.NO:21/C İŞLEK YAPI MARKET VE HALKBANK YANI Çerkezköy / Tekirdağ",
       "phone": "0551 344 49 59"
     },
     {
-      "name": "Ören Eczanesi",
-      "address": "KIZILPINAR MAH.HACI YAKUP SOK.NO:94-96-B GÜLTEPE SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
-      "phone": "0282 727 37 74"
+      "name": "Gülay Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. 120/A ÖZEL OPTİMED HASTANESİ YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 42 57"
     },
     {
       "name": "Sezer Eczanesi",
       "address": "BAĞLIK MAH.TEVFİK FİKRET CAD. NO:18A YÜZÜNCÜYIL A.S.M. KARŞISI-KAMBUR KÖPRÜ GİRİŞİ Çerkezköy / Tekirdağ",
       "phone": "0545 725 33 86"
+    },
+    {
+      "name": "Ören Eczanesi",
+      "address": "KIZILPINAR MAH.HACI YAKUP SOK.NO:94-96-B GÜLTEPE SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 727 37 74"
     }
   ]
 }
