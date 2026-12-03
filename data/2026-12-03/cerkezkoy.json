@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-03T03:22:48.750154+00:00",
+  "date": "2026-12-03",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Çerkezköy Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH.BARBAROS CAD.NO:8 ARÇELİK GÜRSOY TİCARET KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 00 77"
+    },
+    {
+      "name": "Büyük Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. CANBAZLAR SOK. NO:1/B ÖZ AYDIN AVM KARŞISI- ZİRAAT BANKASI ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 23 83"
+    },
+    {
+      "name": "Çiğdem Eczanesi",
+      "address": "KIZILPINAR ATATÜRK MAH. KARALAR SOK.NO:10/12 ÇINAR A.S.M. YANI-KIZILPINAR İMAM HATİP ORTAOKULU ARKASI Çerkezköy / Tekirdağ",
+      "phone": "0282 727 35 33"
+    },
+    {
+      "name": "Hisar Eczanesi",
+      "address": "BAĞLIK MAH. ALPASLAN TÜRKEŞ CAD. NO:10/A BAĞLIK ASM ÇAPRAZI - OKULLAR BÖLGESİ Çerkezköy / Tekirdağ",
+      "phone": "0537 949 56 58"
+    }
+  ]
+}

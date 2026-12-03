@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-03T03:22:48.750154+00:00",
+  "date": "2026-12-03",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Dünya Eczanesi",
+      "address": "MUHİTTİN MAH.ÇETİN EMEÇ BULVARI NO:21/F CARREFOUR MARKET KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 653 84 26"
+    },
+    {
+      "name": "Melis Eczanesi",
+      "address": "ALİPAŞA MAH.KILIÇ ALİPAŞA CAD.NO:38/C ÖZEL OPTİMED HASTANESİ YANI Çorlu / Tekirdağ",
+      "phone": "0282 502 90 09"
+    },
+    {
+      "name": "Çağdaş Eczanesi",
+      "address": "ŞEHSİNAN MAH. KUMYOL CAD. NO:41/A BELEDİYE ARKASI - ZABITA MÜDÜRLÜĞÜ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 651 29 86"
+    },
+    {
+      "name": "Aslı Eczanesi",
+      "address": "ŞEYH SİNAN MAH. ÖZGÜRLER CAD. NO:53/B ÇORLU PARK EVLERİ ALT SOKAĞI Çorlu / Tekirdağ",
+      "phone": "0531 728 08 85"
+    }
+  ]
+}

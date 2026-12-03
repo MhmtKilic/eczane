@@ -1,22 +1,22 @@
 {
-  "updated": "2026-12-02T01:20:21.440223+00:00",
+  "updated": "2026-12-03T03:22:48.750154+00:00",
   "date": "2026-12-02",
   "district": "Çorlu",
   "items": [
     {
-      "name": "Damla Eczanesi",
-      "address": "MUHİTTİN MAH.BAĞLARİÇİ 3.SOK.NO:24-1AA ESKİ ÇORDAŞ YANI Çorlu / Tekirdağ",
-      "phone": "0282 653 41 37"
-    },
-    {
       "name": "Gürkan Eczanesi",
-      "address": "KEMALETTIN MAH.MEKTEP SOK.NO:20/A Çorlu / Tekirdağ",
+      "address": "KEMALETTIN MAH.MEKTEP SOK.NO:20/A ÇEŞME DURAĞI ARKASI BİSİKLETÇİLER MEYDANI Çorlu / Tekirdağ",
       "phone": "0282 653 55 04"
     },
     {
       "name": "Hürriyet Eczanesi",
       "address": "HÜRRİYET MAH.ÇAMLIBEL CAD.NO:27/1C EMLAKLAR-KONAK LOUNGE YANI Çorlu / Tekirdağ",
       "phone": "0282 502 06 20"
+    },
+    {
+      "name": "Damla Eczanesi",
+      "address": "MUHİTTİN MAH.BAĞLARİÇİ 3.SOK.NO:24-1AA ESKİ ÇORDAŞ YANI Çorlu / Tekirdağ",
+      "phone": "0282 653 41 37"
     },
     {
       "name": "Esen Çakır Eczanesi",

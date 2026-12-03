@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-03T03:22:48.750154+00:00",
+  "date": "2026-12-03",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Beykent Eczanesi",
+      "address": "CUMHURİYET MAH. ŞEN SOK. NO:9 VATAN ASM YANI Kapaklı / Tekirdağ",
+      "phone": "0282 727 37 73"
+    },
+    {
+      "name": "Karadeniz Eczanesi",
+      "address": "ATATÜRK MAH.IŞIK SOK.NO:7/A SAAT KULESİ KARŞISI-ATATÜRK A.S.M. KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Kapaklı / Tekirdağ",
+      "phone": "0282 717 24 01"
+    }
+  ]
+}
