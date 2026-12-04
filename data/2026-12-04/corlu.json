@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-04T04:56:09.958808+00:00",
+  "date": "2026-12-04",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Atalay Eczanesi",
+      "address": "REŞADİYE MAH. ATATÜRK BULVARI 1.SOKAK NO:9/A Çorlu / Tekirdağ",
+      "phone": "0282 652 22 21"
+    },
+    {
+      "name": "Işık Eczanesi",
+      "address": "ESENTEPE MAH.ADNAN DOĞU CAD.NO:18 E/5 ERGENE VADİSİ İŞ MERKEZİ Çorlu / Tekirdağ",
+      "phone": "0282 673 61 03"
+    },
+    {
+      "name": "Hürrem Eczanesi",
+      "address": "ZAFER MAH.CUMHURİYET BULVARI NO:23/B KERVANCI PARK ORMAN SİTESİ 1.ETAP Çorlu / Tekirdağ",
+      "phone": "0282 651 42 87"
+    },
+    {
+      "name": "Sinem Eczanesi",
+      "address": "ŞEYHSİNAN MAH.ŞEHİT İRFAN ATASAYAR SOK.NO:24/A KUMYOL ASM YANI Çorlu / Tekirdağ",
+      "phone": "0282 653 31 14"
+    }
+  ]
+}
