@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-04T13:58:58.681295+00:00",
+  "updated": "2026-12-04T20:22:03.634154+00:00",
   "date": "2026-12-04",
   "district": "Süleymanpaşa",
   "items": [
+    {
+      "name": "İpek Eczanesi",
+      "address": "DEĞİRMENALTI MAH.YEŞİLÇAY SOK. NO:2/B YSK CENTER ALIŞVERİŞ MERKEZİ YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 293 26 21"
+    },
     {
       "name": "Turhan Eczanesi",
       "address": "100.YIL MAH. VETERİNER SOK.NO:1 TARIM İL MÜDÜRLÜĞÜ KARŞISI Süleymanpaşa / Tekirdağ",
@@ -17,11 +22,6 @@
       "name": "Derman Eczanesi",
       "address": "YAVUZ MAH. HÜKÜMET CAD. NO:123 HÜKÜMET CADDESİ-VAKIFBANK ALTI Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 58 76"
-    },
-    {
-      "name": "İpek Eczanesi",
-      "address": "DEĞİRMENALTI MAH.YEŞİLÇAY SOK. NO:2/B YSK CENTER ALIŞVERİŞ MERKEZİ YANI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 293 26 21"
     }
   ]
 }
