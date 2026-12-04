@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T04:56:09.958808+00:00",
+  "updated": "2026-12-04T07:33:12.813875+00:00",
   "date": "2026-12-03",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0282 725 23 83"
     },
     {
-      "name": "Hisar Eczanesi",
-      "address": "BAĞLIK MAH. ALPASLAN TÜRKEŞ CAD. NO:10/A BAĞLIK ASM ÇAPRAZI - OKULLAR BÖLGESİ Çerkezköy / Tekirdağ",
-      "phone": "0537 949 56 58"
-    },
-    {
       "name": "Çiğdem Eczanesi",
       "address": "KIZILPINAR ATATÜRK MAH. KARALAR SOK.NO:10/12 ÇINAR A.S.M. YANI-KIZILPINAR İMAM HATİP ORTAOKULU ARKASI Çerkezköy / Tekirdağ",
       "phone": "0282 727 35 33"
+    },
+    {
+      "name": "Hisar Eczanesi",
+      "address": "BAĞLIK MAH. ALPASLAN TÜRKEŞ CAD. NO:10/A BAĞLIK ASM ÇAPRAZI - OKULLAR BÖLGESİ Çerkezköy / Tekirdağ",
+      "phone": "0537 949 56 58"
     }
   ]
 }

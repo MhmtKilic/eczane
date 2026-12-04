@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-04T04:56:09.958808+00:00",
+  "updated": "2026-12-04T07:33:12.813875+00:00",
   "date": "2026-12-03",
   "district": "Süleymanpaşa",
   "items": [
     {
-      "name": "Eşkinat Eczanesi",
-      "address": "GÜNDOĞDU MAH. KAZIM KARABEKİR CAD. NO:59-61A ÇİFTLİKÖNÜ A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 261 47 15"
-    },
-    {
       "name": "Göksel Eczanesi",
       "address": "100.YIL MAH.BURHAN FELEK SOK.NO:39/B CUMHURİYET ASM YANI Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 59 76"
+    },
+    {
+      "name": "Eşkinat Eczanesi",
+      "address": "GÜNDOĞDU MAH. KAZIM KARABEKİR CAD. NO:59-61A ÇİFTLİKÖNÜ A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 47 15"
     },
     {
       "name": "Cenk Eczanesi",
