@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-04T06:47:06.677194+00:00",
-  "source_date": "04.12.2026 06:47",
+  "updated": "2026-12-04T15:56:32.592665+00:00",
+  "source_date": "04.12.2026 15:56",
   "items": [
     {
       "code": "GRA",
       "name": "Gram Altın",
       "group": "altin",
-      "buy": 5983.43,
-      "sell": 5984.3,
-      "change": -2.26
+      "buy": 6124.02,
+      "sell": 6125.05,
+      "change": 0.04
     },
     {
       "code": "CEYREKALTIN",
       "name": "Çeyrek Altın",
       "group": "altin",
-      "buy": 9844.0,
-      "sell": 9984.0,
-      "change": -1.83
+      "buy": 10097.0,
+      "sell": 10278.0,
+      "change": 1.06
     },
     {
       "code": "YARIMALTIN",
       "name": "Yarım Altın",
       "group": "altin",
-      "buy": 19688.0,
-      "sell": 19907.0,
-      "change": -1.83
+      "buy": 20194.0,
+      "sell": 20432.0,
+      "change": 0.76
     },
     {
       "code": "TAMALTIN",
       "name": "Tam Altın",
       "group": "altin",
-      "buy": 39256.0,
-      "sell": 39663.0,
-      "change": -1.83
+      "buy": 40264.0,
+      "sell": 40801.0,
+      "change": 0.99
     },
     {
       "code": "CUMHURIYETALTINI",
       "name": "Cumhuriyet Altını",
       "group": "altin",
-      "buy": 40282.0,
-      "sell": 40697.0,
-      "change": -1.83
+      "buy": 41318.0,
+      "sell": 41769.0,
+      "change": 0.76
     },
     {
       "code": "ATAALTIN",
       "name": "Ata Altın",
       "group": "altin",
-      "buy": 40282.0,
-      "sell": 40697.0,
-      "change": -1.83
+      "buy": 41318.0,
+      "sell": 41769.0,
+      "change": 0.76
     },
     {
       "code": "ONS",
       "name": "Ons Altın ($)",
       "group": "altin",
-      "buy": 3649.26,
-      "sell": 3649.79,
-      "change": -2.49
+      "buy": 3735.55,
+      "sell": 3736.18,
+      "change": -0.18
     },
     {
       "code": "GUMUS",
       "name": "Gümüş (Gram)",
       "group": "altin",
-      "buy": 71.34,
-      "sell": 71.42,
-      "change": -5.21
+      "buy": 74.52,
+      "sell": 74.59,
+      "change": -1.0
     },
     {
       "code": "USD",
       "name": "ABD Doları",
       "group": "doviz",
-      "buy": 50.9938,
-      "sell": 51.0025,
-      "change": 0.23
+      "buy": 50.9892,
+      "sell": 50.9943,
+      "change": 0.22
     },
     {
       "code": "EUR",
       "name": "Euro",
       "group": "doviz",
-      "buy": 55.1168,
-      "sell": 55.2184,
-      "change": 0.01
+      "buy": 55.3229,
+      "sell": 55.3353,
+      "change": 0.3
     },
     {
       "code": "CHF",
       "name": "İsviçre Frangı",
       "group": "doviz",
-      "buy": 59.8589,
-      "sell": 59.8902,
-      "change": 0.33
+      "buy": 59.9103,
+      "sell": 59.9471,
+      "change": 0.42
     },
     {
       "code": "SAR",
       "name": "Suudi Riyali",
       "group": "doviz",
-      "buy": 13.5853,
-      "sell": 13.5897,
-      "change": 0.24
+      "buy": 13.5845,
+      "sell": 13.5888,
+      "change": 0.23
     }
   ]
 }
