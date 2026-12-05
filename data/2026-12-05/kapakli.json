@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-05T06:13:48.246449+00:00",
+  "date": "2026-12-05",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Görkem Eczanesi",
+      "address": "CUMHURİYET MAH. ZENGİN CAD. NO:30/C ESKİ AVCILAR DERNEĞİ KARŞISI -EFSANE SPOTÇULARIN YANI-MUSTAFA BAKKAL MEVKİİ Kapaklı / Tekirdağ",
+      "phone": "0282 717 25 50"
+    },
+    {
+      "name": "Özgür Eczanesi",
+      "address": "BAHÇELİEVLER MAH. ÇINAR SOK. NO:2C PERŞEMBE PAZARI BAŞLANGICI- BAHÇELİEVLER A.S.M.ALTI Bugün 08:00 - 01:00 arasında nöbetçidir. Kapaklı / Tekirdağ",
+      "phone": "0507 704 59 59"
+    },
+    {
+      "name": "Öztrak Eczanesi",
+      "address": "KARAAĞAÇ MAH.HÜRRİYET BULVARI NO:2/B Kapaklı / Tekirdağ",
+      "phone": "0282 758 19 44"
+    }
+  ]
+}

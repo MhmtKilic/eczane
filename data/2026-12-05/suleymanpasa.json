@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-05T06:13:48.246449+00:00",
+  "date": "2026-12-05",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Tunç Eczanesi",
+      "address": "ORTACAMİ-ESKİCAMİ MAH.CAMİ OSMAN SOK.NO:13/A ESKİ DEVLET HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 70 73"
+    },
+    {
+      "name": "Şehnur Eczanesi",
+      "address": "ALTINOVA MAH. GAZİ HASAN PAŞA CAD. NO:56/A 1.BİM MARKET YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 243 88 12"
+    },
+    {
+      "name": "Başak Eczanesi",
+      "address": "YAVUZ MAH.ÇEŞME SOK.NO:5/D CUMHURİYET İLKOKULU KAPI KARŞISI - YAVUZ ASM Bugün 13:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 72 35"
+    },
+    {
+      "name": "Meriç Eczanesi",
+      "address": "HÜRRİYET MAH.BÜŞRA SOK.NO:30 YAŞAM HASTANESİ ACİL YANI Bugün 13:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 07 60"
+    }
+  ]
+}
