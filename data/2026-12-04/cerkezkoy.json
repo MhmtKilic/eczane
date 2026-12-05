@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-05T12:51:38.642282+00:00",
+  "updated": "2026-12-05T19:54:57.919961+00:00",
   "date": "2026-12-04",
   "district": "Çerkezköy",
   "items": [
     {
-      "name": "Aydın Eczanesi",
-      "address": "FATİH MAH. ÜZÜMLÜ SOK. NO:10D DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0282 725 41 98"
-    },
-    {
       "name": "Kardelen Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH.NAMIK KEMAL BULVARI NO:15/B ÖZEL İRMET HASTANESİ YANI Çerkezköy / Tekirdağ",
       "phone": "0282 725 44 34"
+    },
+    {
+      "name": "Aydın Eczanesi",
+      "address": "FATİH MAH. ÜZÜMLÜ SOK. NO:10D DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 41 98"
     },
     {
       "name": "Halk Eczanesi",

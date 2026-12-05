@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-05T12:51:38.642282+00:00",
+  "updated": "2026-12-05T19:54:57.919961+00:00",
   "date": "2026-12-04",
   "district": "Kapaklı",
   "items": [
     {
-      "name": "Tunalı Eczanesi",
-      "address": "CUMHURİYET MAH.MİTHAT PAŞA CD.NO:11/B OPTİMED HASTANESİ YANI Kapaklı / Tekirdağ",
-      "phone": "0544 999 64 00"
-    },
-    {
       "name": "Kızılırmak Eczanesi",
       "address": "19 MAYIS MAH. FARUK ILGAZ CAD. NO:47/A PINARÇA YOLU ÜZERİ-BİMİN KARŞISI Kapaklı / Tekirdağ",
       "phone": "0506 610 19 23"
+    },
+    {
+      "name": "Tunalı Eczanesi",
+      "address": "CUMHURİYET MAH.MİTHAT PAŞA CD.NO:11/B OPTİMED HASTANESİ YANI Kapaklı / Tekirdağ",
+      "phone": "0544 999 64 00"
     }
   ]
 }

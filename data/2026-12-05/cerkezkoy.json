@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-05T12:51:38.642282+00:00",
+  "updated": "2026-12-05T19:54:57.919961+00:00",
   "date": "2026-12-05",
   "district": "Çerkezköy",
   "items": [
     {
-      "name": "Çınar Eczanesi",
-      "address": "GAZİ OSMAN PAŞA MAH.ERGÜN SOK.NO:40/A İRMET HASTANESİ ARKASI Çerkezköy / Tekirdağ",
-      "phone": "0282 726 41 61"
-    },
-    {
       "name": "Gültekin Eczanesi",
       "address": "FATİH MAH. VARAN SOK.NO:9/B ÇERKEZKÖY DEVLET HASTANESİ ACİLİ ÇAPRAZI-AĞIZ VE DİŞ HASTANESİ SOKAĞININ BAŞI Çerkezköy / Tekirdağ",
       "phone": "0551 678 28 93"
+    },
+    {
+      "name": "Çınar Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH.ERGÜN SOK.NO:40/A İRMET HASTANESİ ARKASI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 41 61"
     },
     {
       "name": "Sare Eczanesi",

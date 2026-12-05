@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-05T12:51:38.642282+00:00",
+  "updated": "2026-12-05T19:54:57.919961+00:00",
   "date": "2026-12-05",
   "district": "Çorlu",
   "items": [
-    {
-      "name": "Lokman Hekim Eczanesi",
-      "address": "ESENTEPE MAH.ESKİ BAĞLAR CAD. NO.8/A YENİ AĞIZ DİŞ SAĞLIĞI MERKEZİ KARŞISI Çorlu / Tekirdağ",
-      "phone": "0282 692 38 45"
-    },
     {
       "name": "Merkez Eczanesi",
       "address": "REŞADİYE MAH. ATATÜRK BULVARI NO:58/B Çorlu / Tekirdağ",
@@ -17,6 +12,11 @@
       "name": "Yenigül Eczanesi",
       "address": "MUHİTTİN MAH.BÜLENT ECEVİT BULVARI 74-78 A ALİPAŞA ASM YANI - DEVLET HASTANESİ YOLU ÜZERİ Çorlu / Tekirdağ",
       "phone": "0282 654 50 50"
+    },
+    {
+      "name": "Lokman Hekim Eczanesi",
+      "address": "ESENTEPE MAH.ESKİ BAĞLAR CAD. NO.8/A YENİ AĞIZ DİŞ SAĞLIĞI MERKEZİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 692 38 45"
     },
     {
       "name": "Nurhayat Eczanesi",
