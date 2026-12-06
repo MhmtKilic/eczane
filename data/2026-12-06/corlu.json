@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-06T05:58:04.267604+00:00",
+  "updated": "2026-12-06T15:30:02.330152+00:00",
   "date": "2026-12-06",
   "district": "Çorlu",
   "items": [
-    {
-      "name": "Saygı Eczanesi",
-      "address": "ESENTEPE MAH. ESKİBAĞLAR CAD. NO:8 KONSEPT İSTANBUL A BLOK ZEMİNKAT/2 Çorlu / Tekirdağ",
-      "phone": "0530 075 88 59"
-    },
     {
       "name": "Fatih Eczanesi",
       "address": "MUHİTTİN MAH.AHMET PİRİŞTİNA CAD. NO:21/A ESKİ AİLE SAĞLIĞI MERKEZİ KARŞISI Çorlu / Tekirdağ",
@@ -17,6 +12,11 @@
       "name": "Çorlu Karaevli Eczanesi",
       "address": "REŞADİYE MAH. ŞEHİT TEĞMEN EROĞLU SOK. DIŞ KAPI NO:14/A İŞCANLARIN ARKA TARAFI-ASKERİ LOJMAN KARŞISI-MANDIRACI ASM YANI Çorlu / Tekirdağ",
       "phone": "0282 651 52 32"
+    },
+    {
+      "name": "Saygı Eczanesi",
+      "address": "ESENTEPE MAH. ESKİBAĞLAR CAD. NO:8 KONSEPT İSTANBUL A BLOK ZEMİNKAT/2 Çorlu / Tekirdağ",
+      "phone": "0530 075 88 59"
     },
     {
       "name": "Ali Paşa Eczanesi",
