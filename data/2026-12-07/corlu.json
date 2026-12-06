@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-06T23:57:10.523625+00:00",
+  "date": "2026-12-07",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Okay Eczanesi",
+      "address": "ESENTEPE MAH. UYGARLIK CAD. NO:25/F ÇORLU AĞIZ VE DİŞ HASTANESİ ARKASI-BAHÇEŞEHİR KOLEJİ YANI Çorlu / Tekirdağ",
+      "phone": "0282 652 56 55"
+    },
+    {
+      "name": "Burcu Semizler Eczanesi",
+      "address": "MUHİTTİN MAH. SERÇE SOK. NO:2/A HAVUZLAR YOLU ÜZERİ- DMR MARKET YANI Çorlu / Tekirdağ",
+      "phone": "0282 652 33 98"
+    },
+    {
+      "name": "Ayan Eczanesi",
+      "address": "KEMALETTİN MAH. MEKTEP SOK. NO:19/C BİSİKLET MEYDANI - OMURTAK ASM YANI Çorlu / Tekirdağ",
+      "phone": "0282 651 19 90"
+    },
+    {
+      "name": "Gülçin Eczanesi",
+      "address": "ŞEYHSİNAN MAH.HALLAÇOĞLU SOK.NO:13/A KUMYOL SAĞLIK OCAĞI CİVARI Çorlu / Tekirdağ",
+      "phone": "0282 653 41 29"
+    }
+  ]
+}
