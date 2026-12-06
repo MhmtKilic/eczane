@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-06T05:58:04.267604+00:00",
+  "date": "2026-12-06",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Akdeniz Eczanesi",
+      "address": "FATİH MAH.ÜZÜMLÜ SOK.NO:4/A DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 34 19"
+    },
+    {
+      "name": "Gülay Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. 120/A ÖZEL OPTİMED HASTANESİ YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 42 57"
+    },
+    {
+      "name": "Emir Eczanesi",
+      "address": "KIZILPINAR MAH. 55.SOK.DIŞ KAPI NO:4A NAMIK KEMAL SAĞLIK OCAĞI KARŞISI-A101 YANI Çerkezköy / Tekirdağ",
+      "phone": "0506 864 29 89"
+    },
+    {
+      "name": "Zeliş Eczanesi",
+      "address": "İSTASYON MAH.GÜLER SOK.NO:3-5/C ASBAŞ MARKET - TRAFİK EMNİYET KARŞI SOKAĞI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 61 09"
+    }
+  ]
+}
