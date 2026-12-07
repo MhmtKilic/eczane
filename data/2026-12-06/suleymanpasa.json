@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-07T07:18:06.221115+00:00",
+  "updated": "2026-12-07T14:33:43.616119+00:00",
   "date": "2026-12-06",
   "district": "Süleymanpaşa",
   "items": [
     {
-      "name": "Ekin Çetinkaya Eczanesi",
-      "address": "GÜNDOĞDU MAH.İSMAİL YAZICI CAD.İSMAİL YAZICI SOK.NO:3/1 ÇİFTLİKÖNÜ SAĞLIK OCAĞI YANI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 264 32 10"
-    },
-    {
       "name": "Çağlayan Eczanesi",
       "address": "100.YIL MAH.HÜSEYİN MUMCUOĞLU CAD.NO:3/11 İL SAĞLIK MÜDÜRLÜĞÜ KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 83 11"
+    },
+    {
+      "name": "Ekin Çetinkaya Eczanesi",
+      "address": "GÜNDOĞDU MAH.İSMAİL YAZICI CAD.İSMAİL YAZICI SOK.NO:3/1 ÇİFTLİKÖNÜ SAĞLIK OCAĞI YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 264 32 10"
     },
     {
       "name": "Perizat Eczanesi",
