@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-07T01:50:08.059560+00:00",
+  "updated": "2026-12-07T11:20:44.511468+00:00",
   "location": "Çerkezköy",
   "items": [
     {
       "label": "Sıcaklık",
-      "value": "-3°C"
+      "value": "1°C"
     },
     {
       "label": "Durum",
@@ -12,26 +12,26 @@
     },
     {
       "label": "Rüzgar",
-      "value": "24 km/s"
+      "value": "21 km/s"
     },
     {
       "label": "Nem",
-      "value": "%80"
+      "value": "%66"
     }
   ],
   "series": [
-    0,
+    1,
     3,
     6,
+    9,
+    9,
     10,
-    11,
-    10,
-    2
+    4
   ],
   "daily": [
     {
       "date": "2026-12-07",
-      "max": 0,
+      "max": 1,
       "min": -4,
       "pop": 65,
       "text": "Hafif kar"
@@ -47,36 +47,36 @@
       "date": "2026-12-09",
       "max": 6,
       "min": 1,
-      "pop": 3,
+      "pop": 0,
       "text": "Kapalı"
     },
     {
       "date": "2026-12-10",
-      "max": 10,
-      "min": 2,
-      "pop": 10,
-      "text": "Kapalı"
+      "max": 9,
+      "min": 1,
+      "pop": 15,
+      "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-11",
-      "max": 11,
-      "min": 7,
-      "pop": 42,
+      "max": 9,
+      "min": 5,
+      "pop": 50,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-12",
       "max": 10,
-      "min": 2,
-      "pop": 71,
-      "text": "Yağmurlu"
+      "min": 4,
+      "pop": 53,
+      "text": "Kapalı"
     },
     {
       "date": "2026-12-13",
-      "max": 2,
-      "min": -3,
-      "pop": 67,
-      "text": "Karlı"
+      "max": 4,
+      "min": 0,
+      "pop": 60,
+      "text": "Hafif yağmur"
     }
   ]
 }
