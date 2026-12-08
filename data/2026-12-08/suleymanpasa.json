@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-08T15:06:14.417735+00:00",
+  "updated": "2026-12-08T17:43:41.402001+00:00",
   "date": "2026-12-08",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Emre Eczanesi",
-      "address": "100.YIL MAH. HÜSEYİN MUMCUOĞLU CAD. NO:38/A İL SAĞLIK MÜDÜRLÜĞÜ KARŞISI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 262 15 42"
-    },
     {
       "name": "Tekirdağ Eczanesi",
       "address": "NAMIK KEMAL MAH. PROF.CEMİL CANGİR CAD. DIŞ KAPI NO:35/3D NAMIK KEMAL ÜNİVERSİTESİ ARAŞTIRMA HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
@@ -17,6 +12,11 @@
       "name": "Armada Eczanesi",
       "address": "ÇİFTLİKÖNÜ MAH.KAZIM KARABEKİR CAD.NO:59-61B ÇİFTLİKÖNÜ A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 261 06 64"
+    },
+    {
+      "name": "Emre Eczanesi",
+      "address": "100.YIL MAH. HÜSEYİN MUMCUOĞLU CAD. NO:38/A İL SAĞLIK MÜDÜRLÜĞÜ KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 15 42"
     },
     {
       "name": "Güneyer Eczanesi",

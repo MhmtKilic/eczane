@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T15:06:14.417735+00:00",
+  "updated": "2026-12-08T17:43:41.402001+00:00",
   "date": "2026-12-07",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0282 726 26 29"
     },
     {
-      "name": "Haseki Eczanesi",
-      "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK.NO:4/A KAPALI PAZARTESİ PAZARI ÜST SOKAĞI - YENİ SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0549 870 39 49"
-    },
-    {
       "name": "Yağmur Eczanesi",
       "address": "CUMHURİYET MAH. MORAL SOK. NO:5/5G ROEL LİFE TEPE SİTESİ ALTI Çerkezköy / Tekirdağ",
       "phone": "0282 502 97 76"
+    },
+    {
+      "name": "Haseki Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK.NO:4/A KAPALI PAZARTESİ PAZARI ÜST SOKAĞI - YENİ SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0549 870 39 49"
     }
   ]
 }

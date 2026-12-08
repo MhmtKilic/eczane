@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T15:06:14.417735+00:00",
+  "updated": "2026-12-08T17:43:41.402001+00:00",
   "date": "2026-12-08",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0541 683 60 25"
     },
     {
-      "name": "Tuna Eczanesi",
-      "address": "YILDIRIM BEYAZIT MAH.TARIM SOK.NO:5-7/C YILDIRIM BEYAZIT ASM YANI-A101 KARSI SOKAĞI Çerkezköy / Tekirdağ",
-      "phone": "0282 725 26 28"
-    },
-    {
       "name": "Kızılpınar Eczanesi",
       "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK. NO:2/A KIZILPINAR ASM KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0282 727 37 20"
+    },
+    {
+      "name": "Tuna Eczanesi",
+      "address": "YILDIRIM BEYAZIT MAH.TARIM SOK.NO:5-7/C YILDIRIM BEYAZIT ASM YANI-A101 KARSI SOKAĞI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 26 28"
     }
   ]
 }
