@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-08T01:21:21.201588+00:00",
+  "updated": "2026-12-08T15:06:14.417735+00:00",
   "date": "2026-12-07",
   "district": "Kapaklı",
   "items": [
     {
-      "name": "Zeynep Eczanesi",
-      "address": "VATAN MAH.YAKAMOZ SOK.NO:14B HÜKÜMET KONAĞININ YANINDAKİ KAPAKLI APARTIN KARŞISI Kapaklı / Tekirdağ",
-      "phone": "0542 151 88 90"
-    },
-    {
       "name": "Güneş Eczanesi",
       "address": "ATATÜRK MAH. İSTİKLAL CAD. NO:65/D PAZAR PAZARININ KURULDUĞU CADDE-ERBAY CADDESİNDEN GİRİNCE EFE MARKET YANI Kapaklı / Tekirdağ",
       "phone": "0541 191 53 57"
+    },
+    {
+      "name": "Zeynep Eczanesi",
+      "address": "VATAN MAH.YAKAMOZ SOK.NO:14B HÜKÜMET KONAĞININ YANINDAKİ KAPAKLI APARTIN KARŞISI Kapaklı / Tekirdağ",
+      "phone": "0542 151 88 90"
     }
   ]
 }
