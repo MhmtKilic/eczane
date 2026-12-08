@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-08T01:21:21.201588+00:00",
+  "date": "2026-12-08",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Çorlu Eczanesi",
+      "address": "CEMALİYE MAH.ABİDİN EFENDİ SOK.NO:2/A ÇORLU BELEDİYESİ KARŞISI - DOĞAN TAKSİ YANI Çorlu / Tekirdağ",
+      "phone": "0282 651 63 77"
+    },
+    {
+      "name": "İlker Eczanesi",
+      "address": "ZAFER MAH.CUMHURİYET BULVARI MİMART ÇARŞISI T.1 NO:12 Hükümet Konağı Karşısı Çorlu / Tekirdağ",
+      "phone": "0282 290 17 90"
+    },
+    {
+      "name": "Gedik Eczanesi",
+      "address": "MUHİTTİN MAH.AHMET PİRİŞTİNA CAD.NO:19 ÜNİLEVER İŞ OKULU ÇAPRAZI - ESKİ SALI PAZARI CADDESİ ALT SOKAĞI Çorlu / Tekirdağ",
+      "phone": "0282 650 57 67"
+    },
+    {
+      "name": "Nurhayat Eczanesi",
+      "address": "ŞEYHSİNAN MAH.ŞEHİT İRFAN ATASAYAR SOK.NO:24/C Çorlu / Tekirdağ",
+      "phone": "0282 650 35 85"
+    }
+  ]
+}
