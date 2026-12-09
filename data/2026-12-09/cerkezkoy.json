@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-09T03:17:10.014309+00:00",
+  "date": "2026-12-09",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Serap Eczanesi",
+      "address": "FATİH MAH.ÜZÜMLÜ SOK.NO:10/22 DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 22 24"
+    },
+    {
+      "name": "Belgin Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH. FATİH CAD. AKBABA SOK. NO:1 İRMET HASTANESİ YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 32 31"
+    },
+    {
+      "name": "Sare Eczanesi",
+      "address": "KIZILPINAR NAMIK KEMAL MAH.55.SOK. NO:7A NAMIK KEMAL SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 87 92"
+    },
+    {
+      "name": "Sezer Eczanesi",
+      "address": "BAĞLIK MAH.TEVFİK FİKRET CAD. NO:18A YÜZÜNCÜYIL A.S.M. KARŞISI-KAMBUR KÖPRÜ GİRİŞİ Çerkezköy / Tekirdağ",
+      "phone": "0545 725 33 86"
+    }
+  ]
+}

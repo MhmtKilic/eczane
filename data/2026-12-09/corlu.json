@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-09T03:17:10.014309+00:00",
+  "date": "2026-12-09",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Eda Eczanesi",
+      "address": "ŞEHSİNAN MAH.ŞEHİT TEĞMEN YAVUZER CAD. NO:18/A ÇARŞI POLİS KARAKOLU KARŞISI-BELEDİYE BİNASI ARKASI Çorlu / Tekirdağ",
+      "phone": "0282 652 93 29"
+    },
+    {
+      "name": "Gözde Eczanesi",
+      "address": "ESENTEPE MAH.ÇAMLIBEL CAD.EMLAK KONUTLARI İŞ MERKEZİ NO:8 MEVLANA PASTANESİ YANI Çorlu / Tekirdağ",
+      "phone": "0282 673 44 90"
+    },
+    {
+      "name": "Ateş Eczanesi",
+      "address": "MUHİTTİN MAH.ÇAĞLA SOK.NO:1-1A MUHİTTİN A.S.M. YANI Çorlu / Tekirdağ",
+      "phone": "0282 651 93 50"
+    },
+    {
+      "name": "Özdemir Eczanesi",
+      "address": "ŞEYHSİNAN MAH.ALİ PEHLİVAN SOK.NO:28/A KUMYOL ASM KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 651 19 18"
+    }
+  ]
+}

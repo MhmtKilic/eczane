@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-08T17:43:41.402001+00:00",
+  "updated": "2026-12-09T03:17:10.014309+00:00",
   "date": "2026-12-08",
   "district": "Çerkezköy",
   "items": [
     {
-      "name": "Gültekin Eczanesi",
-      "address": "FATİH MAH. VARAN SOK.NO:9/B ÇERKEZKÖY DEVLET HASTANESİ ACİLİ ÇAPRAZI-AĞIZ VE DİŞ HASTANESİ SOKAĞININ BAŞI Çerkezköy / Tekirdağ",
-      "phone": "0551 678 28 93"
-    },
-    {
       "name": "Cemhan Eczanesi",
       "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ÖZTRAK CAD. NO:139/A OPTİMED HASTANESİ ACİL ÇAPRAZI-ÇERKEZKÖY CENTER AVM KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0541 683 60 25"
+    },
+    {
+      "name": "Gültekin Eczanesi",
+      "address": "FATİH MAH. VARAN SOK.NO:9/B ÇERKEZKÖY DEVLET HASTANESİ ACİLİ ÇAPRAZI-AĞIZ VE DİŞ HASTANESİ SOKAĞININ BAŞI Çerkezköy / Tekirdağ",
+      "phone": "0551 678 28 93"
     },
     {
       "name": "Kızılpınar Eczanesi",
