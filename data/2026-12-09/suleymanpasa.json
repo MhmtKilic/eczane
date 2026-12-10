@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-09T20:00:20.072586+00:00",
+  "updated": "2026-12-10T13:11:36.658278+00:00",
   "date": "2026-12-09",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Çiğdem Eczanesi",
-      "address": "KARADENİZ MAH. ÖZVATAN SOK. NO:3A HAYRABOLU YOLU-NEŞE ALTEN ANAOKULU ÇAPRAZI-1 NOLU EĞİTİM SAĞLIK ASM YANI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 262 14 14"
-    },
     {
       "name": "Nevra Eczanesi",
       "address": "ORTA CAMİ MAH.HASTANE BAYIRI SOK.15/A DEVLET HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 260 07 61"
     },
     {
-      "name": "Aslı Eczanesi",
-      "address": "HÜRRİYET MAH. TEPEBAŞI CAD. NO:7/1D BAHÇEŞEHİR KOLEJİ CİVARI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 293 22 23"
+      "name": "Çiğdem Eczanesi",
+      "address": "KARADENİZ MAH. ÖZVATAN SOK. NO:3A HAYRABOLU YOLU-NEŞE ALTEN ANAOKULU ÇAPRAZI-1 NOLU EĞİTİM SAĞLIK ASM YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 14 14"
     },
     {
       "name": "Yasemin Eczanesi",
       "address": "ERTUĞRUL MAH.PEŞTEMALCI CAD.NO:97/A ANA ÇOCUK SAĞLIĞI VE AİLE PLANLAMASI MERKEZİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 263 60 60"
+    },
+    {
+      "name": "Aslı Eczanesi",
+      "address": "HÜRRİYET MAH. TEPEBAŞI CAD. NO:7/1D BAHÇEŞEHİR KOLEJİ CİVARI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 293 22 23"
     }
   ]
 }
