@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-11T08:55:47.373664+00:00",
+  "date": "2026-12-11",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Gözde Eczanesi",
+      "address": "ESKİ-ORTA CAMİ MAH.YUNUSBEY CAD.KAMERA SOK.NO:2/A ESKİ DEVLET HASTANESİ ARKASI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 260 56 55"
+    },
+    {
+      "name": "Gölge Eczanesi",
+      "address": "100.YIL MAH.BURHAN FELEK SOK.NO:36 100.YIL MUHTARLIĞI YANI-CUMHURİYET A.S.M. YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 09 90"
+    },
+    {
+      "name": "Turgutlugil Eczanesi",
+      "address": "ÇİFTLİKÖNÜ MAH.ÖRDEKLİDERE CAD.NO:4/A KRİSTAL LOKANTASI KARŞISI-GANYAN BAYİİ YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 260 24 94"
+    },
+    {
+      "name": "Hürriyet Eczanesi",
+      "address": "HÜRRİYET MAH.ŞEHİT ŞABAN ÖZTÜRK SOK. NO:9/B HÜRRİYET A.S.M. YAKINI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 83 22"
+    }
+  ]
+}

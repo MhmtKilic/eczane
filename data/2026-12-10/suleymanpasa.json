@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-10T19:09:03.957329+00:00",
+  "updated": "2026-12-11T08:55:47.373664+00:00",
   "date": "2026-12-10",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "İlhan Eczanesi",
-      "address": "ÇINARLI MAH. TEPE DEĞİRMENLER CAD. NO:28/A TREDAŞ YANI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 262 19 98"
-    },
     {
       "name": "Belgin Eczanesi",
       "address": "GÜNDOĞDU MAH.İSMAİL YAZICI CAD.NO:2 ÇİFTLİKÖNÜ A.S.M. ÇAPRAZI Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 40 71"
     },
     {
-      "name": "Gülçiftçi Eczanesi",
-      "address": "ESKİ CAMİ-ORTA CAMİ MAH.KOLORDU CAD.NO.13/A BELEDİYE İŞ MERKEZİ YAN SOKAĞI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 261 39 33"
+      "name": "İlhan Eczanesi",
+      "address": "ÇINARLI MAH. TEPE DEĞİRMENLER CAD. NO:28/A TREDAŞ YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 19 98"
     },
     {
       "name": "Gülseren Eczanesi",
       "address": "ATATÜRK MAH.ÇANDARLIZADE İBRAHİM PAŞA CAD.95/1 E UÇAKLI PARK KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 261 85 39"
+    },
+    {
+      "name": "Gülçiftçi Eczanesi",
+      "address": "ESKİ CAMİ-ORTA CAMİ MAH.KOLORDU CAD.NO.13/A BELEDİYE İŞ MERKEZİ YAN SOKAĞI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 39 33"
     }
   ]
 }

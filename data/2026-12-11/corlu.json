@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-11T08:55:47.373664+00:00",
+  "date": "2026-12-11",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Trend Arena Eczanesi",
+      "address": "ALİPAŞA MAH.SALİH OMURTAK CAD.NO:15/5 TREND ARENA ALIŞVERİŞ MERKEZİ Çorlu / Tekirdağ",
+      "phone": "0282 727 46 61"
+    },
+    {
+      "name": "Selenyum Eczanesi",
+      "address": "CEMALİYE MAH. SALİH OMURTAK CAD. 272/A ÇARŞI POSTANESİ ÇAPRAZI-İŞ BANKASI KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 651 50 37"
+    },
+    {
+      "name": "Evren Eczanesi",
+      "address": "MUHİTTİN MAH. ATATÜRK BULVARI NO:41/D Çorlu / Tekirdağ",
+      "phone": "0282 651 49 97"
+    },
+    {
+      "name": "Deniz Eczanesi",
+      "address": "HAVUZLAR MAH. ORHAN KEMAL CAD.NO:50A-B HAVUZLAR A.S.M. ÇAPRAZI Çorlu / Tekirdağ",
+      "phone": "0282 692 15 77"
+    }
+  ]
+}
