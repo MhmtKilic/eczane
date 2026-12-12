@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-12T05:12:04.829697+00:00",
+  "updated": "2026-12-12T19:12:31.935959+00:00",
   "date": "2026-12-12",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Hilal Eczanesi",
-      "address": "100.YIL MAH. TAĞRIK BUĞRA CAD. DIŞ KAPI NO:25/1A ŞİFA A.S.M. ÇAPRAZI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 263 95 42"
-    },
     {
       "name": "Gökçe Eczanesi",
       "address": "ORTA CAMİ MAH.HASANEFENDİ CAD.NO:3-1 YUNUSBEY 1 NOLU A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 261 94 64"
     },
     {
-      "name": "Çetinkaya Eczanesi",
-      "address": "ERTUĞRUL MAH.PEŞTEMALCI CAD.NO:91/B Süleymanpaşa / Tekirdağ",
-      "phone": "0282 263 43 00"
+      "name": "Hilal Eczanesi",
+      "address": "100.YIL MAH. TAĞRIK BUĞRA CAD. DIŞ KAPI NO:25/1A ŞİFA A.S.M. ÇAPRAZI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 95 42"
     },
     {
       "name": "Selis Eczanesi",
       "address": "HÜRRİYET MAH.ŞEHİT ŞABAN ÖZTÜRK SOK. NO:7 HÜRRİYET MAHALLESİ CUMARTESİ PAZARI SOKAĞI-HÜRRİYET ASM YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 86 40"
+    },
+    {
+      "name": "Çetinkaya Eczanesi",
+      "address": "ERTUĞRUL MAH.PEŞTEMALCI CAD.NO:91/B Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 43 00"
     }
   ]
 }

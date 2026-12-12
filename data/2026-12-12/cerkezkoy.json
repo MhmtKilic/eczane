@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-12T05:12:04.829697+00:00",
+  "updated": "2026-12-12T19:12:31.935959+00:00",
   "date": "2026-12-12",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Büyük Eczanesi",
-      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. CANBAZLAR SOK. NO:1/B ÖZ AYDIN AVM KARŞISI- ZİRAAT BANKASI ÇAPRAZI Çerkezköy / Tekirdağ",
-      "phone": "0282 725 23 83"
-    },
     {
       "name": "Deva Eczanesi",
       "address": "FATİH MAH. ÜZÜMLÜ SOK.NO:6/A DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0282 725 15 65"
     },
     {
-      "name": "Emir Eczanesi",
-      "address": "KIZILPINAR MAH. 55.SOK.DIŞ KAPI NO:4A NAMIK KEMAL SAĞLIK OCAĞI KARŞISI-A101 YANI Çerkezköy / Tekirdağ",
-      "phone": "0506 864 29 89"
+      "name": "Büyük Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. CANBAZLAR SOK. NO:1/B ÖZ AYDIN AVM KARŞISI- ZİRAAT BANKASI ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 23 83"
     },
     {
       "name": "Eda Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH. GÜVENİŞ CAD. KARADİŞ SOK. NO:26/A FEVZİPAŞA CAMİ ARKASI - GAZİ OSMAN PAŞA ASM ÇAPRAZI Çerkezköy / Tekirdağ",
       "phone": "0530 908 42 29"
+    },
+    {
+      "name": "Emir Eczanesi",
+      "address": "KIZILPINAR MAH. 55.SOK.DIŞ KAPI NO:4A NAMIK KEMAL SAĞLIK OCAĞI KARŞISI-A101 YANI Çerkezköy / Tekirdağ",
+      "phone": "0506 864 29 89"
     },
     {
       "name": "Veliköy Eczanesi",
