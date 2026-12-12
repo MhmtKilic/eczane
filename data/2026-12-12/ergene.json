@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-12T05:12:04.829697+00:00",
+  "date": "2026-12-12",
+  "district": "Ergene",
+  "items": [
+    {
+      "name": "Sevgi Eczanesi",
+      "address": "YEŞİLTEPE MAH. ŞEHİT ER İDRİS ÖZGÜR CAD. NO:24/A YEŞİLTEPE SAĞLIK OCAĞI 100 METRE AŞAĞISI-BALKAN RESTAURANT YANI- KUZEY MAKEDONYALILAR DERNEĞİ YANI Ergene / Tekirdağ",
+      "phone": "0282 686 48 97"
+    },
+    {
+      "name": "Vakıflar Eczanesi",
+      "address": "VAKIFLAR MAH. 2516 SOK.NO:1B VAKIFLAR ESKİ PTT YANI Ergene / Tekirdağ",
+      "phone": "0282 672 22 52"
+    },
+    {
+      "name": "Velimeşe Eczanesi",
+      "address": "VELİMEŞE MAH.CAMİ CAD.NO:15/A CAMİ KARŞISI Ergene / Tekirdağ",
+      "phone": "0282 674 41 84"
+    }
+  ]
+}

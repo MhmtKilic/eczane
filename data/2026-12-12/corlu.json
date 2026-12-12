@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-12T05:12:04.829697+00:00",
+  "date": "2026-12-12",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Fatih Eczanesi",
+      "address": "MUHİTTİN MAH.AHMET PİRİŞTİNA CAD. NO:21/A ESKİ AİLE SAĞLIĞI MERKEZİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 650 01 22"
+    },
+    {
+      "name": "Yeni Sağlık Eczanesi",
+      "address": "CEMALİYE MAH.DR.ÖMER TANSUĞ SOK.NO:9/A BELEDİYE BİNASI ZİRAAT BANKASI ARKASI-ESKİ BALIK PAZARI Çorlu / Tekirdağ",
+      "phone": "0282 651 16 31"
+    },
+    {
+      "name": "Saygı Eczanesi",
+      "address": "ESENTEPE MAH. ESKİBAĞLAR CAD. NO:8 KONSEPT İSTANBUL A BLOK ZEMİNKAT/2 Çorlu / Tekirdağ",
+      "phone": "0530 075 88 59"
+    },
+    {
+      "name": "Altıntaş Eczanesi",
+      "address": "HATİP MAH. MİMAR SİNAN CAD. NO:52/A SARILAR YOLU ÜZERİ Çorlu / Tekirdağ",
+      "phone": "0282 650 03 83"
+    }
+  ]
+}

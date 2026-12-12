@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-12T05:12:04.829697+00:00",
+  "date": "2026-12-12",
+  "district": "Saray",
+  "items": [
+    {
+      "name": "Balım Eczanesi",
+      "address": "AYASPAŞA MAH.İSTANBUL CAD.NO:49/A CARREFOURSA İLE BİM MARKETİN KARŞISI Saray / Tekirdağ",
+      "phone": "0282 768 18 81"
+    },
+    {
+      "name": "Özge Eczanesi",
+      "address": "BÜYÜKYONCALI MERKEZ MAH.1540.SOK.NO:10/A Saray / Tekirdağ",
+      "phone": "0282 788 70 53"
+    }
+  ]
+}

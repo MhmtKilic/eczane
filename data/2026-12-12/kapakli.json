@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-12T05:12:04.829697+00:00",
+  "date": "2026-12-12",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Gamze Eczanesi",
+      "address": "ATATÜRK MAH. ERBAY CAD. NO:51A HÜRRİYET A.S.M. ÇAPRAZI-AYTAÇ MOBİLYA KARŞISI Kapaklı / Tekirdağ",
+      "phone": "0282 717 71 91"
+    },
+    {
+      "name": "Yıldız Eczanesi",
+      "address": "İSMETPAŞA MAH.LEVENT CAD.NO:1D CORNER PARK AVM GİRİŞİ Bugün 18:00 - 01:00 arasında nöbetçidir. Kapaklı / Tekirdağ",
+      "phone": "0282 717 62 02"
+    },
+    {
+      "name": "Karaağaç Eczanesi",
+      "address": "KARAAĞAÇ MAH. HAMDİ KENAR BULVARI NO:1/B KARAAĞAÇ MEYDANI - ATATÜRK HEYKELİ YANI - SAĞLIK OCAĞI KARŞISI Kapaklı / Tekirdağ",
+      "phone": "0282 758 24 94"
+    }
+  ]
+}
