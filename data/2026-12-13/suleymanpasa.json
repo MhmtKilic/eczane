@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-14T03:20:56.625290+00:00",
+  "updated": "2026-12-14T20:19:29.406146+00:00",
   "date": "2026-12-13",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Eşkinat Eczanesi",
-      "address": "GÜNDOĞDU MAH. KAZIM KARABEKİR CAD. NO:59-61A ÇİFTLİKÖNÜ A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 261 47 15"
-    },
     {
       "name": "Turhan Eczanesi",
       "address": "100.YIL MAH. VETERİNER SOK.NO:1 TARIM İL MÜDÜRLÜĞÜ KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 263 76 05"
     },
     {
-      "name": "Aslı Eczanesi",
-      "address": "HÜRRİYET MAH. TEPEBAŞI CAD. NO:7/1D BAHÇEŞEHİR KOLEJİ CİVARI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 293 22 23"
+      "name": "Eşkinat Eczanesi",
+      "address": "GÜNDOĞDU MAH. KAZIM KARABEKİR CAD. NO:59-61A ÇİFTLİKÖNÜ A.S.M. KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 47 15"
     },
     {
       "name": "Elvan Eczanesi",
       "address": "ERTUĞRUL MAH.KIZILAY SOK.NO:2/E ESKİ BEDESTEN KARŞISI - ŞOK MARKET YANI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 261 13 04"
+    },
+    {
+      "name": "Aslı Eczanesi",
+      "address": "HÜRRİYET MAH. TEPEBAŞI CAD. NO:7/1D BAHÇEŞEHİR KOLEJİ CİVARI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 293 22 23"
     }
   ]
 }
