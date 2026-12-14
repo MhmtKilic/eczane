@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-14T03:20:56.625290+00:00",
+  "date": "2026-12-14",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Gökşen Serez Eczanesi",
+      "address": "100.YIL MAH.LALELİ SOK.NO:11/4 13 KASIM A.S.M. YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 54 39"
+    },
+    {
+      "name": "Hülya Eczanesi",
+      "address": "ORTACAMİ MAH.YUNUSBEY CAD.NO:11/A 50.YIL ORTAOKULU YOLU ÜZERİ Süleymanpaşa / Tekirdağ",
+      "phone": "0282 264 04 68"
+    },
+    {
+      "name": "Süleymanpaşa Eczanesi",
+      "address": "NAMIK KEMAL MAH. CEMAL SOK. NO:2/9A NAMIK KEMAL ÜNİVERSİTESİ ARAŞTIRMA HASTANESİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 22 34"
+    },
+    {
+      "name": "Cango Eczanesi",
+      "address": "ORTA CAMİ MAH.İBRAHİM EFENDİ SOK.NO:26/B STAR MEDİCA HASTANESİ ACİL KAPISI YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 57 13"
+    }
+  ]
+}

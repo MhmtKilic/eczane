@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-13T18:45:10.151890+00:00",
+  "updated": "2026-12-14T03:20:56.625290+00:00",
   "date": "2026-12-13",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Oğuz Eczanesi",
-      "address": "GAZİ OSMAN PAŞA MAH. FATİH CAD. NO:31-33B GAZİ OSMAN PAŞA CAMİSİNİN PUTZMEİSTER YÖNÜNE DOĞRU 100 METRE ÜSTÜ-SEVGİ A.S.M. KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0544 726 20 59"
-    },
     {
       "name": "Gültekin Eczanesi",
       "address": "FATİH MAH. VARAN SOK.NO:9/B ÇERKEZKÖY DEVLET HASTANESİ ACİLİ ÇAPRAZI-AĞIZ VE DİŞ HASTANESİ SOKAĞININ BAŞI Çerkezköy / Tekirdağ",
       "phone": "0551 678 28 93"
     },
     {
-      "name": "İstasyon Eczanesi",
-      "address": "İSTASYON MAH.HİKMET UĞRAŞ CAD.NO:112/A İSTASYON MAH . İLÇE EMNET MÜDÜRLÜĞÜ KARŞISI -ASBAŞ MARKET ÇAPRAZI Çerkezköy / Tekirdağ",
-      "phone": "0282 726 20 19"
+      "name": "Oğuz Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH. FATİH CAD. NO:31-33B GAZİ OSMAN PAŞA CAMİSİNİN PUTZMEİSTER YÖNÜNE DOĞRU 100 METRE ÜSTÜ-SEVGİ A.S.M. KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0544 726 20 59"
     },
     {
       "name": "Sare Eczanesi",
       "address": "KIZILPINAR NAMIK KEMAL MAH.55.SOK. NO:7A NAMIK KEMAL SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
       "phone": "0282 726 87 92"
+    },
+    {
+      "name": "İstasyon Eczanesi",
+      "address": "İSTASYON MAH.HİKMET UĞRAŞ CAD.NO:112/A İSTASYON MAH . İLÇE EMNET MÜDÜRLÜĞÜ KARŞISI -ASBAŞ MARKET ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 20 19"
     }
   ]
 }
