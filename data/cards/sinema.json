@@ -1,7 +1,9 @@
 {
-  "updated": "2026-12-13T15:53:50.834583+00:00",
+  "updated": "2026-12-14T17:15:37.495762+00:00",
   "dates": [
-    "2026-12-13"
+    "2026-12-14",
+    "2026-12-19",
+    "2026-12-20"
   ],
   "cinemas": [
     {
@@ -26,7 +28,7 @@
             "19:00",
             "20:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "2 Aile Arasında",
           "year": "2026",
           "duration": "2s 17dk",
@@ -67,7 +69,7 @@
             "14:00",
             "16:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Nils ve Uçan Kaz Bulutların Ötesinde",
           "year": "2026",
           "duration": "1s 26dk",
@@ -97,7 +99,7 @@
             "18:00",
             "20:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Av. Mahsun: Ben Sana İnanıyorum",
           "year": "2026",
           "duration": "1s 43dk",
@@ -135,7 +137,7 @@
           "times": [
             "13:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Gupi ve Gülmeyen Kral",
           "year": "2026",
           "duration": "1s 21dk",
@@ -170,7 +172,7 @@
           "times": [
             "19:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Dune: Çöl Gezegeni Bölüm İki",
           "year": "2024",
           "duration": "2s 46dk",
@@ -215,7 +217,7 @@
           "times": [
             "15:30"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Dune: Çöl Gezegeni",
           "year": "2021",
           "duration": "2s 35dk",
@@ -251,6 +253,88 @@
             "https://static.boxofficeturkiye.com/movie/backdrop/160/10/2013410-547993978.jpg",
             "https://static.boxofficeturkiye.com/movie/backdrop/160/10/2013410-736109146.jpg"
           ]
+        },
+        {
+          "film": "Dune: Çöl Gezegeni Bölüm Üç",
+          "url": "https://boxofficeturkiye.com/film/dune-col-gezegeni-bolum-uc--2017364",
+          "poster": "data/cards/posters/2017364-83124736.jpg",
+          "genre": "Aksiyon, Bilim-Kurgu, Dram, Macera",
+          "version": "Dijital (2D), Türkçe Dublaj",
+          "times": [
+            "13:00",
+            "16:00",
+            "19:00"
+          ],
+          "date": "2026-12-19",
+          "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
+          "year": "2026",
+          "duration": "2s 30dk",
+          "director": "Denis Villeneuve",
+          "cast": [
+            "Timothée Chalamet",
+            "Zendaya",
+            "Jason Momoa"
+          ],
+          "release_date": "18 Aralık 2026",
+          "country": "ABD",
+          "distributor": "TME Films",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, İmparator ilan edilen Paul Atreides'in, evren üzerindeki mutlak hakimiyetini pekiştirirken kendi adına başlatılan kutsal savaşın getirdiği yıkım ve kendisine karşı kurulan geniş çaplı bir komployla yüzleşmesini anlatıyor.",
+          "trailer_id": "Xl_QzZXkp5I",
+          "gallery": [
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80290617.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80289167.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80288974.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80287355.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80286459.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80285569.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80284727.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80283360.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80282616.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80281774.png"
+          ]
+        },
+        {
+          "film": "Dune: Çöl Gezegeni Bölüm Üç",
+          "url": "https://boxofficeturkiye.com/film/dune-col-gezegeni-bolum-uc--2017364",
+          "poster": "data/cards/posters/2017364-83124736.jpg",
+          "genre": "Aksiyon, Bilim-Kurgu, Dram, Macera",
+          "version": "Dijital (2D), Türkçe Dublaj",
+          "times": [
+            "13:00",
+            "16:00",
+            "19:00"
+          ],
+          "date": "2026-12-20",
+          "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
+          "year": "2026",
+          "duration": "2s 30dk",
+          "director": "Denis Villeneuve",
+          "cast": [
+            "Timothée Chalamet",
+            "Zendaya",
+            "Jason Momoa"
+          ],
+          "release_date": "18 Aralık 2026",
+          "country": "ABD",
+          "distributor": "TME Films",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, İmparator ilan edilen Paul Atreides'in, evren üzerindeki mutlak hakimiyetini pekiştirirken kendi adına başlatılan kutsal savaşın getirdiği yıkım ve kendisine karşı kurulan geniş çaplı bir komployla yüzleşmesini anlatıyor.",
+          "trailer_id": "Xl_QzZXkp5I",
+          "gallery": [
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80290617.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80289167.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80288974.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80287355.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80286459.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80285569.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80284727.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80283360.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80282616.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80281774.png"
+          ]
         }
       ]
     },
@@ -277,7 +361,7 @@
             "20:00",
             "21:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "2 Aile Arasında",
           "year": "2026",
           "duration": "2s 17dk",
@@ -310,13 +394,13 @@
         {
           "film": "Aşk Tesadüfleri Sever 3",
           "url": "https://boxofficeturkiye.com/film/ask-tesadufleri-sever-3--2017532",
-          "poster": "data/cards/posters/2017532-82083289.jpg",
+          "poster": "data/cards/posters/2017532-81797260.jpg",
           "genre": "Dram, Romantik",
           "version": "Dijital (2D), Türkçe",
           "times": [
             "15:30"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Aşk Tesadüfleri Sever 3",
           "year": "2025",
           "duration": "2s 3dk",
@@ -359,7 +443,7 @@
             "18:00",
             "20:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Av. Mahsun: Ben Sana İnanıyorum",
           "year": "2026",
           "duration": "1s 43dk",
@@ -399,7 +483,7 @@
             "12:30",
             "14:00"
           ],
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "original_title": "Pırıl 3: Kayıp Anahtarın Gizemi",
           "year": "2026",
           "duration": "1s 21dk",
