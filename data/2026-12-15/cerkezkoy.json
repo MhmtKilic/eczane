@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-15T00:40:02.066518+00:00",
+  "date": "2026-12-15",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Akdeniz Eczanesi",
+      "address": "FATİH MAH.ÜZÜMLÜ SOK.NO:4/A DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 34 19"
+    },
+    {
+      "name": "Zade Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD.İNAN SOK.NO:17 BİM MARKET KARŞIŞI-HALKTAN KURUYEMİŞ YANI-DUBAİ AVM KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 26 40"
+    },
+    {
+      "name": "Hasan Eczanesi",
+      "address": "BAĞLIK MAH. ZEYBEK SOK. NO:3/A KUBA CAMİDEN 100 METRE İLERDE KAMBUR KÖPRÜ BAŞINDA BULUNAN 100.YIL AİLE SAĞLIĞI MERKEZİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0507 131 49 21"
+    },
+    {
+      "name": "Ören Eczanesi",
+      "address": "KIZILPINAR MAH.HACI YAKUP SOK.NO:94-96-B GÜLTEPE SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 727 37 74"
+    }
+  ]
+}

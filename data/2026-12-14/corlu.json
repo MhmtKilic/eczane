@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-14T20:19:29.406146+00:00",
+  "updated": "2026-12-15T00:40:02.066518+00:00",
   "date": "2026-12-14",
   "district": "Çorlu",
   "items": [
-    {
-      "name": "Çorlu Karaevli Eczanesi",
-      "address": "REŞADİYE MAH. ŞEHİT TEĞMEN EROĞLU SOK. DIŞ KAPI NO:14/A İŞCANLARIN ARKA TARAFI-ASKERİ LOJMAN KARŞISI-MANDIRACI ASM YANI Çorlu / Tekirdağ",
-      "phone": "0282 651 52 32"
-    },
     {
       "name": "Berk Eczanesi",
       "address": "ZAFER MAH.CUMHURİYET BULVARI NO:9-T1/M ARMADA CITY ÇARŞILARI Çorlu / Tekirdağ",
@@ -17,6 +12,11 @@
       "name": "Semra Eczanesi",
       "address": "KAZİMİYE MAH.OMURTAK CAD.ALTUĞ APT.NO:120/B MİLLET BAHÇESİ KARŞISI-ÇARŞI YOLU ÜZERİ Çorlu / Tekirdağ",
       "phone": "0282 651 93 59"
+    },
+    {
+      "name": "Çorlu Karaevli Eczanesi",
+      "address": "REŞADİYE MAH. ŞEHİT TEĞMEN EROĞLU SOK. DIŞ KAPI NO:14/A İŞCANLARIN ARKA TARAFI-ASKERİ LOJMAN KARŞISI-MANDIRACI ASM YANI Çorlu / Tekirdağ",
+      "phone": "0282 651 52 32"
     },
     {
       "name": "Kolbaş Eczanesi",

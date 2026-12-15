@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-15T00:40:02.066518+00:00",
+  "date": "2026-12-15",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Buse Eczanesi",
+      "address": "VATAN MAH.TURGUT ÖZAL CAD.NO:36/B VATAN SAĞLIK OCAĞI KARŞISI-ŞOK MARKET YANI Kapaklı / Tekirdağ",
+      "phone": "0282 717 17 71"
+    },
+    {
+      "name": "İlhan Eczanesi",
+      "address": "İNÖNÜ MAH.PINAR BULVARI ALİ İHSAN MANDALI İŞ MERKEZİ NO:41/C Kapaklı / Tekirdağ",
+      "phone": "0282 717 08 51"
+    }
+  ]
+}

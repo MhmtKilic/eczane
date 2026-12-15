@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-14T20:19:29.406146+00:00",
+  "updated": "2026-12-15T00:40:02.066518+00:00",
   "date": "2026-12-14",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Çınar Eczanesi",
-      "address": "GAZİ OSMAN PAŞA MAH.ERGÜN SOK.NO:40/A İRMET HASTANESİ ARKASI Çerkezköy / Tekirdağ",
-      "phone": "0282 726 41 61"
-    },
     {
       "name": "Yılmaz Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH.GÜVENİŞ CAD.NO:1/D BELEDİYE MEYDANI-OSMANLI CAMİ ÇAPRAZI-SAATLİ KULE KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0282 726 52 84"
     },
     {
-      "name": "Uzunköprü Eczanesi",
-      "address": "KIZILPINAR ATATÜRK MAH. HÜRRİYET CAD. NO:8-10/A ESKİ BELEDİYE BİNASI ÇAPRAZI-SAYGIN NALBUR 10 METRE AŞAĞISI Çerkezköy / Tekirdağ",
-      "phone": "0533 505 59 98"
+      "name": "Çınar Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH.ERGÜN SOK.NO:40/A İRMET HASTANESİ ARKASI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 41 61"
     },
     {
       "name": "Zeliş Eczanesi",
       "address": "İSTASYON MAH.GÜLER SOK.NO:3-5/C ASBAŞ MARKET - TRAFİK EMNİYET KARŞI SOKAĞI Çerkezköy / Tekirdağ",
       "phone": "0282 726 61 09"
+    },
+    {
+      "name": "Uzunköprü Eczanesi",
+      "address": "KIZILPINAR ATATÜRK MAH. HÜRRİYET CAD. NO:8-10/A ESKİ BELEDİYE BİNASI ÇAPRAZI-SAYGIN NALBUR 10 METRE AŞAĞISI Çerkezköy / Tekirdağ",
+      "phone": "0533 505 59 98"
     }
   ]
 }
