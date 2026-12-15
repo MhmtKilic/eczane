@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-15T00:40:02.066518+00:00",
+  "updated": "2026-12-15T23:58:58.767899+00:00",
   "date": "2026-12-15",
   "district": "Çorlu",
   "items": [
+    {
+      "name": "Vatan Eczanesi",
+      "address": "ESENTEPE MAH.DEVA SOK.NO:6/A ÖZEL ÇORLU VATAN HASTANESİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 653 04 04"
+    },
     {
       "name": "Akay Eczanesi",
       "address": "MUHİTTİN MAH.ADNAN KAHVECİ CAD. NO:1/A ESKİ SALI PAZARI SOKAĞI-MUHİTTİN A.S.M.KARŞISI Çorlu / Tekirdağ",
@@ -12,11 +17,6 @@
       "name": "Karagül Eczanesi",
       "address": "CEMALİYE MAH.AKINCILAR CAD.NO:4 ESKİ VATAN HASTANESİ KARŞISI Çorlu / Tekirdağ",
       "phone": "0282 653 34 30"
-    },
-    {
-      "name": "Vatan Eczanesi",
-      "address": "ESENTEPE MAH.DEVA SOK.NO:6/A ÖZEL ÇORLU VATAN HASTANESİ KARŞISI Çorlu / Tekirdağ",
-      "phone": "0282 653 04 04"
     },
     {
       "name": "Havuzlar Eczanesi",

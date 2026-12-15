@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-15T00:40:02.066518+00:00",
+  "updated": "2026-12-15T23:58:58.767899+00:00",
   "date": "2026-12-15",
   "district": "Süleymanpaşa",
   "items": [
     {
-      "name": "Melike Eczanesi",
-      "address": "ESKİCAMİ MAH. YUNUSBEY CAD. NO:78/D DEVLET HASTANESİ ARKASI-OTOPARK ÇIKIŞI KARŞISI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 263 65 49"
-    },
-    {
       "name": "Ece Eczanesi",
       "address": "ÇINARLI MAH.SERCAN SOK.NO:44 PAPAZ ÇEŞME TARAFI-ESKİ ÇINARLI SAĞLIK OCAĞI ALT ÇAPRAZI Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 99 89"
+    },
+    {
+      "name": "Melike Eczanesi",
+      "address": "ESKİCAMİ MAH. YUNUSBEY CAD. NO:78/D DEVLET HASTANESİ ARKASI-OTOPARK ÇIKIŞI KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 65 49"
     },
     {
       "name": "Trakya Eczanesi",
