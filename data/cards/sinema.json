@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-14T17:15:37.495762+00:00",
+  "updated": "2026-12-15T21:34:14.731331+00:00",
   "dates": [
-    "2026-12-14",
+    "2026-12-16",
     "2026-12-19",
     "2026-12-20"
   ],
@@ -28,7 +28,7 @@
             "19:00",
             "20:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "2 Aile Arasında",
           "year": "2026",
           "duration": "2s 17dk",
@@ -69,7 +69,7 @@
             "14:00",
             "16:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Nils ve Uçan Kaz Bulutların Ötesinde",
           "year": "2026",
           "duration": "1s 26dk",
@@ -99,7 +99,7 @@
             "18:00",
             "20:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Av. Mahsun: Ben Sana İnanıyorum",
           "year": "2026",
           "duration": "1s 43dk",
@@ -137,7 +137,7 @@
           "times": [
             "13:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Gupi ve Gülmeyen Kral",
           "year": "2026",
           "duration": "1s 21dk",
@@ -172,7 +172,7 @@
           "times": [
             "19:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Dune: Çöl Gezegeni Bölüm İki",
           "year": "2024",
           "duration": "2s 46dk",
@@ -217,7 +217,7 @@
           "times": [
             "15:30"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Dune: Çöl Gezegeni",
           "year": "2021",
           "duration": "2s 35dk",
@@ -296,6 +296,50 @@
           ]
         },
         {
+          "film": "2 Aile Arasında",
+          "url": "https://boxofficeturkiye.com/film/2-aile-arasinda--2018360",
+          "poster": "data/cards/posters/2018360-81815185.jpg",
+          "genre": "",
+          "version": "Aile, IMAX, Komedi",
+          "times": [
+            "12:00",
+            "14:00",
+            "15:00",
+            "17:00",
+            "18:00",
+            "20:00"
+          ],
+          "date": "2026-12-19",
+          "original_title": "2 Aile Arasında",
+          "year": "2026",
+          "duration": "2s 17dk",
+          "director": "Ozan Açıktan",
+          "cast": [
+            "Engin Günaydın",
+            "Demet Evgar",
+            "Erdal Özyağcılar"
+          ],
+          "release_date": "4 Aralık 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "6.2",
+          "summary": "Türkiye'de tüm zamanların en çok izlenen filmlerinden biri olan Aile Arasında'nın devam filmi, yıllar önce bir düğün telaşında karşı karşıya gelen iki ailenin kendilerini yeniden bir kaosun içerisinde bulmasını anlatıyor.",
+          "trailer_id": "GAN9cjxPsBY",
+          "gallery": [
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83030853.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83029549.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83028827.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83027781.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83026486.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82625992.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82624280.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82623338.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82622913.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-81448340.jpg"
+          ]
+        },
+        {
           "film": "Dune: Çöl Gezegeni Bölüm Üç",
           "url": "https://boxofficeturkiye.com/film/dune-col-gezegeni-bolum-uc--2017364",
           "poster": "data/cards/posters/2017364-83124736.jpg",
@@ -335,6 +379,50 @@
             "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80282616.png",
             "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80281774.png"
           ]
+        },
+        {
+          "film": "2 Aile Arasında",
+          "url": "https://boxofficeturkiye.com/film/2-aile-arasinda--2018360",
+          "poster": "data/cards/posters/2018360-81815185.jpg",
+          "genre": "",
+          "version": "Aile, IMAX, Komedi",
+          "times": [
+            "12:00",
+            "14:00",
+            "15:00",
+            "17:00",
+            "18:00",
+            "20:00"
+          ],
+          "date": "2026-12-20",
+          "original_title": "2 Aile Arasında",
+          "year": "2026",
+          "duration": "2s 17dk",
+          "director": "Ozan Açıktan",
+          "cast": [
+            "Engin Günaydın",
+            "Demet Evgar",
+            "Erdal Özyağcılar"
+          ],
+          "release_date": "4 Aralık 2026",
+          "country": "Türkiye",
+          "distributor": "CJ ENM",
+          "importer": "",
+          "rating": "6.2",
+          "summary": "Türkiye'de tüm zamanların en çok izlenen filmlerinden biri olan Aile Arasında'nın devam filmi, yıllar önce bir düğün telaşında karşı karşıya gelen iki ailenin kendilerini yeniden bir kaosun içerisinde bulmasını anlatıyor.",
+          "trailer_id": "GAN9cjxPsBY",
+          "gallery": [
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83030853.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83029549.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83028827.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83027781.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83026486.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82625992.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82624280.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82623338.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82622913.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-81448340.jpg"
+          ]
         }
       ]
     },
@@ -361,7 +449,7 @@
             "20:00",
             "21:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "2 Aile Arasında",
           "year": "2026",
           "duration": "2s 17dk",
@@ -400,7 +488,7 @@
           "times": [
             "15:30"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Aşk Tesadüfleri Sever 3",
           "year": "2025",
           "duration": "2s 3dk",
@@ -443,7 +531,7 @@
             "18:00",
             "20:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Av. Mahsun: Ben Sana İnanıyorum",
           "year": "2026",
           "duration": "1s 43dk",
@@ -483,7 +571,7 @@
             "12:30",
             "14:00"
           ],
-          "date": "2026-12-14",
+          "date": "2026-12-16",
           "original_title": "Pırıl 3: Kayıp Anahtarın Gizemi",
           "year": "2026",
           "duration": "1s 21dk",
