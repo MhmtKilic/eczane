@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-15T23:58:58.767899+00:00",
+  "updated": "2026-12-16T01:56:17.162733+00:00",
   "date": "2026-12-16",
   "district": "Çorlu",
   "items": [
-    {
-      "name": "Santral Eczanesi",
-      "address": "MUHİTTİN MAH. ATATÜRK BULVARI NO:41/B SANTRAL ASKERİ HASTANE YANI-SANTRAL İSTANBUL SEYAHATİN İLERİSİ Çorlu / Tekirdağ",
-      "phone": "0282 653 29 92"
-    },
     {
       "name": "Tuğba Eczanesi",
       "address": "KEMALETTİN MAH. MEKTEP SOK. NO.16/C ESKİ HALK EĞİTİM MERKEZİ YANI / ÇEŞME DURAĞI ARKASI Çorlu / Tekirdağ",
@@ -17,6 +12,11 @@
       "name": "Umut Eczanesi",
       "address": "ALİ PAŞA MAH.SALİH OMURTAK CAD.NO:9 İÇ KAPI Z10/1 ORİON AVM1 ORİON AVM1 Çorlu / Tekirdağ",
       "phone": "0282 653 57 55"
+    },
+    {
+      "name": "Santral Eczanesi",
+      "address": "MUHİTTİN MAH. ATATÜRK BULVARI NO:41/B SANTRAL ASKERİ HASTANE YANI-SANTRAL İSTANBUL SEYAHATİN İLERİSİ Çorlu / Tekirdağ",
+      "phone": "0282 653 29 92"
     },
     {
       "name": "Begüm Eczanesi",
