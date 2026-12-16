@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T21:34:14.731331+00:00",
+  "updated": "2026-12-16T13:25:35.638963+00:00",
   "dates": [
     "2026-12-16",
     "2026-12-19",
@@ -65,6 +65,7 @@
           "genre": "Animasyon",
           "version": "Dijital (2D), Türkçe",
           "times": [
+            "11:00",
             "12:00",
             "14:00",
             "16:00"
@@ -79,7 +80,7 @@
           "country": "ABD",
           "distributor": "TME Films",
           "importer": "Siyah Martı",
-          "rating": "4.5",
+          "rating": "4.2",
           "summary": "Film, bir büyüyle parmak boyuna küçülen Nils'in çiftlik kazı Morten'ın sırtında kuzeye doğru yola çıkarak eski hâline dönmenin bir yolunu aradığı macerasını konu alıyor.",
           "trailer_id": "I8Fk94VGqTs",
           "gallery": [
