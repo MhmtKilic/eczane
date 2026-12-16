@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T16:44:08.890212+00:00",
+  "updated": "2026-12-16T23:47:13.580058+00:00",
   "date": "2026-12-16",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0282 725 00 85"
     },
     {
-      "name": "Çiğdem Eczanesi",
-      "address": "KIZILPINAR ATATÜRK MAH. KARALAR SOK.NO:10/12 ÇINAR A.S.M. YANI-KIZILPINAR İMAM HATİP ORTAOKULU ARKASI Çerkezköy / Tekirdağ",
-      "phone": "0282 727 35 33"
-    },
-    {
       "name": "Gaye Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH.KARADİŞ SOK.NO:7A-B FEVZİPAŞA CAMİİ ARKASI-GAZİ OSMAN PAŞA ASM KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0282 725 10 60"
+    },
+    {
+      "name": "Çiğdem Eczanesi",
+      "address": "KIZILPINAR ATATÜRK MAH. KARALAR SOK.NO:10/12 ÇINAR A.S.M. YANI-KIZILPINAR İMAM HATİP ORTAOKULU ARKASI Çerkezköy / Tekirdağ",
+      "phone": "0282 727 35 33"
     }
   ]
 }
