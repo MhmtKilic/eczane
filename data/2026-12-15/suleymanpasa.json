@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-16T14:59:58.194681+00:00",
+  "updated": "2026-12-16T16:44:08.890212+00:00",
   "date": "2026-12-15",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Melike Eczanesi",
-      "address": "ESKİCAMİ MAH. YUNUSBEY CAD. NO:78/D DEVLET HASTANESİ ARKASI-OTOPARK ÇIKIŞI KARŞISI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 263 65 49"
-    },
     {
       "name": "Ece Eczanesi",
       "address": "ÇINARLI MAH.SERCAN SOK.NO:44 PAPAZ ÇEŞME TARAFI-ESKİ ÇINARLI SAĞLIK OCAĞI ALT ÇAPRAZI Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 99 89"
     },
     {
-      "name": "Pelin Eczanesi",
-      "address": "AYDOĞDU MAH.ŞABANOĞLU BAYIRI NO:35/B BEŞ YOL EKMEK FIRINI KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 264 01 10"
+      "name": "Melike Eczanesi",
+      "address": "ESKİCAMİ MAH. YUNUSBEY CAD. NO:78/D DEVLET HASTANESİ ARKASI-OTOPARK ÇIKIŞI KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 65 49"
     },
     {
       "name": "Trakya Eczanesi",
       "address": "NAMIK KEMAL MAH.CEMİL CİHANGİR CAD.NO:54/3-B NAMIK KEMAL ÜNİVERSİTESİ ARAŞTIRMA HASTANESİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 293 35 59"
+    },
+    {
+      "name": "Pelin Eczanesi",
+      "address": "AYDOĞDU MAH.ŞABANOĞLU BAYIRI NO:35/B BEŞ YOL EKMEK FIRINI KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 264 01 10"
     }
   ]
 }
