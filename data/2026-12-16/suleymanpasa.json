@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-16T23:47:13.580058+00:00",
+  "updated": "2026-12-17T04:46:54.090942+00:00",
   "date": "2026-12-16",
   "district": "Süleymanpaşa",
   "items": [
     {
-      "name": "Cem Eczanesi",
-      "address": "ORTA CAMİ MAH. KOLORDU CAD. NO:35/A 1 NOLU SAĞLIK OCAĞI ÇAPRAZI-ŞOK MARKET ÜST TARAFI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 263 08 37"
-    },
-    {
       "name": "Çağlayan Eczanesi",
       "address": "100.YIL MAH.HÜSEYİN MUMCUOĞLU CAD.NO:3/C İL SAĞLIK MÜDÜRLÜĞÜ KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 83 11"
+    },
+    {
+      "name": "Cem Eczanesi",
+      "address": "ORTA CAMİ MAH. KOLORDU CAD. NO:35/A 1 NOLU SAĞLIK OCAĞI ÇAPRAZI-ŞOK MARKET ÜST TARAFI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 08 37"
     },
     {
       "name": "Sevimli Eczanesi",
