@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-17T21:49:25.546387+00:00",
+  "date": "2026-12-18",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Çiğdem Eczanesi",
+      "address": "KARADENİZ MAH. ÖZVATAN SOK. NO:3A HAYRABOLU YOLU-NEŞE ALTEN ANAOKULU ÇAPRAZI-1 NOLU EĞİTİM SAĞLIK ASM YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 14 14"
+    },
+    {
+      "name": "İrem Duyan Eczanesi",
+      "address": "ORTACAMİ MAH. HASTANE SOK. NO:14/A ESKİ DEVLET HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 18 19"
+    },
+    {
+      "name": "Çetinkaya Eczanesi",
+      "address": "ERTUĞRUL MAH.PEŞTEMALCI CAD.NO:91/B Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 43 00"
+    },
+    {
+      "name": "Kiraz Eczanesi",
+      "address": "NAMIK KEMAL MAH.CEMAL SOK.NO:2 NAMIK KEMAL ÜNİVERSİTE HASTANESİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 293 43 33"
+    }
+  ]
+}
