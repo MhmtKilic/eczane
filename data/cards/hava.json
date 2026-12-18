@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-18T15:42:16.282877+00:00",
+  "updated": "2026-12-18T20:27:14.572240+00:00",
   "location": "Çerkezköy",
   "items": [
     {
       "label": "Sıcaklık",
-      "value": "7°C"
+      "value": "4°C"
     },
     {
       "label": "Durum",
@@ -12,17 +12,17 @@
     },
     {
       "label": "Rüzgar",
-      "value": "5 km/s"
+      "value": "4 km/s"
     },
     {
       "label": "Nem",
-      "value": "%78"
+      "value": "%86"
     }
   ],
   "series": [
     11,
     13,
-    16,
+    15,
     15,
     12,
     15,
@@ -45,7 +45,7 @@
     },
     {
       "date": "2026-12-20",
-      "max": 16,
+      "max": 15,
       "min": 10,
       "pop": 18,
       "text": "Kapalı"
@@ -62,20 +62,20 @@
       "max": 12,
       "min": 10,
       "pop": 81,
-      "text": "Hafif sağanak"
+      "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-23",
       "max": 15,
-      "min": 9,
-      "pop": 12,
+      "min": 8,
+      "pop": 17,
       "text": "Kapalı"
     },
     {
       "date": "2026-12-24",
       "max": 10,
       "min": 8,
-      "pop": 30,
+      "pop": 28,
       "text": "Kapalı"
     }
   ]
