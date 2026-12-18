@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:49:25.546387+00:00",
+  "updated": "2026-12-18T04:04:07.993078+00:00",
   "date": "2026-12-17",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0544 726 20 59"
     },
     {
-      "name": "Halk Eczanesi",
-      "address": "KIZILPINAR GÜLTEPE MAH. HACI YAKUP CAD. NO:90-92C KIZILPINAR GİRİŞİ-GÜLTEPE ASM YAKINI Çerkezköy / Tekirdağ",
-      "phone": "0530 674 54 06"
-    },
-    {
       "name": "Cansu Eczanesi",
       "address": "İSTASYON MAH. AKVARYUM SOK. B BLOK NO:1-C MAZHAR BUYRUK A.S.M. KARŞISI - TOKOÇİN RESTAURANTININ 100 METRE AŞAĞISI Çerkezköy / Tekirdağ",
       "phone": "0533 665 12 59"
+    },
+    {
+      "name": "Halk Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH. HACI YAKUP CAD. NO:90-92C KIZILPINAR GİRİŞİ-GÜLTEPE ASM YAKINI Çerkezköy / Tekirdağ",
+      "phone": "0530 674 54 06"
     }
   ]
 }
