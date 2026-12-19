@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-19T03:59:04.558874+00:00",
+  "updated": "2026-12-19T09:48:56.067835+00:00",
   "date": "2026-12-19",
   "district": "Çerkezköy",
   "items": [
     {
-      "name": "Cemhan Eczanesi",
-      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ÖZTRAK CAD. NO:139/A OPTİMED HASTANESİ ACİL ÇAPRAZI-ÇERKEZKÖY CENTER AVM KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0541 683 60 25"
-    },
-    {
       "name": "Serap Eczanesi",
       "address": "FATİH MAH.ÜZÜMLÜ SOK.NO:10/22 DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0282 725 22 24"
+    },
+    {
+      "name": "Cemhan Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ÖZTRAK CAD. NO:139/A OPTİMED HASTANESİ ACİL ÇAPRAZI-ÇERKEZKÖY CENTER AVM KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0541 683 60 25"
     },
     {
       "name": "Uzunköprü Eczanesi",
