@@ -1,7 +1,6 @@
 {
-  "updated": "2026-12-18T08:04:14.918131+00:00",
+  "updated": "2026-12-19T07:47:07.883023+00:00",
   "dates": [
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20"
   ],
@@ -11,135 +10,6 @@
       "address": "Gazi Mustafa Kemal Paşa Cad. Kadife Sk. Çerkezköy Center AVM No:1/47 Çerkezköy",
       "source": "boxofficeturkiye.com",
       "sessions": [
-        {
-          "film": "Avengers: Doomsday",
-          "url": "https://boxofficeturkiye.com/film/avengers-doomsday--2016090",
-          "poster": "data/cards/posters/2016090-82755121.jpg",
-          "genre": "",
-          "version": "3 Boyutlu, Aksiyon, IMAX, Macera",
-          "times": [
-            "12:00",
-            "12:30",
-            "15:30",
-            "16:00",
-            "19:00",
-            "19:30"
-          ],
-          "date": "2026-12-18",
-          "original_title": "Avengers: Doomsday",
-          "year": "2026",
-          "duration": "2s 30dk",
-          "director": "Anthony Russo",
-          "cast": [
-            "Robert Downey Jr.",
-            "Chris Evans",
-            "Chris Hemsworth"
-          ],
-          "release_date": "18 Aralık 2026",
-          "country": "ABD",
-          "distributor": "UIP Türkiye",
-          "importer": "",
-          "rating": "7.0",
-          "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
-          "trailer_id": "nnJsXvpegoE",
-          "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80383516.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80382281.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80381851.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80380488.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80379778.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80378822.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80377872.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80376621.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80375843.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80374802.jpg"
-          ]
-        },
-        {
-          "film": "Dune: Çöl Gezegeni Bölüm Üç",
-          "url": "https://boxofficeturkiye.com/film/dune-col-gezegeni-bolum-uc--2017364",
-          "poster": "data/cards/posters/2017364-83124736.jpg",
-          "genre": "Aksiyon, Bilim-Kurgu, Dram, Macera",
-          "version": "Dijital (2D), Türkçe Dublaj",
-          "times": [
-            "13:00",
-            "16:00",
-            "19:00"
-          ],
-          "date": "2026-12-18",
-          "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
-          "year": "2026",
-          "duration": "2s 30dk",
-          "director": "Denis Villeneuve",
-          "cast": [
-            "Timothée Chalamet",
-            "Zendaya",
-            "Jason Momoa"
-          ],
-          "release_date": "18 Aralık 2026",
-          "country": "ABD",
-          "distributor": "TME Films",
-          "importer": "",
-          "rating": "7.9",
-          "summary": "Film, İmparator ilan edilen Paul Atreides'in, evren üzerindeki mutlak hakimiyetini pekiştirirken kendi adına başlatılan kutsal savaşın getirdiği yıkım ve kendisine karşı kurulan geniş çaplı bir komployla yüzleşmesini anlatıyor.",
-          "trailer_id": "Xl_QzZXkp5I",
-          "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80290617.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80289167.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80288974.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80287355.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80286459.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80285569.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80284727.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80283360.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80282616.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80281774.png"
-          ]
-        },
-        {
-          "film": "2 Aile Arasında",
-          "url": "https://boxofficeturkiye.com/film/2-aile-arasinda--2018360",
-          "poster": "data/cards/posters/2018360-81815185.jpg",
-          "genre": "",
-          "version": "Aile, IMAX, Komedi",
-          "times": [
-            "12:00",
-            "14:00",
-            "15:00",
-            "17:00",
-            "18:00",
-            "20:00"
-          ],
-          "date": "2026-12-18",
-          "original_title": "2 Aile Arasında",
-          "year": "2026",
-          "duration": "2s 17dk",
-          "director": "Ozan Açıktan",
-          "cast": [
-            "Engin Günaydın",
-            "Demet Evgar",
-            "Erdal Özyağcılar"
-          ],
-          "release_date": "4 Aralık 2026",
-          "country": "Türkiye",
-          "distributor": "CJ ENM",
-          "importer": "",
-          "rating": "6.2",
-          "summary": "Türkiye'de tüm zamanların en çok izlenen filmlerinden biri olan Aile Arasında'nın devam filmi, yıllar önce bir düğün telaşında karşı karşıya gelen iki ailenin kendilerini yeniden bir kaosun içerisinde bulmasını anlatıyor.",
-          "trailer_id": "GAN9cjxPsBY",
-          "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83030853.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83029549.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83028827.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83027781.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83026486.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82625992.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82624280.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82623338.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82622913.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-81448340.jpg"
-          ]
-        },
         {
           "film": "Avengers: Doomsday",
           "url": "https://boxofficeturkiye.com/film/avengers-doomsday--2016090",
@@ -168,20 +38,20 @@
           "country": "ABD",
           "distributor": "UIP Türkiye",
           "importer": "",
-          "rating": "7.0",
+          "rating": "6.9",
           "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
           "trailer_id": "nnJsXvpegoE",
           "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80383516.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80382281.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80381851.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80380488.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80379778.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80378822.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80377872.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80376621.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80375843.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80374802.jpg"
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83290687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83289749.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83288998.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83287529.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83286681.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83285687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83284565.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83283700.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83282933.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83281947.jpg"
           ]
         },
         {
@@ -297,20 +167,20 @@
           "country": "ABD",
           "distributor": "UIP Türkiye",
           "importer": "",
-          "rating": "7.0",
+          "rating": "6.9",
           "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
           "trailer_id": "nnJsXvpegoE",
           "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80383516.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80382281.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80381851.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80380488.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80379778.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80378822.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80377872.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80376621.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80375843.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80374802.jpg"
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83290687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83289749.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83288998.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83287529.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83286681.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83285687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83284565.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83283700.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83282933.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83281947.jpg"
           ]
         },
         {
@@ -413,14 +283,16 @@
           "version": "3 Boyutlu, Aksiyon, IMAX, Macera",
           "times": [
             "12:00",
+            "13:00",
             "14:45",
             "16:00",
             "17:30",
             "19:20",
             "20:15",
-            "20:30"
+            "20:45",
+            "22:00"
           ],
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "original_title": "Avengers: Doomsday",
           "year": "2026",
           "duration": "2s 30dk",
@@ -434,20 +306,20 @@
           "country": "ABD",
           "distributor": "UIP Türkiye",
           "importer": "",
-          "rating": "7.0",
+          "rating": "6.9",
           "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
           "trailer_id": "nnJsXvpegoE",
           "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80383516.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80382281.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80381851.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80380488.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80379778.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80378822.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80377872.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80376621.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80375843.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80374802.jpg"
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83290687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83289749.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83288998.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83287529.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83286681.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83285687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83284565.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83283700.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83282933.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83281947.jpg"
           ]
         },
         {
@@ -459,138 +331,8 @@
           "times": [
             "11:00",
             "14:00",
-            "17:00",
-            "20:00"
-          ],
-          "date": "2026-12-18",
-          "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
-          "year": "2026",
-          "duration": "2s 30dk",
-          "director": "Denis Villeneuve",
-          "cast": [
-            "Timothée Chalamet",
-            "Zendaya",
-            "Jason Momoa"
-          ],
-          "release_date": "18 Aralık 2026",
-          "country": "ABD",
-          "distributor": "TME Films",
-          "importer": "",
-          "rating": "7.9",
-          "summary": "Film, İmparator ilan edilen Paul Atreides'in, evren üzerindeki mutlak hakimiyetini pekiştirirken kendi adına başlatılan kutsal savaşın getirdiği yıkım ve kendisine karşı kurulan geniş çaplı bir komployla yüzleşmesini anlatıyor.",
-          "trailer_id": "Xl_QzZXkp5I",
-          "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80290617.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80289167.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80288974.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80287355.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80286459.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80285569.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80284727.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80283360.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80282616.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/64/2017364-80281774.png"
-          ]
-        },
-        {
-          "film": "2 Aile Arasında",
-          "url": "https://boxofficeturkiye.com/film/2-aile-arasinda--2018360",
-          "poster": "data/cards/posters/2018360-81815185.jpg",
-          "genre": "",
-          "version": "Aile, IMAX, Komedi",
-          "times": [
-            "11:00",
-            "12:00",
-            "13:30",
-            "14:30",
             "17:00"
           ],
-          "date": "2026-12-18",
-          "original_title": "2 Aile Arasında",
-          "year": "2026",
-          "duration": "2s 17dk",
-          "director": "Ozan Açıktan",
-          "cast": [
-            "Engin Günaydın",
-            "Demet Evgar",
-            "Erdal Özyağcılar"
-          ],
-          "release_date": "4 Aralık 2026",
-          "country": "Türkiye",
-          "distributor": "CJ ENM",
-          "importer": "",
-          "rating": "6.2",
-          "summary": "Türkiye'de tüm zamanların en çok izlenen filmlerinden biri olan Aile Arasında'nın devam filmi, yıllar önce bir düğün telaşında karşı karşıya gelen iki ailenin kendilerini yeniden bir kaosun içerisinde bulmasını anlatıyor.",
-          "trailer_id": "GAN9cjxPsBY",
-          "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83030853.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83029549.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83028827.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83027781.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-83026486.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82625992.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82624280.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82623338.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82622913.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-81448340.jpg"
-          ]
-        },
-        {
-          "film": "Avengers: Doomsday",
-          "url": "https://boxofficeturkiye.com/film/avengers-doomsday--2016090",
-          "poster": "data/cards/posters/2016090-82755121.jpg",
-          "genre": "",
-          "version": "3 Boyutlu, Aksiyon, IMAX, Macera",
-          "times": [
-            "12:00",
-            "14:45",
-            "16:00",
-            "17:30",
-            "19:20",
-            "20:15"
-          ],
-          "date": "2026-12-19",
-          "original_title": "Avengers: Doomsday",
-          "year": "2026",
-          "duration": "2s 30dk",
-          "director": "Anthony Russo",
-          "cast": [
-            "Robert Downey Jr.",
-            "Chris Evans",
-            "Chris Hemsworth"
-          ],
-          "release_date": "18 Aralık 2026",
-          "country": "ABD",
-          "distributor": "UIP Türkiye",
-          "importer": "",
-          "rating": "7.0",
-          "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
-          "trailer_id": "nnJsXvpegoE",
-          "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80383516.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80382281.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80381851.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80380488.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80379778.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80378822.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80377872.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80376621.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80375843.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80374802.jpg"
-          ]
-        },
-        {
-          "film": "Dune: Çöl Gezegeni Bölüm Üç",
-          "url": "https://boxofficeturkiye.com/film/dune-col-gezegeni-bolum-uc--2017364",
-          "poster": "data/cards/posters/2017364-83124736.jpg",
-          "genre": "Aksiyon, Bilim-Kurgu, Dram, Macera",
-          "version": "Dijital (2D), Türkçe Dublaj",
-          "times": [
-            "11:00",
-            "14:00",
-            "17:00",
-            "20:00"
-          ],
           "date": "2026-12-19",
           "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
           "year": "2026",
@@ -628,9 +370,7 @@
           "genre": "",
           "version": "Aile, IMAX, Komedi",
           "times": [
-            "11:00",
             "12:00",
-            "13:30",
             "14:30",
             "17:00",
             "20:00"
@@ -678,7 +418,8 @@
             "16:30",
             "17:30",
             "19:50",
-            "20:15"
+            "20:15",
+            "20:30"
           ],
           "date": "2026-12-20",
           "original_title": "Avengers: Doomsday",
@@ -694,20 +435,20 @@
           "country": "ABD",
           "distributor": "UIP Türkiye",
           "importer": "",
-          "rating": "7.0",
+          "rating": "6.9",
           "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
           "trailer_id": "nnJsXvpegoE",
           "gallery": [
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80383516.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80382281.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80381851.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80380488.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80379778.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80378822.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80377872.jpg",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80376621.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80375843.png",
-            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-80374802.jpg"
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83290687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83289749.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83288998.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83287529.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83286681.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83285687.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83284565.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83283700.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83282933.jpg",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/90/2016090-83281947.jpg"
           ]
         },
         {
@@ -719,8 +460,7 @@
           "times": [
             "11:00",
             "14:00",
-            "17:00",
-            "20:00"
+            "17:00"
           ],
           "date": "2026-12-20",
           "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
