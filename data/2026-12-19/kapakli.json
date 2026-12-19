@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-19T03:59:04.558874+00:00",
+  "date": "2026-12-19",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Kızılırmak Eczanesi",
+      "address": "19 MAYIS MAH. FARUK ILGAZ CAD. NO:47/A PINARÇA YOLU ÜZERİ-BİMİN KARŞISI Kapaklı / Tekirdağ",
+      "phone": "0506 610 19 23"
+    },
+    {
+      "name": "Karadeniz Eczanesi",
+      "address": "ATATÜRK MAH.IŞIK SOK.NO:7/A SAAT KULESİ KARŞISI-ATATÜRK A.S.M. KARŞISI Bugün 08:00 - 01:00 arasında nöbetçidir. Kapaklı / Tekirdağ",
+      "phone": "0282 717 24 01"
+    },
+    {
+      "name": "Öztrak Eczanesi",
+      "address": "KARAAĞAÇ MAH.HÜRRİYET BULVARI NO:2/B Kapaklı / Tekirdağ",
+      "phone": "0282 758 19 44"
+    }
+  ]
+}

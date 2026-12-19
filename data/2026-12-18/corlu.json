@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-18T10:15:18.703064+00:00",
+  "updated": "2026-12-19T03:59:04.558874+00:00",
   "date": "2026-12-18",
   "district": "Çorlu",
   "items": [
+    {
+      "name": "İpek Eczanesi",
+      "address": "ŞEYHSİNAN MAH.SALİH OMURTAK CAD.NO:143/F ÇARŞI PTT YANI Çorlu / Tekirdağ",
+      "phone": "0282 652 67 43"
+    },
     {
       "name": "Santral Eczanesi",
       "address": "MUHİTTİN MAH. ATATÜRK BULVARI NO:41/B SANTRAL ASKERİ HASTANE YANI-SANTRAL İSTANBUL SEYAHATİN İLERİSİ Çorlu / Tekirdağ",
@@ -12,11 +17,6 @@
       "name": "Tuna Eczanesi",
       "address": "HÜRRİYET MAH. ÇAMLIBEL CAD. DREAM CİTY SİTESİ NO:7 EMLAK KONUTLARI DADAŞLAR HİZASI PENGUEN KİTABEVİ KARŞISI Çorlu / Tekirdağ",
       "phone": "0282 673 37 51"
-    },
-    {
-      "name": "İpek Eczanesi",
-      "address": "ŞEYHSİNAN MAH.SALİH OMURTAK CAD.NO:143/F ÇARŞI PTT YANI Çorlu / Tekirdağ",
-      "phone": "0282 652 67 43"
     },
     {
       "name": "Ali Paşa Eczanesi",
