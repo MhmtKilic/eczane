@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-19T11:31:51.131322+00:00",
+  "updated": "2026-12-19T20:54:41.547404+00:00",
   "date": "2026-12-18",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Vitamin Eczanesi",
-      "address": "GAZİ OSMAN PAŞA MAH. NAMIK KEMAL BULVARI NO:15/A İRMET HASTANESİ ACİL YANI Çerkezköy / Tekirdağ",
-      "phone": "0543 899 43 31"
-    },
     {
       "name": "Kıral Eczanesi",
       "address": "GAZİ MUSTAFA KEMAL PAŞA MAH.NAZAN SOK. NO:10A ANFİ TİYATRO KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0282 726 36 21"
     },
     {
-      "name": "Haseki Eczanesi",
-      "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK.NO:4/A KAPALI PAZARTESİ PAZARI ÜST SOKAĞI - YENİ SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0549 870 39 49"
+      "name": "Vitamin Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH. NAMIK KEMAL BULVARI NO:15/A İRMET HASTANESİ ACİL YANI Çerkezköy / Tekirdağ",
+      "phone": "0543 899 43 31"
     },
     {
       "name": "Gözde Eczanesi",
       "address": "CUMHURİYET MAH.ÇAĞLAYAN SOK.NO:12/E TEPE EMLAK KONUTLARI-TEPE İLKOKULU ÇAPRAZI Çerkezköy / Tekirdağ",
       "phone": "0542 726 29 05"
+    },
+    {
+      "name": "Haseki Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK.NO:4/A KAPALI PAZARTESİ PAZARI ÜST SOKAĞI - YENİ SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0549 870 39 49"
     }
   ]
 }
