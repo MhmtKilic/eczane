@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-19T09:48:56.067835+00:00",
+  "updated": "2026-12-19T11:31:51.131322+00:00",
   "date": "2026-12-19",
   "district": "Çorlu",
   "items": [
+    {
+      "name": "Eylül Eczanesi",
+      "address": "REŞADİYE MAH.MANDIRACI CAD.NO:25/B İŞCANLAR ÇARŞISI ARKASI Çorlu / Tekirdağ",
+      "phone": "0282 654 15 06"
+    },
     {
       "name": "Altınok Eczanesi",
       "address": "ALİPAŞA MAH. 18 MART CAD. NO:11A/B BELEDİYE KONUTLARI-ESKİ DİŞ HASTANESİ SIRASI Çorlu / Tekirdağ",
@@ -12,11 +17,6 @@
       "name": "Dilara Eczanesi",
       "address": "REŞADİYE MAH. ŞİNASİ KURŞUN CAD.NO:66/A GÜVENÇ TAKSİ KARŞI ÇAPRAZI Çorlu / Tekirdağ",
       "phone": "0282 653 72 61"
-    },
-    {
-      "name": "Eylül Eczanesi",
-      "address": "REŞADİYE MAH.MANDIRACI CAD.NO:25/B İŞCANLAR ÇARŞISI ARKASI Çorlu / Tekirdağ",
-      "phone": "0282 654 15 06"
     },
     {
       "name": "Gülçin Eczanesi",
