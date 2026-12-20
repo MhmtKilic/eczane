@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-20T16:53:01.304410+00:00",
+  "updated": "2026-12-20T21:08:22.785663+00:00",
   "date": "2026-12-20",
   "district": "Çerkezköy",
   "items": [
     {
-      "name": "Deniz Eczanesi",
-      "address": "GAZİ OSMANPAŞA MAH. FATİH CAD.NO:27-A GAZİ OSMAN PAŞA CAMİİ YUKARISI-SEVGİ ASM KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0282 725 00 85"
-    },
-    {
       "name": "Işık Eczanesi",
       "address": "FATİH MAH. ÜZÜMLÜ SOK NO:2/A ÇERKEZKÖY DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
       "phone": "0534 892 82 77"
+    },
+    {
+      "name": "Deniz Eczanesi",
+      "address": "GAZİ OSMANPAŞA MAH. FATİH CAD.NO:27-A GAZİ OSMAN PAŞA CAMİİ YUKARISI-SEVGİ ASM KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 00 85"
     },
     {
       "name": "Yıldırım Eczanesi",
