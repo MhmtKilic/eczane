@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-20T09:52:01.114526+00:00",
+  "updated": "2026-12-20T11:41:09.508663+00:00",
   "date": "2026-12-19",
   "district": "Süleymanpaşa",
   "items": [
+    {
+      "name": "Hülya Eczanesi",
+      "address": "ORTACAMİ MAH.YUNUSBEY CAD.NO:11/A 50.YIL ORTAOKULU YOLU ÜZERİ Süleymanpaşa / Tekirdağ",
+      "phone": "0282 264 04 68"
+    },
     {
       "name": "İlhan Eczanesi",
       "address": "ÇINARLI MAH. TEPE DEĞİRMENLER CAD. NO:28/A TREDAŞ YANI Süleymanpaşa / Tekirdağ",
@@ -12,11 +17,6 @@
       "name": "Gülsen Eczanesi",
       "address": "AYDOĞDU MAH.CENGİZ TOPEL MEYDANI MURATLI CAD.TAŞÇI İŞHANI NO:11/A ÖZEL STAR MEDİCA HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
       "phone": "0282 261 18 17"
-    },
-    {
-      "name": "Hülya Eczanesi",
-      "address": "ORTACAMİ MAH.YUNUSBEY CAD.NO:11/A 50.YIL ORTAOKULU YOLU ÜZERİ Süleymanpaşa / Tekirdağ",
-      "phone": "0282 264 04 68"
     },
     {
       "name": "Aslı Eczanesi",
