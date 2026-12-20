@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-20T03:48:03.186366+00:00",
+  "updated": "2026-12-20T09:52:01.114526+00:00",
   "date": "2026-12-20",
   "district": "Çorlu",
   "items": [
+    {
+      "name": "Umut Eczanesi",
+      "address": "ALİ PAŞA MAH.SALİH OMURTAK CAD.NO:9 İÇ KAPI Z10/1 ORİON AVM1 ORİON AVM1 Çorlu / Tekirdağ",
+      "phone": "0282 653 57 55"
+    },
     {
       "name": "Evren Eczanesi",
       "address": "MUHİTTİN MAH. ATATÜRK BULVARI NO:41/D Çorlu / Tekirdağ",
@@ -12,11 +17,6 @@
       "name": "Yeni Sağlık Eczanesi",
       "address": "CEMALİYE MAH.DR.ÖMER TANSUĞ SOK.NO:9/A BELEDİYE BİNASI ZİRAAT BANKASI ARKASI-ESKİ BALIK PAZARI Çorlu / Tekirdağ",
       "phone": "0282 651 16 31"
-    },
-    {
-      "name": "Umut Eczanesi",
-      "address": "ALİ PAŞA MAH.SALİH OMURTAK CAD.NO:9 İÇ KAPI Z10/1 ORİON AVM1 ORİON AVM1 Çorlu / Tekirdağ",
-      "phone": "0282 653 57 55"
     },
     {
       "name": "Doğuş Eczanesi",
