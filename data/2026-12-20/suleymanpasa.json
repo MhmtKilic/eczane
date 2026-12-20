@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-20T11:41:09.508663+00:00",
+  "updated": "2026-12-20T16:53:01.304410+00:00",
   "date": "2026-12-20",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Nevra Eczanesi",
-      "address": "ORTA CAMİ MAH.HASTANE BAYIRI SOK.15/A DEVLET HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 260 07 61"
-    },
     {
       "name": "Şehnur Eczanesi",
       "address": "ALTINOVA MAH. GAZİ HASAN PAŞA CAD. NO:56/A 1.BİM MARKET YANI Süleymanpaşa / Tekirdağ",
       "phone": "0282 243 88 12"
     },
     {
-      "name": "Gılbaz Eczanesi",
-      "address": "AYDOĞDU MAH. HÜKÜMET CAD. NO:154/A CUMHURİYET İLKÖĞRETİM OKULU KARŞISI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 261 54 38"
+      "name": "Nevra Eczanesi",
+      "address": "ORTA CAMİ MAH.HASTANE BAYIRI SOK.15/A DEVLET HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 260 07 61"
     },
     {
       "name": "Hürriyet Eczanesi",
       "address": "HÜRRİYET MAH.ŞEHİT ŞABAN ÖZTÜRK SOK. NO:9/B HÜRRİYET A.S.M. YAKINI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 263 83 22"
+    },
+    {
+      "name": "Gılbaz Eczanesi",
+      "address": "AYDOĞDU MAH. HÜKÜMET CAD. NO:154/A CUMHURİYET İLKÖĞRETİM OKULU KARŞISI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 54 38"
     }
   ]
 }

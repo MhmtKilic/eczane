@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T11:41:09.508663+00:00",
+  "updated": "2026-12-20T16:53:01.304410+00:00",
   "date": "2026-12-20",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0534 892 82 77"
     },
     {
-      "name": "Alaz Eczanesi",
-      "address": "KIZILPINAR GÜLTEPE MAH. BİRDAL SOK.NO:21A KIZILPINAR SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
-      "phone": "0530 889 20 31"
-    },
-    {
       "name": "Yıldırım Eczanesi",
       "address": "BAĞLIK MAH.MİMAR SİNAN CAD.NO:18/A BAĞLIK A.S.M. YANI Çerkezköy / Tekirdağ",
       "phone": "0282 726 30 40"
+    },
+    {
+      "name": "Alaz Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH. BİRDAL SOK.NO:21A KIZILPINAR SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0530 889 20 31"
     }
   ]
 }
