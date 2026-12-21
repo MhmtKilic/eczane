@@ -1,7 +1,9 @@
 {
-  "updated": "2026-12-20T07:57:46.657000+00:00",
+  "updated": "2026-12-21T08:46:00.876458+00:00",
   "dates": [
-    "2026-12-20"
+    "2026-12-21",
+    "2026-12-26",
+    "2026-12-27"
   ],
   "cinemas": [
     {
@@ -23,7 +25,7 @@
             "19:00",
             "19:30"
           ],
-          "date": "2026-12-20",
+          "date": "2026-12-21",
           "original_title": "Avengers: Doomsday",
           "year": "2026",
           "duration": "2s 30dk",
@@ -37,7 +39,7 @@
           "country": "ABD",
           "distributor": "UIP Türkiye",
           "importer": "",
-          "rating": "6.9",
+          "rating": "6.8",
           "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
           "trailer_id": "nnJsXvpegoE",
           "gallery": [
@@ -64,7 +66,7 @@
             "16:00",
             "19:00"
           ],
-          "date": "2026-12-20",
+          "date": "2026-12-21",
           "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
           "year": "2026",
           "duration": "2s 30dk",
@@ -108,7 +110,7 @@
             "18:00",
             "20:00"
           ],
-          "date": "2026-12-20",
+          "date": "2026-12-21",
           "original_title": "2 Aile Arasında",
           "year": "2026",
           "duration": "2s 17dk",
@@ -137,6 +139,94 @@
             "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-82622913.jpg",
             "https://static.boxofficeturkiye.com/movie/backdrop/160/60/2018360-81448340.jpg"
           ]
+        },
+        {
+          "film": "Rafadan Tayfa: Gordion",
+          "url": "https://boxofficeturkiye.com/film/rafadan-tayfa-gordion--2017075",
+          "poster": "data/cards/posters/2017075-82482454.jpg",
+          "genre": "Aile, Animasyon, Macera",
+          "version": "Dijital (2D), Türkçe",
+          "times": [
+            "12:00",
+            "12:30",
+            "14:00",
+            "14:30",
+            "16:00",
+            "16:30",
+            "18:00",
+            "18:30",
+            "20:00",
+            "20:30"
+          ],
+          "date": "2026-12-26",
+          "original_title": "Rafadan Tayfa: Gordion",
+          "year": "2026",
+          "duration": "",
+          "director": "İsmail Fidan",
+          "cast": [],
+          "release_date": "25 Aralık 2026",
+          "country": "Türkiye",
+          "distributor": "TME Films",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, klip çekimi için geldikleri Ankara'da çalınan gizemli bir vazo yüzünden kendilerini Midas'ın mührü efsanesinin ortasında bulan Rafadan Tayfa'nın, şehrin sembollerine gizlenmiş ipuçlarını takip ederek asırlık Gordion düğümünü çözme ve kadim sırrı koruma macerasını konu ediniyor.",
+          "trailer_id": "6yZAdgMMWwI",
+          "gallery": [
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82499312.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82498752.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82497401.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82496776.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82495707.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82494989.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82493758.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82492821.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82491391.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82490290.png"
+          ]
+        },
+        {
+          "film": "Rafadan Tayfa: Gordion",
+          "url": "https://boxofficeturkiye.com/film/rafadan-tayfa-gordion--2017075",
+          "poster": "data/cards/posters/2017075-82482454.jpg",
+          "genre": "Aile, Animasyon, Macera",
+          "version": "Dijital (2D), Türkçe",
+          "times": [
+            "12:00",
+            "12:30",
+            "14:00",
+            "14:30",
+            "16:00",
+            "16:30",
+            "18:00",
+            "18:30",
+            "20:00",
+            "20:30"
+          ],
+          "date": "2026-12-27",
+          "original_title": "Rafadan Tayfa: Gordion",
+          "year": "2026",
+          "duration": "",
+          "director": "İsmail Fidan",
+          "cast": [],
+          "release_date": "25 Aralık 2026",
+          "country": "Türkiye",
+          "distributor": "TME Films",
+          "importer": "",
+          "rating": "",
+          "summary": "Film, klip çekimi için geldikleri Ankara'da çalınan gizemli bir vazo yüzünden kendilerini Midas'ın mührü efsanesinin ortasında bulan Rafadan Tayfa'nın, şehrin sembollerine gizlenmiş ipuçlarını takip ederek asırlık Gordion düğümünü çözme ve kadim sırrı koruma macerasını konu ediniyor.",
+          "trailer_id": "6yZAdgMMWwI",
+          "gallery": [
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82499312.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82498752.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82497401.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82496776.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82495707.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82494989.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82493758.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82492821.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82491391.png",
+            "https://static.boxofficeturkiye.com/movie/backdrop/160/75/2017075-82490290.png"
+          ]
         }
       ]
     },
@@ -153,15 +243,13 @@
           "version": "3 Boyutlu, Aksiyon, IMAX, Macera",
           "times": [
             "12:00",
-            "13:30",
             "14:45",
-            "16:30",
+            "16:00",
             "17:30",
-            "19:50",
-            "20:15",
-            "20:30"
+            "19:20",
+            "20:15"
           ],
-          "date": "2026-12-20",
+          "date": "2026-12-21",
           "original_title": "Avengers: Doomsday",
           "year": "2026",
           "duration": "2s 30dk",
@@ -175,7 +263,7 @@
           "country": "ABD",
           "distributor": "UIP Türkiye",
           "importer": "",
-          "rating": "6.9",
+          "rating": "6.8",
           "summary": "Marvel Sinematik Evreni'nde mihenk taşı olan Avengers: Doomsday, üç farklı evrenden gelen kahramanların, kendi dünyalarını yok edebilecek bir tehdit olan Doctor Doom’a karşı güçlerini birleştirmelerini anlatıyor.",
           "trailer_id": "nnJsXvpegoE",
           "gallery": [
@@ -200,9 +288,10 @@
           "times": [
             "11:00",
             "14:00",
-            "17:00"
+            "17:00",
+            "20:00"
           ],
-          "date": "2026-12-20",
+          "date": "2026-12-21",
           "original_title": "Dune: Çöl Gezegeni Bölüm Üç",
           "year": "2026",
           "duration": "2s 30dk",
@@ -241,11 +330,12 @@
           "times": [
             "11:00",
             "12:00",
+            "13:30",
             "14:30",
             "17:00",
             "20:00"
           ],
-          "date": "2026-12-20",
+          "date": "2026-12-21",
           "original_title": "2 Aile Arasında",
           "year": "2026",
           "duration": "2s 17dk",
