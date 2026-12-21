@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-20T21:08:22.785663+00:00",
+  "updated": "2026-12-21T11:26:53.353331+00:00",
   "date": "2026-12-21",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Buket Eczanesi",
-      "address": "FATİH MAH.SEDEF SOK.NO:13 ADLİYE 3 SOKAK ARKASI-CANSEN GÜRSOY ŞEN ANAOKULU ÇAPRAZI-HAYAT SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0542 640 17 42"
-    },
     {
       "name": "Kardelen Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH.NAMIK KEMAL BULVARI NO:15/B ÖZEL İRMET HASTANESİ YANI Çerkezköy / Tekirdağ",
       "phone": "0282 725 44 34"
     },
     {
-      "name": "Kızılpınar Eczanesi",
-      "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK. NO:2/A KIZILPINAR ASM KARŞISI Çerkezköy / Tekirdağ",
-      "phone": "0282 727 37 20"
+      "name": "Buket Eczanesi",
+      "address": "FATİH MAH.SEDEF SOK.NO:13 ADLİYE 3 SOKAK ARKASI-CANSEN GÜRSOY ŞEN ANAOKULU ÇAPRAZI-HAYAT SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0542 640 17 42"
     },
     {
       "name": "Sezer Eczanesi",
       "address": "BAĞLIK MAH.TEVFİK FİKRET CAD. NO:18A YÜZÜNCÜYIL A.S.M. KARŞISI-KAMBUR KÖPRÜ GİRİŞİ Çerkezköy / Tekirdağ",
       "phone": "0545 725 33 86"
+    },
+    {
+      "name": "Kızılpınar Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH.BİRDAL SOK. NO:2/A KIZILPINAR ASM KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 727 37 20"
     }
   ]
 }

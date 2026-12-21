@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-20T21:08:22.785663+00:00",
+  "updated": "2026-12-21T11:26:53.353331+00:00",
   "date": "2026-12-21",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Aysu Eczanesi",
-      "address": "GÜNDOĞDU TURGUT MAH. KARABAYIR CAD. NO:44/A NAMIK KEMAL A.S.M. YAN TARAFI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 261 61 65"
-    },
     {
       "name": "Özge Eczanesi",
       "address": "ÇINARLI MAH.ERDİ SOK. NO:47/A TEPEDEĞİRMENLER A.S.M. YANI-PTT KARGO YAKINI Süleymanpaşa / Tekirdağ",
       "phone": "0282 502 65 79"
     },
     {
-      "name": "Şafak Eczanesi",
-      "address": "YAVUZ MAH.ÇEŞME SOK.NO:8/1 CUMHURİYET İLKÖĞRETİM OKULU - ŞOK MARKET YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 262 06 60"
+      "name": "Aysu Eczanesi",
+      "address": "GÜNDOĞDU TURGUT MAH. KARABAYIR CAD. NO:44/A NAMIK KEMAL A.S.M. YAN TARAFI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 61 65"
     },
     {
       "name": "Ersöz Eczanesi",
       "address": "NAMIK KEMAL MAH.ÖZHAN CANAYDIN CAD.NO:54/3 NAMIK KEMAL ÜNİVERSİTESİ ARAŞTIRMA HASTANESİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 262 45 52"
+    },
+    {
+      "name": "Şafak Eczanesi",
+      "address": "YAVUZ MAH.ÇEŞME SOK.NO:8/1 CUMHURİYET İLKÖĞRETİM OKULU - ŞOK MARKET YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 06 60"
     }
   ]
 }
