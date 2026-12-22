@@ -1,8 +1,13 @@
 {
-  "updated": "2026-12-21T11:26:53.353331+00:00",
+  "updated": "2026-12-22T00:05:35.304442+00:00",
   "date": "2026-12-21",
   "district": "Çorlu",
   "items": [
+    {
+      "name": "Elif Eczanesi",
+      "address": "REŞADİYE MAH.ŞİNASİ KURŞUN 1.SOK.NO:6 HEYKELSANTRALARASI100.YIL LOJMANLARI KARSISI MERCAN DONER YANSOKAGI Çorlu / Tekirdağ",
+      "phone": "0282 651 80 08"
+    },
     {
       "name": "Yenigül Eczanesi",
       "address": "MUHİTTİN MAH.BÜLENT ECEVİT BULVARI 74-78 A ALİPAŞA ASM YANI - DEVLET HASTANESİ YOLU ÜZERİ Çorlu / Tekirdağ",
@@ -12,11 +17,6 @@
       "name": "Lokman Hekim Eczanesi",
       "address": "ESENTEPE MAH.ESKİ BAĞLAR CAD. NO.8/A YENİ AĞIZ DİŞ SAĞLIĞI MERKEZİ KARŞISI Çorlu / Tekirdağ",
       "phone": "0282 692 38 45"
-    },
-    {
-      "name": "Elif Eczanesi",
-      "address": "REŞADİYE MAH.ŞİNASİ KURŞUN 1.SOK.NO:6 HEYKELSANTRALARASI100.YIL LOJMANLARI KARSISI MERCAN DONER YANSOKAGI Çorlu / Tekirdağ",
-      "phone": "0282 651 80 08"
     },
     {
       "name": "Ece Eczanesi",

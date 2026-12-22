@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-22T00:05:35.304442+00:00",
+  "date": "2026-12-22",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Işık Eczanesi",
+      "address": "FATİH MAH. ÜZÜMLÜ SOK NO:2/A ÇERKEZKÖY DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0534 892 82 77"
+    },
+    {
+      "name": "Büyük Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. CANBAZLAR SOK. NO:1/B ÖZ AYDIN AVM KARŞISI- ZİRAAT BANKASI ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 23 83"
+    },
+    {
+      "name": "Sare Eczanesi",
+      "address": "KIZILPINAR NAMIK KEMAL MAH.55.SOK. NO:7A NAMIK KEMAL SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 87 92"
+    },
+    {
+      "name": "Müge Eczanesi",
+      "address": "BAĞLIK MAH.MİMAR SİNAN CAD.NO:22/A BAĞLIK SAĞLIK OCAĞI YANI- TÜRK TEKSTİL VAKFI LİSESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 28 60"
+    }
+  ]
+}

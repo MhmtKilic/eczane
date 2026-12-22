@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-22T00:05:35.304442+00:00",
+  "date": "2026-12-22",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "İlkyaz Eczanesi",
+      "address": "KEMALETTİN MAH.MEKTEP SOK.NO:16/1A ESKİ HALK EĞİTİM ARKASI Çorlu / Tekirdağ",
+      "phone": "0282 650 19 91"
+    },
+    {
+      "name": "Fatih Eczanesi",
+      "address": "MUHİTTİN MAH.AHMET PİRİŞTİNA CAD. NO:21/A ESKİ AİLE SAĞLIĞI MERKEZİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 650 01 22"
+    },
+    {
+      "name": "Atakent Eczanesi",
+      "address": "ALİPAŞA MAH. 18 MART CAD. NO:13/A HÜKÜMET KONAĞININ ÜST SOKAĞINDA - KAPALI SALI PAZARI YERİNİN ALT KISIM GİRİŞ YOLU ÜZERİNDE Çorlu / Tekirdağ",
+      "phone": "0282 692 22 25"
+    },
+    {
+      "name": "Esen Çakır Eczanesi",
+      "address": "ŞEYH SİNAN MAH.ŞEHİT İRFAN ATASAYAR SOK.NO:20/B KUMYOL ASM YANI Çorlu / Tekirdağ",
+      "phone": "0282 653 60 70"
+    }
+  ]
+}
