@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T11:06:46.647568+00:00",
+  "updated": "2026-12-23T13:10:05.600555+00:00",
   "date": "2026-12-23",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0282 726 38 00"
     },
     {
-      "name": "Emir Eczanesi",
-      "address": "KIZILPINAR MAH. 55.SOK.DIŞ KAPI NO:4A NAMIK KEMAL SAĞLIK OCAĞI KARŞISI-A101 YANI Çerkezköy / Tekirdağ",
-      "phone": "0506 864 29 89"
-    },
-    {
       "name": "Yıldırım Eczanesi",
       "address": "BAĞLIK MAH.MİMAR SİNAN CAD.NO:18/A BAĞLIK A.S.M. YANI Çerkezköy / Tekirdağ",
       "phone": "0282 726 30 40"
+    },
+    {
+      "name": "Emir Eczanesi",
+      "address": "KIZILPINAR MAH. 55.SOK.DIŞ KAPI NO:4A NAMIK KEMAL SAĞLIK OCAĞI KARŞISI-A101 YANI Çerkezköy / Tekirdağ",
+      "phone": "0506 864 29 89"
     }
   ]
 }
