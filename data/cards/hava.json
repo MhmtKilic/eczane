@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-23T00:20:40.619760+00:00",
+  "updated": "2026-12-23T07:04:38.146330+00:00",
   "location": "Çerkezköy",
   "items": [
     {
       "label": "Sıcaklık",
-      "value": "9°C"
+      "value": "10°C"
     },
     {
       "label": "Durum",
@@ -20,63 +20,63 @@
     }
   ],
   "series": [
-    14,
+    13,
     12,
     9,
-    8,
-    8,
-    6,
+    7,
+    7,
+    7,
     8
   ],
   "daily": [
     {
       "date": "2026-12-23",
-      "max": 14,
+      "max": 13,
       "min": 8,
       "pop": 48,
-      "text": "Hafif yağmur"
+      "text": "Sisli"
     },
     {
       "date": "2026-12-24",
       "max": 12,
-      "min": 8,
+      "min": 9,
       "pop": 35,
-      "text": "Kapalı"
+      "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-25",
       "max": 9,
-      "min": 8,
+      "min": 7,
       "pop": 84,
       "text": "Hafif sağanak"
     },
     {
       "date": "2026-12-26",
-      "max": 8,
+      "max": 7,
       "min": 6,
       "pop": 46,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-27",
-      "max": 8,
+      "max": 7,
       "min": 6,
       "pop": 17,
-      "text": "Hafif yağmur"
+      "text": "Kapalı"
     },
     {
       "date": "2026-12-28",
-      "max": 6,
-      "min": 2,
+      "max": 7,
+      "min": 4,
       "pop": 3,
       "text": "Kapalı"
     },
     {
       "date": "2026-12-29",
       "max": 8,
-      "min": 1,
+      "min": 2,
       "pop": 1,
-      "text": "Çoğunlukla açık"
+      "text": "Sisli"
     }
   ]
 }
