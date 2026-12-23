@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-23T13:10:05.600555+00:00",
+  "updated": "2026-12-23T22:36:39.852699+00:00",
   "date": "2026-12-23",
   "district": "Çorlu",
   "items": [
-    {
-      "name": "Beyza Eczanesi",
-      "address": "RUMELİ MAH. BÜLENT ECEVİT BULVARI NO:103-107C DEVLET HASTANESİ YOLU ÜZERİ-PTT YANI Çorlu / Tekirdağ",
-      "phone": "0282 502 50 73"
-    },
     {
       "name": "Ebru Eczanesi",
       "address": "ESENTEPE MAH. ADNAN DOĞU GOLDEN LİFE C BLOK APT.NO:11 1/B ZEMİN 9 NOLU DÜKKAN Çorlu / Tekirdağ",
@@ -17,6 +12,11 @@
       "name": "Öznur Eczanesi",
       "address": "NUSRATİYE MAH.ALİPAŞA CAD. NO:19/4 ESKİ VEREM SAVAŞ DİSPANSERİ KARŞISI Çorlu / Tekirdağ",
       "phone": "0282 651 43 32"
+    },
+    {
+      "name": "Beyza Eczanesi",
+      "address": "RUMELİ MAH. BÜLENT ECEVİT BULVARI NO:103-107C DEVLET HASTANESİ YOLU ÜZERİ-PTT YANI Çorlu / Tekirdağ",
+      "phone": "0282 502 50 73"
     },
     {
       "name": "Bahçelievler Eczanesi",
