@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-24T13:18:40.867821+00:00",
+  "updated": "2026-12-24T22:31:43.856861+00:00",
   "date": "2026-12-24",
   "district": "Çerkezköy",
   "items": [
-    {
-      "name": "Merve Eczanesi",
-      "address": "GAZİ OSMAN PAŞA MAH. ATATÜRK CAD.NO:21/C İŞLEK YAPI MARKET VE HALKBANK YANI Çerkezköy / Tekirdağ",
-      "phone": "0551 344 49 59"
-    },
     {
       "name": "Limon Eczanesi",
       "address": "GAZİ MUSTAFA KEMAL PAŞA MAH.ATATÜRK CAD.NO:116/26 ÖZEL OPTİMED HASTANESİ YANI Çerkezköy / Tekirdağ",
       "phone": "0282 726 09 49"
     },
     {
-      "name": "Alaz Eczanesi",
-      "address": "KIZILPINAR GÜLTEPE MAH. BİRDAL SOK.NO:21A KIZILPINAR SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
-      "phone": "0530 889 20 31"
+      "name": "Merve Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH. ATATÜRK CAD.NO:21/C İŞLEK YAPI MARKET VE HALKBANK YANI Çerkezköy / Tekirdağ",
+      "phone": "0551 344 49 59"
     },
     {
       "name": "Eda Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH. GÜVENİŞ CAD. KARADİŞ SOK. NO:26/A FEVZİPAŞA CAMİ ARKASI - GAZİ OSMAN PAŞA ASM ÇAPRAZI Çerkezköy / Tekirdağ",
       "phone": "0530 908 42 29"
+    },
+    {
+      "name": "Alaz Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH. BİRDAL SOK.NO:21A KIZILPINAR SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0530 889 20 31"
     }
   ]
 }

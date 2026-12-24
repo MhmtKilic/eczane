@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-24T22:31:43.856861+00:00",
+  "date": "2026-12-25",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Köroğlu Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH.FATİH CAD. NO:31-33C PUTZMEİSTER FABRİKA KARŞISI -İRMET HAST ARKASI - SEVGİ ASM KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 18 06"
+    },
+    {
+      "name": "Çerkezköy Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH.BARBAROS CAD.NO:8 ARÇELİK GÜRSOY TİCARET KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 00 77"
+    },
+    {
+      "name": "Halk Eczanesi",
+      "address": "KIZILPINAR GÜLTEPE MAH. HACI YAKUP CAD. NO:90-92C KIZILPINAR GİRİŞİ-GÜLTEPE ASM YAKINI Çerkezköy / Tekirdağ",
+      "phone": "0530 674 54 06"
+    },
+    {
+      "name": "İstasyon Eczanesi",
+      "address": "İSTASYON MAH.HİKMET UĞRAŞ CAD.NO:112/A İSTASYON MAH . İLÇE EMNET MÜDÜRLÜĞÜ KARŞISI -ASBAŞ MARKET ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 20 19"
+    }
+  ]
+}
