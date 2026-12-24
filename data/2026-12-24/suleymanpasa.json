@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-24T04:59:41.005376+00:00",
+  "date": "2026-12-24",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Melis Eczanesi",
+      "address": "ESKİCAMİ-ORTACAMİ MAH.HASTANE SOK.NO:42/A ESKİ DEVLET HASTANESİ ÇAPRAZI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 45 15"
+    },
+    {
+      "name": "Gülsen Eczanesi",
+      "address": "AYDOĞDU MAH.CENGİZ TOPEL MEYDANI MURATLI CAD.TAŞÇI İŞHANI NO:11/A ÖZEL STAR MEDİCA HASTANESİ KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 18 17"
+    },
+    {
+      "name": "Güneş Eczanesi",
+      "address": "ALTINOVA MAH. SEDA SOK.GÜNEŞ APT. NO:99/A POLİS KARAKOLU KARŞISI-SAĞLIK OCAĞI YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 243 98 03"
+    },
+    {
+      "name": "Ersöz Eczanesi",
+      "address": "NAMIK KEMAL MAH.ÖZHAN CANAYDIN CAD.NO:54/3 NAMIK KEMAL ÜNİVERSİTESİ ARAŞTIRMA HASTANESİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 45 52"
+    }
+  ]
+}
