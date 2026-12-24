@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:21:00.406482+00:00",
+  "updated": "2026-12-24T21:56:15.312023+00:00",
   "location": "Çerkezköy",
   "items": [
     {
@@ -12,71 +12,71 @@
     },
     {
       "label": "Rüzgar",
-      "value": "10 km/s"
+      "value": "20 km/s"
     },
     {
       "label": "Nem",
-      "value": "%91"
+      "value": "%93"
     }
   ],
   "series": [
-    12,
-    10,
-    7,
+    9,
     7,
     6,
+    6,
+    9,
     9,
     10
   ],
   "daily": [
     {
-      "date": "2026-12-24",
-      "max": 12,
-      "min": 7,
-      "pop": 5,
-      "text": "Kapalı"
-    },
-    {
       "date": "2026-12-25",
-      "max": 10,
-      "min": 6,
-      "pop": 90,
+      "max": 9,
+      "min": 7,
+      "pop": 88,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-26",
       "max": 7,
       "min": 5,
-      "pop": 28,
-      "text": "Hafif yağmur"
+      "pop": 13,
+      "text": "Kapalı"
     },
     {
       "date": "2026-12-27",
-      "max": 7,
+      "max": 6,
       "min": 5,
-      "pop": 46,
+      "pop": 47,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-28",
       "max": 6,
-      "min": 4,
-      "pop": 55,
+      "min": 3,
+      "pop": 62,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-29",
       "max": 9,
-      "min": 3,
+      "min": 2,
       "pop": 0,
-      "text": "Hafif yağmur"
+      "text": "Kapalı"
     },
     {
       "date": "2026-12-30",
-      "max": 10,
+      "max": 9,
       "min": 2,
       "pop": 0,
-      "text": "Çoğunlukla açık"
+      "text": "Sisli"
+    },
+    {
+      "date": "2026-12-31",
+      "max": 10,
+      "min": 3,
+      "pop": 10,
+      "text": "Sisli"
     }
   ]
 }
