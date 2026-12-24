@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-24T11:07:36.650899+00:00",
+  "updated": "2026-12-24T13:18:40.867821+00:00",
   "date": "2026-12-23",
   "district": "Çerkezköy",
   "items": [
     {
-      "name": "Şentürk Eczanesi",
-      "address": "GAZİ OSMAN PAŞA MAH. ÇELEN SOK.NO7/A ARAS KARGO ÇAPRAZI Çerkezköy / Tekirdağ",
-      "phone": "0282 726 38 00"
-    },
-    {
       "name": "Esra Eczanesi",
       "address": "GAZİ OSMAN PAŞA MAH.ATATÜRK CAD.İNAN APT.NO:69 ONUR MARKET - KOTON MAĞAZA YANI Çerkezköy / Tekirdağ",
       "phone": "0282 726 26 29"
+    },
+    {
+      "name": "Şentürk Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH. ÇELEN SOK.NO7/A ARAS KARGO ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 38 00"
     },
     {
       "name": "Emir Eczanesi",
