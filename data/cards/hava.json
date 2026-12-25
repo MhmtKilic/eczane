@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T21:56:15.312023+00:00",
+  "updated": "2026-12-25T02:23:46.119384+00:00",
   "location": "Çerkezköy",
   "items": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "label": "Durum",
-      "value": "Kapalı"
+      "value": "Hafif yağmur"
     },
     {
       "label": "Rüzgar",
@@ -16,7 +16,7 @@
     },
     {
       "label": "Nem",
-      "value": "%93"
+      "value": "%92"
     }
   ],
   "series": [
@@ -32,14 +32,14 @@
     {
       "date": "2026-12-25",
       "max": 9,
-      "min": 7,
+      "min": 6,
       "pop": 88,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-26",
       "max": 7,
-      "min": 5,
+      "min": 6,
       "pop": 13,
       "text": "Kapalı"
     },
@@ -53,7 +53,7 @@
     {
       "date": "2026-12-28",
       "max": 6,
-      "min": 3,
+      "min": 4,
       "pop": 62,
       "text": "Hafif yağmur"
     },
