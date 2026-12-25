@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T04:47:49.333114+00:00",
+  "updated": "2026-12-25T13:07:33.296362+00:00",
   "date": "2026-12-25",
   "district": "Çerkezköy",
   "items": [
@@ -14,14 +14,14 @@
       "phone": "0282 726 18 06"
     },
     {
-      "name": "İstasyon Eczanesi",
-      "address": "İSTASYON MAH.HİKMET UĞRAŞ CAD.NO:112/A İSTASYON MAH . İLÇE EMNET MÜDÜRLÜĞÜ KARŞISI -ASBAŞ MARKET ÇAPRAZI Çerkezköy / Tekirdağ",
-      "phone": "0282 726 20 19"
+      "name": "Halk Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. KIZILPINAR GÜLTEPE MAH. HACI YAKUP CAD. NO:90-92C KIZILPINAR GİRİŞİ-GÜLTEPE ASM YAKINI Çerkezköy / Tekirdağ",
+      "phone": "0530 674 54 06"
     },
     {
-      "name": "Halk Eczanesi",
-      "address": "KIZILPINAR GÜLTEPE MAH. HACI YAKUP CAD. NO:90-92C KIZILPINAR GİRİŞİ-GÜLTEPE ASM YAKINI Çerkezköy / Tekirdağ",
-      "phone": "0530 674 54 06"
+      "name": "İstasyon Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. İSTASYON MAH.HİKMET UĞRAŞ CAD.NO:112/A İSTASYON MAH . İLÇE EMNET MÜDÜRLÜĞÜ KARŞISI -ASBAŞ MARKET ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 20 19"
     }
   ]
 }

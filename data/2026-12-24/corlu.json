@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-25T04:47:49.333114+00:00",
+  "updated": "2026-12-25T13:07:33.296362+00:00",
   "date": "2026-12-24",
   "district": "Çorlu",
   "items": [
     {
-      "name": "Deva Eczanesi",
-      "address": "KAZIMİYE MAH.YAKUT SOK.NO:1/3 Çorlu / Tekirdağ",
-      "phone": "0282 673 40 36"
-    },
-    {
       "name": "Bilge Eczanesi",
       "address": "KAZIMİYE MAH. UĞUR MUMCU CAD. NO:9/A ÖZEL VEGA HASTANESİ KARŞI ÇAPRAZI Çorlu / Tekirdağ",
       "phone": "0282 798 60 42"
+    },
+    {
+      "name": "Deva Eczanesi",
+      "address": "KAZIMİYE MAH.YAKUT SOK.NO:1/3 Çorlu / Tekirdağ",
+      "phone": "0282 673 40 36"
     },
     {
       "name": "Hilal Belen Eczanesi",
@@ -20,7 +20,7 @@
     },
     {
       "name": "Menekşe Eczanesi",
-      "address": "REŞADİYE MAH. MUSTAFA KEMAL CAD. NO:29/A ASKENT ASM KARŞISI Çorlu / Tekirdağ",
+      "address": "08:00 - 23:59 arasında nöbetçidir. REŞADİYE MAH. MUSTAFA KEMAL CAD. NO:29/A ASKENT ASM KARŞISI Çorlu / Tekirdağ",
       "phone": "0282 653 83 13"
     }
   ]

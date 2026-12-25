@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-25T04:47:49.333114+00:00",
+  "updated": "2026-12-25T13:07:33.296362+00:00",
   "date": "2026-12-25",
   "district": "Çorlu",
   "items": [
     {
-      "name": "Saygı Eczanesi",
-      "address": "ESENTEPE MAH. ESKİBAĞLAR CAD. NO:8 KONSEPT İSTANBUL A BLOK ZEMİNKAT/2 Çorlu / Tekirdağ",
-      "phone": "0530 075 88 59"
+      "name": "Bal Arısı Eczanesi",
+      "address": "REŞADİYE MAH. ŞİNASİ KURŞUN CAD. 52-B Santralden havuzlara (cumhuriyet parkına)inerken 100m aşağıda konak kafe karşı çaprazında Çorlu / Tekirdağ",
+      "phone": "0282 651 50 38"
     },
     {
       "name": "Gürkan Eczanesi",
@@ -14,13 +14,13 @@
       "phone": "0282 653 55 04"
     },
     {
-      "name": "Bal Arısı Eczanesi",
-      "address": "REŞADİYE MAH. ŞİNASİ KURŞUN CAD. 52-B Santralden havuzlara (cumhuriyet parkına)inerken 100m aşağıda konak kafe karşı çaprazında Çorlu / Tekirdağ",
-      "phone": "0282 651 50 38"
+      "name": "Saygı Eczanesi",
+      "address": "ESENTEPE MAH. ESKİBAĞLAR CAD. NO:8 KONSEPT İSTANBUL A BLOK ZEMİNKAT/2 Çorlu / Tekirdağ",
+      "phone": "0530 075 88 59"
     },
     {
       "name": "Rumeli Eczanesi",
-      "address": "HIDIRAĞA MAH.ÇAVUŞ SOK.NO:5/B ÇIRAK BAYIRI ASM YANI Çorlu / Tekirdağ",
+      "address": "08:00 - 23:59 arasında nöbetçidir. HIDIRAĞA MAH.ÇAVUŞ SOK.NO:5/B ÇIRAK BAYIRI ASM YANI Çorlu / Tekirdağ",
       "phone": "0282 654 94 54"
     }
   ]
