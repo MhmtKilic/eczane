@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-24T22:31:43.856861+00:00",
+  "updated": "2026-12-25T04:47:49.333114+00:00",
   "date": "2026-12-25",
   "district": "Süleymanpaşa",
   "items": [
-    {
-      "name": "Ekin Çetinkaya Eczanesi",
-      "address": "GÜNDOĞDU MAH.İSMAİL YAZICI CAD.İSMAİL YAZICI SOK.NO:3/1 ÇİFTLİKÖNÜ SAĞLIK OCAĞI YANI Süleymanpaşa / Tekirdağ",
-      "phone": "0282 264 32 10"
-    },
     {
       "name": "Seyran Eczanesi",
       "address": "ÇINARLI MAH.SÜS KİRAZI SOK. NO:4B ESKİ MEZARLIK KARŞISI ÇINARLI PTT KARGOYU GEÇİNCE SOLDA ÇINAR MARKET YANI Süleymanpaşa / Tekirdağ",
       "phone": "0282 263 84 19"
     },
     {
-      "name": "Ülker Eczanesi",
-      "address": "MURATLI CAD.NO:19/B STAR MEDİCA HASTANESİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
-      "phone": "0282 260 23 79"
+      "name": "Ekin Çetinkaya Eczanesi",
+      "address": "GÜNDOĞDU MAH.İSMAİL YAZICI CAD.İSMAİL YAZICI SOK.NO:3/1 ÇİFTLİKÖNÜ SAĞLIK OCAĞI YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 264 32 10"
     },
     {
       "name": "Nehir Eczanesi",
       "address": "HÜRRİYET MAH. MÜJGAN KALELİOĞLU CAD. NO:7A 80.YIL İLKOKUL CİVARI-TAPU MÜDÜRLÜĞÜ YAKINI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
       "phone": "0282 293 93 83"
+    },
+    {
+      "name": "Ülker Eczanesi",
+      "address": "MURATLI CAD.NO:19/B STAR MEDİCA HASTANESİ KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 260 23 79"
     }
   ]
 }
