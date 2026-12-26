@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-26T21:25:25.344083+00:00",
+  "date": "2026-12-27",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Burcu Semizler Eczanesi",
+      "address": "MUHİTTİN MAH. SERÇE SOK. NO:2/A HAVUZLAR YOLU ÜZERİ- DMR MARKET YANI Çorlu / Tekirdağ",
+      "phone": "0282 652 33 98"
+    },
+    {
+      "name": "Duru Eczanesi",
+      "address": "REŞADİYE MAH.MANDIRACI CAD.NO:52/A CORLU HEYKEL TAKSI YANI Çorlu / Tekirdağ",
+      "phone": "0282 652 53 15"
+    },
+    {
+      "name": "Vatan Eczanesi",
+      "address": "ESENTEPE MAH.DEVA SOK.NO:6/A ÖZEL ÇORLU VATAN HASTANESİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 653 04 04"
+    },
+    {
+      "name": "Ece Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. ŞEYH SİNAN MAH. GONCA SOK. NO:14/A KIVANÇ A.S.M. YANI Çorlu / Tekirdağ",
+      "phone": "0282 502 73 87"
+    }
+  ]
+}
