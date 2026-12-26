@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-26T09:42:25.946079+00:00",
+  "updated": "2026-12-26T16:14:11.761930+00:00",
   "location": "Çerkezköy",
   "items": [
     {
       "label": "Sıcaklık",
-      "value": "8°C"
+      "value": "6°C"
     },
     {
       "label": "Durum",
-      "value": "Kapalı"
+      "value": "Hafif yağmur"
     },
     {
       "label": "Rüzgar",
-      "value": "21 km/s"
+      "value": "15 km/s"
     },
     {
       "label": "Nem",
-      "value": "%87"
+      "value": "%91"
     }
   ],
   "series": [
-    8,
+    7,
     6,
     7,
-    9,
+    10,
     9,
     10,
     13
@@ -31,43 +31,43 @@
   "daily": [
     {
       "date": "2026-12-26",
-      "max": 8,
+      "max": 7,
       "min": 6,
-      "pop": 8,
+      "pop": 10,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-27",
       "max": 6,
       "min": 4,
-      "pop": 55,
+      "pop": 50,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-28",
       "max": 7,
-      "min": 3,
-      "pop": 60,
+      "min": 2,
+      "pop": 48,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-29",
-      "max": 9,
+      "max": 10,
       "min": 3,
-      "pop": 20,
-      "text": "Hafif yağmur"
+      "pop": 18,
+      "text": "Kapalı"
     },
     {
       "date": "2026-12-30",
       "max": 9,
-      "min": 1,
+      "min": 2,
       "pop": 3,
       "text": "Çoğunlukla açık"
     },
     {
       "date": "2026-12-31",
       "max": 10,
-      "min": 2,
+      "min": 3,
       "pop": 0,
       "text": "Kapalı"
     },
@@ -75,7 +75,7 @@
       "date": "2027-01-01",
       "max": 13,
       "min": 6,
-      "pop": 16,
+      "pop": 4,
       "text": "Kapalı"
     }
   ]
