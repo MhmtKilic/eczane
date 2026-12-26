@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-26T04:44:29.726432+00:00",
+  "date": "2026-12-26",
+  "district": "Ergene",
+  "items": [
+    {
+      "name": "Cumhuriyet Eczanesi",
+      "address": "CUMHURİYET MAH. 1308.SOK. NO:9 CUMHURİYET MAHALLESİ - BİM'İN ALTINDA CUMHURİYET SAĞLIK OCAĞI KARŞISINDA Ergene / Tekirdağ",
+      "phone": "0282 502 57 02"
+    },
+    {
+      "name": "Vakıflar Eczanesi",
+      "address": "08:00 - 19:00 arasında nöbetçidir. VAKIFLAR MAH. 2516 SOK.NO:1B VAKIFLAR ESKİ PTT YANI Ergene / Tekirdağ",
+      "phone": "0282 672 22 52"
+    },
+    {
+      "name": "Fulya Eczanesi",
+      "address": "08:00 - 18:00 arasında nöbetçidir. VELİMEŞE MAH.İBRAHİM HOCA SOK.NO:8/A KAPALI DÜĞÜN SALONU ARKASI Ergene / Tekirdağ",
+      "phone": "0282 674 55 59"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-26T04:44:29.726432+00:00",
+  "date": "2026-12-26",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Mehmet Eczanesi",
+      "address": "BAHÇELİEVLER MAH. ALADDİN CAD.NO:58/B YUNUS EMRE SAĞLIK OCAĞI KARŞISI Kapaklı / Tekirdağ",
+      "phone": "0501 027 56 98"
+    },
+    {
+      "name": "İlhan Eczanesi",
+      "address": "08:00 - 00:45 arasında nöbetçidir. İNÖNÜ MAH.PINAR BULVARI ALİ İHSAN MANDALI İŞ MERKEZİ NO:41/C Kapaklı / Tekirdağ",
+      "phone": "0282 717 08 51"
+    },
+    {
+      "name": "Karaağaç Eczanesi",
+      "address": "08:00 - 19:00 arasında nöbetçidir. KARAAĞAÇ MAH. HAMDİ KENAR BULVARI NO:1/B KARAAĞAÇ MEYDANI - ATATÜRK HEYKELİ YANI - SAĞLIK OCAĞI KARŞISI Kapaklı / Tekirdağ",
+      "phone": "0282 758 24 94"
+    }
+  ]
+}

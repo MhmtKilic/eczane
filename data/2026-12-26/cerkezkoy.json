@@ -1,0 +1,32 @@
+{
+  "updated": "2026-12-26T04:44:29.726432+00:00",
+  "date": "2026-12-26",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Işık Eczanesi",
+      "address": "FATİH MAH. ÜZÜMLÜ SOK NO:2/A ÇERKEZKÖY DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0534 892 82 77"
+    },
+    {
+      "name": "Zade Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD.İNAN SOK.NO:17 BİM MARKET KARŞIŞI-HALKTAN KURUYEMİŞ YANI-DUBAİ AVM KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 26 40"
+    },
+    {
+      "name": "Alaz Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. KIZILPINAR GÜLTEPE MAH. BİRDAL SOK.NO:21A KIZILPINAR SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0530 889 20 31"
+    },
+    {
+      "name": "Zeliş Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. İSTASYON MAH.GÜLER SOK.NO:3-5/C ASBAŞ MARKET - TRAFİK EMNİYET KARŞI SOKAĞI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 61 09"
+    },
+    {
+      "name": "Veliköy Eczanesi",
+      "address": "08:00 - 19:00 arasında nöbetçidir. VELİKÖY MAH.VATAN CAD. NO:29/B VATAN CADDESİ KEBİR CAMİ YANI, ÂLÂ KAHVALTI SALONU KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 502 08 09"
+    }
+  ]
+}

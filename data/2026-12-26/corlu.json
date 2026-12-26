@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-26T04:44:29.726432+00:00",
+  "date": "2026-12-26",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Evren Eczanesi",
+      "address": "MUHİTTİN MAH. ATATÜRK BULVARI NO:41/D Çorlu / Tekirdağ",
+      "phone": "0282 651 49 97"
+    },
+    {
+      "name": "Işık Eczanesi",
+      "address": "ESENTEPE MAH.ADNAN DOĞU CAD.NO:18 E/5 ERGENE VADİSİ İŞ MERKEZİ Çorlu / Tekirdağ",
+      "phone": "0282 673 61 03"
+    },
+    {
+      "name": "Öznur Eczanesi",
+      "address": "NUSRATİYE MAH.ALİPAŞA CAD. NO:19/4 ESKİ VEREM SAVAŞ DİSPANSERİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 651 43 32"
+    },
+    {
+      "name": "Doğuş Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. ŞEYHSİNAN MAH.REFİK SAYDAM CAD.NO:18 KIVANÇ AİLE SAĞLIĞI MERKEZİ KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 654 91 65"
+    }
+  ]
+}
