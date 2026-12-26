@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T16:14:11.761930+00:00",
+  "updated": "2026-12-26T20:46:00.876265+00:00",
   "location": "Çerkezköy",
   "items": [
     {
@@ -8,15 +8,15 @@
     },
     {
       "label": "Durum",
-      "value": "Hafif yağmur"
+      "value": "Kapalı"
     },
     {
       "label": "Rüzgar",
-      "value": "15 km/s"
+      "value": "19 km/s"
     },
     {
       "label": "Nem",
-      "value": "%91"
+      "value": "%89"
     }
   ],
   "series": [
@@ -25,8 +25,8 @@
     7,
     10,
     9,
-    10,
-    13
+    11,
+    12
   ],
   "daily": [
     {
@@ -34,7 +34,7 @@
       "max": 7,
       "min": 6,
       "pop": 10,
-      "text": "Hafif yağmur"
+      "text": "Kapalı"
     },
     {
       "date": "2026-12-27",
@@ -66,15 +66,15 @@
     },
     {
       "date": "2026-12-31",
-      "max": 10,
+      "max": 11,
       "min": 3,
       "pop": 0,
-      "text": "Kapalı"
+      "text": "Çoğunlukla açık"
     },
     {
       "date": "2027-01-01",
-      "max": 13,
-      "min": 6,
+      "max": 12,
+      "min": 4,
       "pop": 4,
       "text": "Kapalı"
     }
