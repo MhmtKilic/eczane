@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T14:24:32.044184+00:00",
+  "updated": "2026-12-27T19:36:37.656468+00:00",
   "location": "Çerkezköy",
   "items": [
     {
@@ -16,44 +16,44 @@
     },
     {
       "label": "Nem",
-      "value": "%88"
+      "value": "%89"
     }
   ],
   "series": [
     6,
     6,
     9,
-    10,
+    9,
     11,
     12,
-    12
+    13
   ],
   "daily": [
     {
       "date": "2026-12-27",
       "max": 6,
       "min": 4,
-      "pop": 100,
+      "pop": 98,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-28",
       "max": 6,
       "min": 3,
-      "pop": 83,
+      "pop": 100,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-29",
       "max": 9,
       "min": 3,
-      "pop": 38,
+      "pop": 50,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-30",
-      "max": 10,
-      "min": 2,
+      "max": 9,
+      "min": 3,
       "pop": 0,
       "text": "Kapalı"
     },
@@ -68,15 +68,15 @@
       "date": "2027-01-01",
       "max": 12,
       "min": 5,
-      "pop": 1,
+      "pop": 0,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-02",
-      "max": 12,
-      "min": 9,
-      "pop": 13,
-      "text": "Hafif sağanak"
+      "max": 13,
+      "min": 8,
+      "pop": 4,
+      "text": "Kapalı"
     }
   ]
 }
