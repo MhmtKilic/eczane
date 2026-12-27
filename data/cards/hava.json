@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T19:36:37.656468+00:00",
+  "updated": "2026-12-27T23:41:33.932086+00:00",
   "location": "Çerkezköy",
   "items": [
     {
@@ -12,30 +12,23 @@
     },
     {
       "label": "Rüzgar",
-      "value": "20 km/s"
+      "value": "17 km/s"
     },
     {
       "label": "Nem",
-      "value": "%89"
+      "value": "%90"
     }
   ],
   "series": [
     6,
-    6,
     9,
-    9,
-    11,
-    12,
+    10,
+    10,
+    13,
+    13,
     13
   ],
   "daily": [
-    {
-      "date": "2026-12-27",
-      "max": 6,
-      "min": 4,
-      "pop": 98,
-      "text": "Hafif yağmur"
-    },
     {
       "date": "2026-12-28",
       "max": 6,
@@ -47,26 +40,26 @@
       "date": "2026-12-29",
       "max": 9,
       "min": 3,
-      "pop": 50,
+      "pop": 28,
       "text": "Hafif yağmur"
     },
     {
       "date": "2026-12-30",
-      "max": 9,
+      "max": 10,
       "min": 3,
       "pop": 0,
       "text": "Kapalı"
     },
     {
       "date": "2026-12-31",
-      "max": 11,
+      "max": 10,
       "min": 3,
       "pop": 0,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-01",
-      "max": 12,
+      "max": 13,
       "min": 5,
       "pop": 0,
       "text": "Kapalı"
@@ -76,6 +69,13 @@
       "max": 13,
       "min": 8,
       "pop": 4,
+      "text": "Kapalı"
+    },
+    {
+      "date": "2027-01-03",
+      "max": 13,
+      "min": 9,
+      "pop": 7,
       "text": "Kapalı"
     }
   ]
