@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-27T21:54:29.564765+00:00",
+  "date": "2026-12-28",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "Beykent Eczanesi",
+      "address": "CUMHURİYET MAH. ŞEN SOK. NO:9 VATAN ASM YANI Kapaklı / Tekirdağ",
+      "phone": "0282 727 37 73"
+    },
+    {
+      "name": "Dayıoğlu Eczanesi",
+      "address": "İNÖNÜ MAH.GAZİOSMANPAŞA CAD.NO:30-32 D YILDIZ KENT ASM ÇAPRAZI Kapaklı / Tekirdağ",
+      "phone": "0282 502 55 54"
+    }
+  ]
+}

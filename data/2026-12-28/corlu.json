@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-27T21:54:29.564765+00:00",
+  "date": "2026-12-28",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Mete Eczanesi",
+      "address": "ESENTEPE MAH. SANCAK 2. SOK. GOLDEN LİFE 2. KISIM NO:8/2C Çorlu / Tekirdağ",
+      "phone": "0530 765 59 12"
+    },
+    {
+      "name": "Şamiözen Eczanesi",
+      "address": "REŞADİYE MAH.FEVZİ ÇAKMAK CAD.NO:5/B Bulvar Yolu Yapı Kredi bankası ve manav arasından girince; Reşadiye ASM arkası Çorlu / Tekirdağ",
+      "phone": "0282 651 16 92"
+    },
+    {
+      "name": "Yeni Sağlık Eczanesi",
+      "address": "CEMALİYE MAH.DR.ÖMER TANSUĞ SOK.NO:9/A BELEDİYE BİNASI ZİRAAT BANKASI ARKASI-ESKİ BALIK PAZARI Çorlu / Tekirdağ",
+      "phone": "0282 651 16 31"
+    },
+    {
+      "name": "Mısra Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. ŞEYHSİNAN MAH.REFİK SAYDAM CAD.NO:15/A KIVANÇ AİLE SAĞLIĞI MERKEZİ ÇAPRAZINDA Çorlu / Tekirdağ",
+      "phone": "0282 650 00 26"
+    }
+  ]
+}
