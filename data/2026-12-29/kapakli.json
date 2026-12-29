@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-29T01:30:41.572280+00:00",
+  "date": "2026-12-29",
+  "district": "Kapaklı",
+  "items": [
+    {
+      "name": "İnan Eczanesi",
+      "address": "CUMHURİYET MAH.MİTHATPAŞA CAD.NO:35/B POLİS KARAKOLU ÇAPRAZI Kapaklı / Tekirdağ",
+      "phone": "0282 725 19 85"
+    },
+    {
+      "name": "Kaya Eczanesi",
+      "address": "ATATÜRK MAH.ERBAY CAD.NO:53/A İKİ ATAKLARIN ARASI- HÜRRİYET ASM KARŞISI- YUVAMA DOĞRU GİDERKEN Kapaklı / Tekirdağ",
+      "phone": "0533 047 39 59"
+    }
+  ]
+}
