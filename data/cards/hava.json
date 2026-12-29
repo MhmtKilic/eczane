@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T08:06:48.395093+00:00",
+  "updated": "2026-12-29T17:06:28.358402+00:00",
   "location": "Çerkezköy",
   "items": [
     {
@@ -8,30 +8,30 @@
     },
     {
       "label": "Durum",
-      "value": "Çoğunlukla açık"
+      "value": "Açık"
     },
     {
       "label": "Rüzgar",
-      "value": "9 km/s"
+      "value": "3 km/s"
     },
     {
       "label": "Nem",
-      "value": "%91"
+      "value": "%84"
     }
   ],
   "series": [
-    9,
+    10,
     10,
     11,
     13,
-    15,
+    14,
     15,
     14
   ],
   "daily": [
     {
       "date": "2026-12-29",
-      "max": 9,
+      "max": 10,
       "min": 3,
       "pop": 98,
       "text": "Hafif yağmur"
@@ -39,7 +39,7 @@
     {
       "date": "2026-12-30",
       "max": 10,
-      "min": 2,
+      "min": 3,
       "pop": 0,
       "text": "Kapalı"
     },
@@ -54,28 +54,28 @@
       "date": "2027-01-01",
       "max": 13,
       "min": 6,
-      "pop": 0,
+      "pop": 3,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-02",
-      "max": 15,
+      "max": 14,
       "min": 10,
-      "pop": 20,
+      "pop": 28,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-03",
       "max": 15,
-      "min": 10,
-      "pop": 8,
+      "min": 11,
+      "pop": 5,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-04",
       "max": 14,
       "min": 10,
-      "pop": 27,
+      "pop": 54,
       "text": "Hafif yağmur"
     }
   ]
