@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-31T11:50:56.814381+00:00",
+  "date": "2026-12-31",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Nida Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH. ATATÜRK CAD. NO:116/B ÖZEL OPTİMED HASTANESİ YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 02 27"
+    },
+    {
+      "name": "Serap Eczanesi",
+      "address": "FATİH MAH.ÜZÜMLÜ SOK.NO:10/22 DEVLET HASTANESİ KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 22 24"
+    },
+    {
+      "name": "Haseki Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. KIZILPINAR GÜLTEPE MAH.BİRDAL SOK.NO:4/A KAPALI PAZARTESİ PAZARI ÜST SOKAĞI - YENİ SAĞLIK OCAĞI KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0549 870 39 49"
+    },
+    {
+      "name": "Pınar Aydın Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. GAZİ OSMAN PAŞA MAH.KARADİŞ SOK.NO:3/A FEVZİPAŞA CAMİİ ARKASI-GAZİ OSMAN PAŞA A.S.M. ÇAPRAZI Çerkezköy / Tekirdağ",
+      "phone": "0282 725 41 89"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-31T11:50:56.814381+00:00",
+  "date": "2026-12-31",
+  "district": "Çorlu",
+  "items": [
+    {
+      "name": "Akgün Eczanesi",
+      "address": "ALİPAŞA MAH. ÇETİN EMEÇ BULVARI NO:89/1B KAPALI SALI PAZARI KARŞISI-FİLE MARKET YANI Çorlu / Tekirdağ",
+      "phone": "0282 651 15 66"
+    },
+    {
+      "name": "Duru Eczanesi",
+      "address": "REŞADİYE MAH.MANDIRACI CAD.NO:52/A CORLU HEYKEL TAKSI YANI Çorlu / Tekirdağ",
+      "phone": "0282 652 53 15"
+    },
+    {
+      "name": "Dünya Eczanesi",
+      "address": "MUHİTTİN MAH.ÇETİN EMEÇ BULVARI NO:21/F CARREFOUR MARKET KARŞISI Çorlu / Tekirdağ",
+      "phone": "0282 653 84 26"
+    },
+    {
+      "name": "Altıntaş Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. HATİP MAH. MİMAR SİNAN CAD. NO:52/A SARILAR YOLU ÜZERİ Çorlu / Tekirdağ",
+      "phone": "0282 650 03 83"
+    }
+  ]
+}
