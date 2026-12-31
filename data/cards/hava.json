@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-31T01:37:19.037100+00:00",
+  "updated": "2026-12-31T09:14:30.431740+00:00",
   "location": "Çerkezköy",
   "items": [
     {
       "label": "Sıcaklık",
-      "value": "4°C"
+      "value": "9°C"
     },
     {
       "label": "Durum",
@@ -12,15 +12,15 @@
     },
     {
       "label": "Rüzgar",
-      "value": "5 km/s"
+      "value": "12 km/s"
     },
     {
       "label": "Nem",
-      "value": "%90"
+      "value": "%82"
     }
   ],
   "series": [
-    11,
+    12,
     13,
     15,
     15,
@@ -31,51 +31,51 @@
   "daily": [
     {
       "date": "2026-12-31",
-      "max": 11,
+      "max": 12,
       "min": 3,
       "pop": 0,
-      "text": "Kapalı"
+      "text": "Sisli"
     },
     {
       "date": "2027-01-01",
       "max": 13,
       "min": 5,
-      "pop": 6,
+      "pop": 0,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-02",
       "max": 15,
       "min": 10,
-      "pop": 25,
+      "pop": 8,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-03",
       "max": 15,
       "min": 10,
-      "pop": 2,
+      "pop": 1,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-04",
       "max": 14,
       "min": 10,
-      "pop": 52,
+      "pop": 43,
       "text": "Hafif yağmur"
     },
     {
       "date": "2027-01-05",
       "max": 13,
       "min": 7,
-      "pop": 55,
+      "pop": 53,
       "text": "Gök gürültülü fırtına"
     },
     {
       "date": "2027-01-06",
       "max": 7,
       "min": 3,
-      "pop": 48,
+      "pop": 44,
       "text": "Hafif yağmur"
     }
   ]
