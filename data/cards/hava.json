@@ -1,67 +1,60 @@
 {
-  "updated": "2026-12-30T20:40:16.040252+00:00",
+  "updated": "2026-12-31T01:37:19.037100+00:00",
   "location": "Çerkezköy",
   "items": [
     {
       "label": "Sıcaklık",
-      "value": "5°C"
+      "value": "4°C"
     },
     {
       "label": "Durum",
-      "value": "Parçalı bulutlu"
+      "value": "Açık"
     },
     {
       "label": "Rüzgar",
-      "value": "4 km/s"
+      "value": "5 km/s"
     },
     {
       "label": "Nem",
-      "value": "%87"
+      "value": "%90"
     }
   ],
   "series": [
     11,
-    12,
     13,
     15,
     15,
     14,
-    11
+    13,
+    7
   ],
   "daily": [
     {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "max": 11,
-      "min": 2,
+      "min": 3,
       "pop": 0,
       "text": "Kapalı"
     },
     {
-      "date": "2026-12-31",
-      "max": 12,
-      "min": 4,
-      "pop": 0,
-      "text": "Parçalı bulutlu"
-    },
-    {
       "date": "2027-01-01",
       "max": 13,
-      "min": 6,
-      "pop": 7,
+      "min": 5,
+      "pop": 6,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-02",
       "max": 15,
       "min": 10,
-      "pop": 31,
+      "pop": 25,
       "text": "Kapalı"
     },
     {
       "date": "2027-01-03",
       "max": 15,
       "min": 10,
-      "pop": 5,
+      "pop": 2,
       "text": "Kapalı"
     },
     {
@@ -73,10 +66,17 @@
     },
     {
       "date": "2027-01-05",
-      "max": 11,
-      "min": 4,
+      "max": 13,
+      "min": 7,
       "pop": 55,
-      "text": "Hafif sağanak"
+      "text": "Gök gürültülü fırtına"
+    },
+    {
+      "date": "2027-01-06",
+      "max": 7,
+      "min": 3,
+      "pop": 48,
+      "text": "Hafif yağmur"
     }
   ]
 }
