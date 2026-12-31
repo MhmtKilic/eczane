@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-31T23:11:37.550105+00:00",
+  "date": "2027-01-01",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Büşra Eczanesi",
+      "address": "FATİH MAH.SEDEF SOK.NO:19B ÇERKEZKÖY ADLİYESİ ARKASI,HAYAT ASM KARŞISINDAKİ YAZICIOĞLU İNŞAAT ALTI Çerkezköy / Tekirdağ",
+      "phone": "0551 532 87 72"
+    },
+    {
+      "name": "Limon Eczanesi",
+      "address": "GAZİ MUSTAFA KEMAL PAŞA MAH.ATATÜRK CAD.NO:116/26 ÖZEL OPTİMED HASTANESİ YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 09 49"
+    },
+    {
+      "name": "Ören Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. KIZILPINAR MAH.HACI YAKUP SOK.NO:94-96-B GÜLTEPE SAĞLIK OCAĞI YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 727 37 74"
+    },
+    {
+      "name": "Yağmur Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. CUMHURİYET MAH. MORAL SOK. NO:5/5G ROEL LİFE TEPE SİTESİ ALTI Çerkezköy / Tekirdağ",
+      "phone": "0282 502 97 76"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-31T23:11:37.550105+00:00",
+  "date": "2027-01-01",
+  "district": "Ergene",
+  "items": [
+    {
+      "name": "Güneş Eczanesi",
+      "address": "YEŞİLTEPE MAH.GÖKDELEN CAD.1. ARALIK NO:3 YEŞİLTEPE MAH. 9 NOLU ASM KARŞISI Ergene / Tekirdağ",
+      "phone": "0282 686 67 89"
+    },
+    {
+      "name": "Nurgül Eczanesi",
+      "address": "08:00 - 18:00 arasında nöbetçidir. VELİMEŞE MAH.RASİM YÜKSEL CAD.NO:12 BELEDİYE DÜKKANLARI POSTANE YANI Ergene / Tekirdağ",
+      "phone": "0282 674 44 17"
+    }
+  ]
+}
