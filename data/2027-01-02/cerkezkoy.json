@@ -1,0 +1,32 @@
+{
+  "updated": "2027-01-01T23:16:51.152595+00:00",
+  "date": "2027-01-02",
+  "district": "Çerkezköy",
+  "items": [
+    {
+      "name": "Oğuz Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH. FATİH CAD. NO:31-33B GAZİ OSMAN PAŞA CAMİSİNİN PUTZMEİSTER YÖNÜNE DOĞRU 100 METRE ÜSTÜ-SEVGİ A.S.M. KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0544 726 20 59"
+    },
+    {
+      "name": "Yılmaz Eczanesi",
+      "address": "GAZİ OSMAN PAŞA MAH.GÜVENİŞ CAD.NO:1/D BELEDİYE MEYDANI-OSMANLI CAMİ ÇAPRAZI-SAATLİ KULE KARŞISI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 52 84"
+    },
+    {
+      "name": "Halk Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. KIZILPINAR GÜLTEPE MAH. HACI YAKUP CAD. NO:90-92C KIZILPINAR GİRİŞİ-GÜLTEPE ASM YAKINI Çerkezköy / Tekirdağ",
+      "phone": "0530 674 54 06"
+    },
+    {
+      "name": "Yıldırım Eczanesi",
+      "address": "08:00 - 23:59 arasında nöbetçidir. BAĞLIK MAH.MİMAR SİNAN CAD.NO:18/A BAĞLIK A.S.M. YANI Çerkezköy / Tekirdağ",
+      "phone": "0282 726 30 40"
+    },
+    {
+      "name": "Selin Eczanesi",
+      "address": "08:00 - 19:00 arasında nöbetçidir. VELİKÖY MAH.SAĞLIK CAD.NO:11/A Çerkezköy / Tekirdağ",
+      "phone": "0282 747 64 44"
+    }
+  ]
+}

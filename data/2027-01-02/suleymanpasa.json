@@ -1,0 +1,67 @@
+{
+  "updated": "2027-01-01T23:16:51.152595+00:00",
+  "date": "2027-01-02",
+  "district": "Süleymanpaşa",
+  "items": [
+    {
+      "name": "Aysu Eczanesi",
+      "address": "GÜNDOĞDU TURGUT MAH. KARABAYIR CAD. NO:44/A NAMIK KEMAL A.S.M. YAN TARAFI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 61 65"
+    },
+    {
+      "name": "İlgün Eczanesi",
+      "address": "100.YIL MAH. HÜSEYİN MUMCUOĞLU CAD. NO:7/A İL SAĞLIK MÜDÜRLÜĞÜ ÇAPRAZI-GAZDAŞ'IN OLDUĞU SOKAK Süleymanpaşa / Tekirdağ",
+      "phone": "0282 264 25 24"
+    },
+    {
+      "name": "Şenda Eczanesi",
+      "address": "08:00 - 01:00 arasında nöbetçidir. ERTUĞRUL MAH.HÜKÜMET CAD. NO:35 ATLAS PASAJI KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 62 01"
+    },
+    {
+      "name": "Trakya Eczanesi",
+      "address": "08:00 - 01:00 arasında nöbetçidir. NAMIK KEMAL MAH.CEMİL CİHANGİR CAD.NO:54/3-B NAMIK KEMAL ÜNİVERSİTESİ ARAŞTIRMA HASTANESİ KARŞISI Bugün 08:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 293 35 59"
+    },
+    {
+      "name": "Bayrak Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. ORTACAMİ MAH. HASAN EFENDİ CAD.NO:2/A-1 1 NOLU SAĞLIK OCAĞI (YUNUSBEY A.S.M.) YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 22 44"
+    },
+    {
+      "name": "Çetinkaya Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. ERTUĞRUL MAH.PEŞTEMALCI CAD.NO:91/B Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 43 00"
+    },
+    {
+      "name": "Çınarlı Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. ÇINARLI MAH.SAĞLIKÇI SOK.NO:4 ÇINARLI A.S.M.KARŞISI-ERZURUMLULAR BAYBURTLULAR DERNEĞİ YAKINI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 19 79"
+    },
+    {
+      "name": "Gamze Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. HÜRRİYET MAH.TEPE BAŞI CAD. NO:27/A TRENDYOL EKSPRES YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 502 81 59"
+    },
+    {
+      "name": "Gülseren Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. ATATÜRK MAH.ÇANDARLIZADE İBRAHİM PAŞA CAD.95/1 E UÇAKLI PARK KARŞISI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 261 85 39"
+    },
+    {
+      "name": "Güneş Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. ALTINOVA MAH. SEDA SOK.GÜNEŞ APT. NO:99/A POLİS KARAKOLU KARŞISI-SAĞLIK OCAĞI YANI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 243 98 03"
+    },
+    {
+      "name": "Melike Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. ESKİCAMİ MAH. YUNUSBEY CAD. NO:78/D DEVLET HASTANESİ ARKASI-OTOPARK ÇIKIŞI KARŞISI Süleymanpaşa / Tekirdağ",
+      "phone": "0282 263 65 49"
+    },
+    {
+      "name": "Şafak Eczanesi",
+      "address": "08:00 - 13:00 arasında nöbetçidir. YAVUZ MAH.ÇEŞME SOK.NO:8/1 CUMHURİYET İLKÖĞRETİM OKULU - ŞOK MARKET YANI Bugün 18:00 - 01:00 arasında nöbetçidir. Süleymanpaşa / Tekirdağ",
+      "phone": "0282 262 06 60"
+    }
+  ]
+}

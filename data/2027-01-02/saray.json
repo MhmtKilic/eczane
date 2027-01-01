@@ -1,0 +1,17 @@
+{
+  "updated": "2027-01-01T23:16:51.152595+00:00",
+  "date": "2027-01-02",
+  "district": "Saray",
+  "items": [
+    {
+      "name": "Ozan Eczanesi",
+      "address": "AYAZPAŞA MAH.CUMHURİYET CAD.NO:4 PTT YANI Saray / Tekirdağ",
+      "phone": "0282 768 22 11"
+    },
+    {
+      "name": "Yeni Umut Eczanesi",
+      "address": "08:00 - 19:00 arasında nöbetçidir. AZİZİYE MAH.ATATÜRK CAD.NO:8 A Saray / Tekirdağ",
+      "phone": "0282 768 56 15"
+    }
+  ]
+}
