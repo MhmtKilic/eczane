@@ -1,13 +1,13 @@
 {
-  "updated": "2027-01-01T14:55:50.633558+00:00",
-  "source_date": "01.01.2027 14:55",
+  "updated": "2027-01-01T21:41:14.608489+00:00",
+  "source_date": "01.01.2027 21:41",
   "items": [
     {
       "code": "GRA",
       "name": "Gram Altın",
       "group": "altin",
-      "buy": 5960.56,
-      "sell": 5963.82,
+      "buy": 5960.42,
+      "sell": 5963.99,
       "change": 0.21
     },
     {
@@ -54,23 +54,23 @@
       "code": "ONS",
       "name": "Ons Altın ($)",
       "group": "altin",
-      "buy": 3576.47,
-      "sell": 3578.43,
+      "buy": 3576.38,
+      "sell": 3578.52,
       "change": 0.17
     },
     {
       "code": "GUMUS",
       "name": "Gümüş (Gram)",
       "group": "altin",
-      "buy": 70.33,
-      "sell": 70.55,
-      "change": 0.28
+      "buy": 70.31,
+      "sell": 70.56,
+      "change": 0.3
     },
     {
       "code": "USD",
       "name": "ABD Doları",
       "group": "doviz",
-      "buy": 51.8325,
+      "buy": 51.8328,
       "sell": 51.8418,
       "change": 0.02
     },
@@ -86,7 +86,7 @@
       "code": "CHF",
       "name": "İsviçre Frangı",
       "group": "doviz",
-      "buy": 59.2236,
+      "buy": 59.2239,
       "sell": 59.3767,
       "change": 0.07
     },
