@@ -1,14 +1,14 @@
 {
-  "updated": "2027-01-01T22:06:02.311149+00:00",
+  "updated": "2027-01-02T03:18:23.853827+00:00",
   "location": "Çerkezköy",
   "items": [
     {
       "label": "Sıcaklık",
-      "value": "11°C"
+      "value": "10°C"
     },
     {
       "label": "Durum",
-      "value": "Kapalı"
+      "value": "Çoğunlukla açık"
     },
     {
       "label": "Rüzgar",
@@ -16,14 +16,14 @@
     },
     {
       "label": "Nem",
-      "value": "%81"
+      "value": "%88"
     }
   ],
   "series": [
     15,
     16,
     13,
-    10,
+    11,
     10,
     6,
     10
@@ -52,8 +52,8 @@
     },
     {
       "date": "2027-01-05",
-      "max": 10,
-      "min": 7,
+      "max": 11,
+      "min": 8,
       "pop": 81,
       "text": "Hafif yağmur"
     },
